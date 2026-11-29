@@ -142,6 +142,14 @@ if _database_url:
             },
         }
     }
+elif os.environ.get('LOCAL_SQLITE'):
+    # Local dev without Docker/Postgres: LOCAL_SQLITE=1 python manage.py runserver
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db_local.sqlite3',
+        }
+    }
 else:
     # Docker Compose development fallback; configure DATABASE_URL on Vercel.
     DATABASES = {
@@ -180,7 +188,7 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = 'en-us'
 
-TIME_ZONE = 'UTC'
+TIME_ZONE = 'Asia/Makassar'
 
 USE_I18N = True
 
