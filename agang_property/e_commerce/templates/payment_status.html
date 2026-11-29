@@ -15,6 +15,7 @@
 </head>
 <body>
     {% include 'partials/nav_metrics.html' %}
+    {% include 'partials/responsive_touch.html' %}
     <header class="nav"><div class="wrap navin"><a href="{% url 'home' %}">{% include 'partials/site_logo_image.html' with logo_class='logo' %}</a><a href="{% url 'user_dashboard' %}">Dashboard pelanggan →</a></div></header>
     <main class="wrap">
         <span class="eyebrow">Reservasi properti · {{ order.invoice_number }}</span><h1>Status pembayaran</h1>

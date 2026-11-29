@@ -1,0 +1,136 @@
+{% comment %}
+Lapisan responsif bersama: HP + tablet, plus kenyamanan sentuh.
+Dimuat setelah CSS halaman. Semua aturan berada di dalam media query
+supaya tampilan desktop 1280px tidak berubah.
+{% endcomment %}
+<style>
+    /* ---------- 1. Target sentuh & input (HP + layar sentuh) ---------- */
+    @media (max-width: 1024px), (pointer: coarse) {
+        .nav-links a, .links a, nav a, .nav-cta, .nav-auth-link,
+        a.button, .button, .btn, button, .hero-cta, .btn-detail, .detail-link,
+        .filter, .filter-tab, .chip, .pill, .q-pill, .page-btn, .pagination a,
+        .side-link, .sim-shortcut, .mode-tab, .pintas-btn,
+        .btn-c-wa, .btn-c-telp, .btn-preapproval, .copybtn, .login-btn,
+        .btn-konsultasi, .btn-give-review, .btn-survey, .btn-dp, .map-link,
+        footer a, .footer a, .footer-links a, .footer-legal a, .footer-row a,
+        .links li a, .nav-links li a, .page-links a, .footer-bottom a,
+        .related-heading a {
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .side-link, .filter, .filter-tab { justify-content: flex-start; }
+
+        /* tombol ikon: kotak 44x44 */
+        .social a, .btn-icon-gold, .lightbox-btn, .btn-zoom,
+        .lightbox-close, .lb-btn, .lightbox-nav { min-width: 44px; min-height: 44px; }
+
+        /* input: 16px supaya iOS tidak auto-zoom saat fokus */
+        body input, body select, body textarea { font-size: 16px; min-height: 46px; }
+        body input[type=range] { min-height: 44px; padding: 18px 0; background-clip: content-box; }
+        body input[type=checkbox], body input[type=radio] { min-height: 22px; min-width: 22px; }
+        body input[type=file] { min-height: 46px; padding: 12px 0; }
+    }
+
+    /* ---------- 2. Lantai ukuran teks: tidak ada teks di bawah 11px ---------- */
+    @media (max-width: 1024px) {
+        .eyebrow, .section-kicker, .collection-label, .hero-count, .meta,
+        .photo-tag, .filter, .filter-label, .pill, .cluster-name,
+        .price-label-sm, .cicilan-pill, .b-ready, .b-sold, .badge-sold,
+        .badge-dark, .badge-bottom-left, .badge-top-right, .badge-top-left,
+        .sim-shortcut, .limits, .sort-label, .pintas-label, .spec-label,
+        .side-caption, .nav-tag, .tag, .kicker { font-size: 11px; line-height: 1.35; }
+        .photo-tag, .price-label-sm { padding: 4px 7px; }
+        p, li, td, .row, .description { font-size: max(12px, 1em); }
+        .small, .form-note, .helptext, .muted { font-size: 11px; line-height: 1.6; }
+    }
+
+    /* ---------- 3. Judul tidak kebesaran di tablet ---------- */
+    @media (max-width: 1024px) {
+        h1 { font-size: clamp(30px, 6vw, 54px); }
+        h2, .section-title { font-size: clamp(22px, 3.6vw, 34px); }
+    }
+    @media (max-width: 640px) {
+        h1 { font-size: clamp(26px, 7.4vw, 38px); }
+        h2, .section-title { font-size: clamp(20px, 5.4vw, 27px); }
+    }
+
+    /* ---------- 4. Grid: tablet 2 kolom, HP 1 kolom ---------- */
+    @media (min-width: 641px) and (max-width: 1024px) {
+        .property-grid, .catalog-grid, .community-grid,
+        .furnish-grid, .facility-list, .privacy-grid, .info-grid, .metrics {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .layout-grid, .intro-grid, .location-grid, .property-card,
+        .interior-main, .gallery-grid { grid-template-columns: 1fr; }
+        .property-card img { min-height: 260px; }
+    }
+    @media (max-width: 640px) {
+        .property-grid, .catalog-grid, .community-grid, .furnish-grid,
+        .facility-list, .privacy-grid, .info-grid, .metrics,
+        .prop-specs, .cat-specs, .specs-bar-6, .columns, .form-grid, .fields {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+        .metrics, .prop-specs, .cat-specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .layout-grid, .intro-grid, .location-grid, .property-card,
+        .interior-main, .concierge-actions, .actions, .hero-actions { grid-template-columns: 1fr; }
+        .grid > *, .property-grid > *, .catalog-grid > * { min-width: 0; }
+        .actions .button, .hero-actions .button, .button.pay, .button.survey {
+            flex: 1 1 100%; white-space: normal; text-align: center;
+        }
+        .collage-grid { grid-template-columns: 1fr 1fr; }
+        .collage-photo-main, .collage-main { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
+        .collage-photo-main img, .collage-main img { height: 100%; object-fit: cover; }
+    }
+
+    /* ---------- 5. Ritme jarak di layar kecil ---------- */
+    @media (max-width: 640px) {
+        section, main { padding-left: 0; padding-right: 0; }
+        .headline, .page-head, .status, .closing-card { gap: 14px; }
+        .row { gap: 12px; }
+        .timer, .amount, .price, .price-number, .va { font-size: 22px; }
+        /* harga & label panjang: bungkus, jangan meluber keluar kartu */
+        .prop-price, .price-gold-lg, .price, .price-number {
+            font-size: clamp(16px, 4.8vw, 20px); white-space: normal; overflow-wrap: anywhere;
+        }
+        .price-row, .prop-price-row, .price-wrap, .card-foot, .prop-bottom,
+        .cat-foot, .price-meta { flex-wrap: wrap; gap: 6px; min-width: 0; }
+        .cicilan-pill, .price-label-sm, .sort-label { white-space: normal; }
+        .nav-content, .nav-actions, .nav-inner, .navin, .nav-links, .links { min-width: 0; }
+        .nav-actions { gap: 8px; flex-wrap: wrap; }
+        .cat-card, .prop-card, .property-card, .cat-body, .prop-body { min-width: 0; }
+        .cat-card h3, .prop-card h3, .property-card h3 { overflow-wrap: anywhere; }
+        /* grid 2 kolom: anak tidak boleh lebih lebar dari track */
+        .layout-grid, .intro-grid, .location-grid, .grid,
+        .layout-grid > *, .section-box, .kpr-sim-card, .concierge-card,
+        .ulasan-box, aside, .panel { min-width: 0; }
+        .layout-grid { grid-template-columns: minmax(0, 1fr); }
+        table { max-width: 100%; }
+        td, th { overflow-wrap: anywhere; }
+        .page-numbers, .kpr-actions, .concierge-actions, .actions { flex-wrap: wrap; }
+    }
+    @media (max-width: 380px) {
+        .wrap, .container { width: calc(100% - 24px); }
+        .nav-cta span, .nav-auth-link { font-size: 10px; }
+        .btn-cari, .search-button { padding: 12px 10px; }
+    }
+
+    /* ---------- 6. Hero di HP & tablet: ringkas, tidak setinggi layar lebih ---------- */
+    @media (max-width: 1024px) {
+        .search-bar { gap: 10px; padding: 14px; grid-template-columns: 1fr 1fr; }
+        .search-bar .btn-search, .search-bar button { grid-column: 1 / -1; }
+        .search-bar .filter-item { min-width: 0; }
+        .search-bar select, .search-bar input { min-height: 44px; }
+        .hero-trust, .trust-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 11px; }
+    }
+    @media (max-width: 640px) {
+        .hero { min-height: 0; padding: 38px 0 34px; }
+        .hero-copy-stack { min-height: 0; }
+        .hero-copy h1, .hero h1 { font-size: clamp(26px, 7.2vw, 36px); }
+        .hero-desc, .hero p { font-size: 13px; line-height: 1.65; }
+        .search-bar label, .search-bar .field-label, .search-bar small { font-size: 11px; }
+        .search-bar .btn-cari, .search-bar button { min-height: 46px; width: 100%; }
+    }
+</style>

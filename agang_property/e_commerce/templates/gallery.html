@@ -32,6 +32,7 @@
 </head>
 <body>
     {% include 'partials/nav_metrics.html' %}
+    {% include 'partials/responsive_touch.html' %}
     <header class="nav"><div class="wrap nav-inner">
         <a href="{% url 'home' %}" aria-label="Agang Property beranda">{% include 'partials/site_logo_image.html' with logo_class='brand-logo' %}</a>
         <ul class="links"><li><a href="{% url 'home' %}">HOME</a></li><li><a class="current" href="{% url 'gallery' %}">GALLERY</a></li><li><a href="{% url 'catalog' %}">CATALOG</a></li><li><a href="{% url 'about_us' %}">ABOUT US</a></li><li><a href="{% url 'home' %}#footer">CONTACT</a></li></ul>
