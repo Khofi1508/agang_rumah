@@ -29,6 +29,8 @@
         .actions{display:flex;gap:10px;margin:0 0 60px}.button{display:inline-block;padding:12px 16px;border-radius:7px;background:var(--gold);color:#171717;font-weight:700;font-size:12px}.button.alt{background:#28292d;color:#eee}
         /* Lightbox: gambar di atas, caption di luar gambar dengan jarak sendiri */
         .lightbox{width:min(96vw,1200px);height:min(92vh,860px);max-width:none;max-height:none;padding:52px 20px 18px;border:1px solid #45464d;border-radius:14px;background:#101114;color:#fff;display:flex;flex-direction:column;gap:14px;overflow:hidden}
+        /* Dialog tetap tersembunyi sampai gambar diklik (menimpa display:flex di atas) */
+        .lightbox:not([open]){display:none}
         .lightbox::backdrop{background:rgba(8,9,11,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
         .lightbox-stage{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none;padding:0 44px}
         .lightbox-image{max-width:100%;max-height:100%;object-fit:contain;transform-origin:center;user-select:none;-webkit-user-drag:none;cursor:grab}
