@@ -6,6 +6,7 @@
     .gallery-form-row{padding:14px;margin:10px 0;border:1px solid var(--line);border-radius:7px;background:var(--panel2)}.gallery-form-row .admin-form-grid{grid-template-columns:1.6fr 1.4fr 1.4fr .7fr auto;align-items:end}.current-image{display:flex;align-items:center;gap:10px;margin:7px 0;color:var(--muted);font-size:10px}.current-image img{width:70px;height:52px;object-fit:cover;border-radius:5px;border:1px solid var(--line)}.property-main-preview{max-width:220px;max-height:140px;object-fit:cover;border:1px solid var(--line);border-radius:6px;margin:0 0 8px}.sold-warning{display:flex;align-items:center;gap:9px;margin:0 0 16px;padding:13px 15px;border:1px solid #fb7185;border-radius:7px;background:#641e31;color:#fff;font-size:14px;font-weight:900;letter-spacing:.08em}.sold-warning svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
     @media(max-width:700px){.gallery-form-row .admin-form-grid{grid-template-columns:1fr}}
 </style>
+
 {% endblock %}
 
 {% block content %}
@@ -31,6 +32,19 @@
             </div></section>
             {% endfor %}
 
+            <section class="admin-form-section">
+                <h3>Advisor Baru (opsional)</h3>
+                <p class="admin-note">Pilih advisor lewat dropdown "Advisor unit" di atas. Klik tombol ini hanya kalau advisor yang ingin dipakai belum terdaftar.</p>
+                <button class="admin-button secondary" type="button" id="advisor-new-toggle" aria-expanded="false">＋ Advisor baru</button>
+                <div class="admin-form-grid" id="advisor-new-fields" hidden style="margin-top:14px">
+                    <div class="admin-field"><label for="{{ form.advisor_baru_nama.id_for_label }}">{{ form.advisor_baru_nama.label }}</label>{{ form.advisor_baru_nama }}{% if form.advisor_baru_nama.help_text %}<small class="admin-help">{{ form.advisor_baru_nama.help_text }}</small>{% endif %}{% for error in form.advisor_baru_nama.errors %}<div class="admin-error">{{ error }}</div>{% endfor %}</div>
+                    <div class="admin-field"><label for="{{ form.advisor_baru_jabatan.id_for_label }}">{{ form.advisor_baru_jabatan.label }}</label>{{ form.advisor_baru_jabatan }}{% for error in form.advisor_baru_jabatan.errors %}<div class="admin-error">{{ error }}</div>{% endfor %}</div>
+                    <div class="admin-field"><label for="{{ form.advisor_baru_pengalaman.id_for_label }}">{{ form.advisor_baru_pengalaman.label }}</label>{{ form.advisor_baru_pengalaman }}{% for error in form.advisor_baru_pengalaman.errors %}<div class="admin-error">{{ error }}</div>{% endfor %}</div>
+                    <div class="admin-field"><label for="{{ form.advisor_baru_whatsapp.id_for_label }}">{{ form.advisor_baru_whatsapp.label }}</label>{{ form.advisor_baru_whatsapp }}{% if form.advisor_baru_whatsapp.help_text %}<small class="admin-help">{{ form.advisor_baru_whatsapp.help_text }}</small>{% endif %}{% for error in form.advisor_baru_whatsapp.errors %}<div class="admin-error">{{ error }}</div>{% endfor %}</div>
+                    <div class="admin-field"><label for="{{ form.advisor_baru_foto.id_for_label }}">{{ form.advisor_baru_foto.label }}</label>{{ form.advisor_baru_foto }}{% for error in form.advisor_baru_foto.errors %}<div class="admin-error">{{ error }}</div>{% endfor %}</div>
+                </div>
+                <p class="admin-note" style="margin-top:10px"><a class="text-link" href="{% url 'admin_advisors' %}" target="_blank" rel="noopener">Kelola daftar advisor (edit / hapus) →</a></p>
+            </section>
             <section class="admin-form-section"><h3>Foto Galeri Tambahan</h3><p class="admin-note">Tambahkan beberapa foto, urutan tampil, dan keterangan. Centang hapus untuk menghilangkan foto yang sudah tersimpan.</p>
                 {{ formset.management_form }}
                 {% if formset.non_form_errors %}<div class="admin-error">{{ formset.non_form_errors }}</div>{% endif %}
@@ -51,4 +65,17 @@
         </form>
     </div>
 </section>
+<script>
+    (() => {
+        const toggle = document.getElementById('advisor-new-toggle');
+        const fields = document.getElementById('advisor-new-fields');
+        if (!toggle || !fields) return;
+        toggle.addEventListener('click', () => {
+            const willOpen = fields.hidden;
+            fields.hidden = !willOpen;
+            toggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+            toggle.textContent = willOpen ? '− Tutup advisor baru' : '＋ Advisor baru';
+        });
+    })();
+</script>
 {% endblock %}

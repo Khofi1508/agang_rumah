@@ -1,0 +1,41 @@
+{% extends 'admin_base.html' %}
+
+{% block content %}
+<section class="admin-section">
+    <div class="admin-panel">
+        <div class="admin-section-head"><div><span class="admin-eyebrow">Tim Marketing</span><h2>Kelola Advisor</h2><p>Data advisor dipakai bersama oleh banyak unit properti. Ubah sekali di sini, semua unit yang memakainya ikut berubah.</p></div><span class="status-pill">{{ advisors|length }} advisor</span></div>
+        <div class="admin-grid">
+            <div class="admin-panel admin-form-panel">
+                <h3>{% if form.instance.pk %}Atur Advisor{% else %}Tambah Advisor{% endif %}</h3><p class="sub">Foto disarankan persegi minimal 400×400 px.</p>
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}<input type="hidden" name="save_advisor" value="1">
+                    {% if form.instance.pk %}<input type="hidden" name="advisor_id" value="{{ form.instance.pk }}">{% endif %}
+                    {% for field in form %}<div class="admin-field" style="margin-bottom:12px"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<small class="admin-help">{{ field.help_text }}</small>{% endif %}{% for error in field.errors %}<div class="admin-error">{{ error }}</div>{% endfor %}</div>{% endfor %}
+                    {% if form.non_field_errors %}<div class="admin-error">{{ form.non_field_errors }}</div>{% endif %}
+                    <button class="admin-button gold" type="submit">{% if form.instance.pk %}Simpan Perubahan{% else %}Simpan Advisor{% endif %}</button>
+                    {% if form.instance.pk %}<a class="admin-button secondary" href="{% url 'admin_advisors' %}">Batal edit</a>{% endif %}
+                </form>
+            </div>
+            <div class="admin-panel">
+                <div class="admin-section-head"><div><h2>Daftar Advisor</h2><p>Advisor yang masih dipakai unit tidak bisa dihapus.</p></div></div>
+                <div class="admin-table-wrap"><table class="admin-table" style="min-width:480px"><thead><tr><th>Advisor</th><th>WA</th><th>Unit</th><th>Aksi</th></tr></thead><tbody>
+                    {% for advisor in advisors %}<tr>
+                        <td>
+                            <span style="display:flex;align-items:center;gap:10px">
+                                {% if advisor.foto %}<img src="{{ advisor.foto.url }}" alt="Foto {{ advisor.nama }}" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:1px solid var(--line)">{% else %}<span style="width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#311c1d;color:#f5d67b;font-weight:800">{{ advisor.nama|slice:':1'|upper }}</span>{% endif %}
+                                <span><span class="table-primary">{{ advisor.nama }}</span><span class="table-secondary">{{ advisor.jabatan }}{% if not advisor.aktif %} · NONAKTIF{% endif %}</span></span>
+                            </span>
+                        </td>
+                        <td>{{ advisor.whatsapp|default:'-' }}</td>
+                        <td>{{ advisor.properties.count }}</td>
+                        <td><div class="admin-actions">
+                            <a class="admin-button secondary" href="{% url 'admin_advisors' %}?edit={{ advisor.pk }}">Edit</a>
+                            {% if advisor.properties.exists %}<span class="table-secondary">Masih dipakai</span>{% else %}<form method="post" onsubmit="return confirm('Hapus advisor {{ advisor.nama|escapejs }}?')">{% csrf_token %}<input type="hidden" name="delete_advisor" value="1"><input type="hidden" name="advisor_id" value="{{ advisor.pk }}"><button class="admin-button danger" type="submit">Hapus</button></form>{% endif %}
+                        </div></td>
+                    </tr>{% empty %}<tr><td colspan="4" class="admin-empty">Belum ada advisor.</td></tr>{% endfor %}
+                </tbody></table></div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

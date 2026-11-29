@@ -5,6 +5,7 @@ from django.core.exceptions import ValidationError
 from django.utils.text import slugify
 
 from .models import (
+    Advisor,
     Article,
     ArticleCategory,
     Category,
@@ -18,6 +19,29 @@ from .models import (
 
 
 class PropertyForm(forms.ModelForm):
+    advisor = forms.ModelChoiceField(
+        queryset=Advisor.objects.all(), required=False, label='Advisor unit',
+        empty_label='— Pilih advisor —',
+        help_text='Pilih dari daftar advisor yang sudah ada, atau tambah advisor baru di bawah.',
+    )
+    advisor_baru_nama = forms.CharField(
+        required=False, max_length=100, label='Nama advisor baru',
+        help_text='Isi hanya kalau advisor belum terdaftar. Kosongkan bila memilih dari daftar.',
+    )
+    advisor_baru_jabatan = forms.CharField(
+        required=False, max_length=120, label='Jabatan advisor baru',
+        initial='Senior Property Advisor Agang',
+    )
+    advisor_baru_pengalaman = forms.CharField(
+        required=False, max_length=100, label='Pengalaman advisor baru',
+        initial='Pengalaman 4 Tahun · Area Makassar',
+    )
+    advisor_baru_whatsapp = forms.CharField(
+        required=False, max_length=30, label='WhatsApp advisor baru',
+        help_text='Format 628xxxxxxxxxx. Kosong = pakai nomor website.',
+    )
+    advisor_baru_foto = forms.ImageField(required=False, label='Foto advisor baru')
+
     class Meta:
         model = Property
         fields = (
@@ -32,7 +56,7 @@ class PropertyForm(forms.ModelForm):
             'status_kepemilikan', 'daya_listrik', 'sumber_air', 'pondasi',
             'struktur_dinding', 'kusen_jendela', 'lantai_utama', 'sanitari_km',
             'rangka_atap', 'lebar_jalan_row', 'ulasan_investasi', 'tampil_di_home',
-            'advisor_nama', 'advisor_jabatan', 'advisor_pengalaman', 'advisor_whatsapp', 'advisor_foto',
+            'advisor',
         )
         widgets = {
             'deskripsi_singkat': forms.Textarea(attrs={'rows': 4}),
@@ -69,11 +93,7 @@ class PropertyForm(forms.ModelForm):
             'lebar_jalan_row': 'Lebar jalan (ROW)',
             'ulasan_investasi': 'Ulasan dan nilai investasi',
             'tampil_di_home': 'Tampilkan di halaman beranda',
-            'advisor_nama': 'Nama advisor unit',
-            'advisor_jabatan': 'Jabatan advisor',
-            'advisor_pengalaman': 'Teks pengalaman advisor',
-            'advisor_whatsapp': 'Nomor WhatsApp advisor (opsional)',
-            'advisor_foto': 'Foto advisor',
+            'advisor': 'Advisor unit',
         }
 
     def __init__(self, *args, **kwargs):
@@ -81,6 +101,22 @@ class PropertyForm(forms.ModelForm):
         for field in self.fields.values():
             field.widget.attrs['class'] = 'admin-input'
         self.fields['tampil_di_home'].widget.attrs['class'] = 'admin-check'
+
+    def save(self, commit=True):
+        instance = super().save(commit=False)
+        nama = (self.cleaned_data.get('advisor_baru_nama') or '').strip()
+        if nama:
+            instance.advisor = Advisor.objects.create(
+                nama=nama,
+                jabatan=(self.cleaned_data.get('advisor_baru_jabatan') or '').strip() or 'Senior Property Advisor Agang',
+                pengalaman=(self.cleaned_data.get('advisor_baru_pengalaman') or '').strip(),
+                whatsapp=(self.cleaned_data.get('advisor_baru_whatsapp') or '').strip(),
+                foto=self.cleaned_data.get('advisor_baru_foto') or None,
+            )
+        if commit:
+            instance.save()
+            self.save_m2m()
+        return instance
 
     def clean(self):
         cleaned = super().clean()
@@ -357,3 +393,15 @@ class WebSettingForm(forms.ModelForm):
             field.widget.attrs['class'] = 'admin-input'
         self.fields['logo'].help_text = 'Logo ini tampil di brand/header, footer, dan panel admin.'
         self.fields['favicon'].help_text = 'Ikon tab browser. Unggah PNG persegi atau ICO.'
+
+
+class AdvisorForm(forms.ModelForm):
+    class Meta:
+        model = Advisor
+        fields = ('nama', 'jabatan', 'pengalaman', 'whatsapp', 'foto', 'aktif')
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for field in self.fields.values():
+            field.widget.attrs['class'] = 'admin-input'
+        self.fields['aktif'].widget.attrs['class'] = 'admin-check'

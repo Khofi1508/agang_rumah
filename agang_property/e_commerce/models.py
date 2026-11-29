@@ -35,6 +35,32 @@ class Category(models.Model):
     def __str__(self):
         return self.nama_kategori
 
+# 2b. MODEL ADVISOR (satu data advisor dipakai banyak unit properti)
+class Advisor(models.Model):
+    nama = models.CharField(max_length=100)
+    jabatan = models.CharField(max_length=120, default='Senior Property Advisor Agang')
+    pengalaman = models.CharField(max_length=100, blank=True, default='Pengalaman 4 Tahun · Area Makassar')
+    whatsapp = models.CharField(
+        max_length=30, blank=True,
+        help_text='Nomor WhatsApp advisor (format 628xxxxxxxxxx). Kosong = pakai nomor website.',
+    )
+    foto = models.ImageField(
+        upload_to='advisor/', blank=True, null=True,
+        help_text='Foto advisor, disarankan persegi minimal 400x400 px.',
+    )
+    aktif = models.BooleanField(default=True, help_text='Nonaktifkan bila advisor tidak lagi menangani unit baru.')
+    dibuat = models.DateTimeField(auto_now_add=True)
+    diperbarui = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['nama']
+        verbose_name = 'Advisor'
+        verbose_name_plural = 'Advisor'
+
+    def __str__(self):
+        return self.nama
+
+
 # 3. MODEL KATALOG PROPERTI (Mendukung Halaman Home & Halaman Katalog)
 class Property(models.Model):
     class StatusPenjualan(models.TextChoices):
@@ -140,25 +166,10 @@ class Property(models.Model):
     tanggal_dibuat = models.DateTimeField(auto_now_add=True)
 
     # Advisor unit (kartu "Dedicated Concierge" di halaman detail unit)
-    advisor_nama = models.CharField(
-        max_length=100, blank=True, default='Kholid Firdaus',
-        help_text='Nama advisor yang tampil di halaman detail unit.',
-    )
-    advisor_jabatan = models.CharField(
-        max_length=120, blank=True, default='Senior Property Advisor Agang',
-        help_text='Jabatan / peran advisor.',
-    )
-    advisor_pengalaman = models.CharField(
-        max_length=100, blank=True, default='Pengalaman 4 Tahun · Area Makassar',
-        help_text='Teks kecil di bawah nama advisor.',
-    )
-    advisor_whatsapp = models.CharField(
-        max_length=30, blank=True,
-        help_text='Nomor WhatsApp advisor (format 628xxxxxxxxxx). Kosong = pakai nomor website.',
-    )
-    advisor_foto = models.ImageField(
-        upload_to='advisor/', blank=True, null=True,
-        help_text='Foto advisor. Disarankan persegi, minimal 400x400 px.',
+    advisor = models.ForeignKey(
+        'Advisor', on_delete=models.PROTECT, related_name='properties',
+        blank=True, null=True,
+        help_text='Pilih advisor yang menangani unit ini. Kosong = pakai advisor default.',
     )
 
     def __str__(self):

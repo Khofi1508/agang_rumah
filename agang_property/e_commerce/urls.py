@@ -22,6 +22,7 @@ urlpatterns = [
     path('dashboard/admin/properties/<int:pk>/edit/', views.admin_property_edit_view, name='admin_property_edit'),
     path('dashboard/admin/properties/<int:pk>/delete/', views.admin_property_delete_view, name='admin_property_delete'),
     path('dashboard/admin/property-categories/', views.admin_property_categories_view, name='admin_property_categories'),
+    path('dashboard/admin/advisors/', views.admin_advisors_view, name='admin_advisors'),
     path('dashboard/admin/surveys/', views.admin_surveys_view, name='admin_surveys'),
     path('dashboard/admin/surveys/new/', views.admin_survey_create_view, name='admin_survey_create'),
     path('dashboard/admin/surveys/<int:pk>/edit/', views.admin_survey_edit_view, name='admin_survey_edit'),

@@ -26,6 +26,7 @@ from django.utils.safestring import mark_safe
 from django.utils import timezone
 from django.utils.http import url_has_allowed_host_and_scheme
 from .forms import (
+    AdvisorForm,
     AdminUserForm,
     ArticleCategoryForm,
     ArticleForm,
@@ -37,6 +38,7 @@ from .forms import (
     WebsitePageForm,
 )
 from .models import (
+    Advisor,
     Article,
     ArticleCategory,
     CustomerProfile,
@@ -586,7 +588,7 @@ PROPERTY_FIELDSETS = (
     ('Identitas dan lokasi', ('kategori', 'nama_cluster', 'nama_properti', 'kode_properti', 'kota', 'lokasi_detail')),
     ('Harga, badge, dan status', ('harga', 'harga_coret', 'estimasi_cicilan', 'badge_status', 'badge_kedua', 'badge_ketiga', 'status_legalitas', 'status_penjualan', 'tampil_di_home')),
     ('Simulasi KPR', ('suku_bunga', 'dp_min', 'dp_max', 'tenor_min', 'tenor_max')),
-    ('Advisor Unit', ('advisor_nama', 'advisor_jabatan', 'advisor_pengalaman', 'advisor_whatsapp', 'advisor_foto')),
+    ('Advisor Unit', ('advisor',)),
     ('Foto dan deskripsi', ('gambar_utama', 'deskripsi_singkat', 'deskripsi_panjang', 'youtube_video_url')),
     ('Spesifikasi unit', ('jumlah_lantai', 'kamar_tidur', 'kamar_mandi', 'luas_bangunan', 'luas_tanah', 'arah_hadap', 'daftar_furnitur', 'fasilitas_lingkungan')),
     ('Legalitas dan konstruksi', ('status_kepemilikan', 'daya_listrik', 'sumber_air', 'pondasi', 'struktur_dinding', 'kusen_jendela', 'lantai_utama', 'sanitari_km', 'rangka_atap', 'lebar_jalan_row')),
@@ -679,6 +681,47 @@ def admin_property_delete_view(request, pk):
     else:
         messages.success(request, f'{nama_properti} berhasil dihapus.')
     return redirect('admin_properties')
+
+
+
+@user_passes_test(is_admin, login_url='login')
+def admin_advisors_view(request):
+    advisor_obj = None
+    edit_id = request.GET.get('edit')
+    if edit_id:
+        advisor_obj = get_object_or_404(Advisor, pk=edit_id)
+
+    if request.method == 'POST' and 'save_advisor' in request.POST:
+        pk = request.POST.get('advisor_id')
+        target = get_object_or_404(Advisor, pk=pk) if pk else None
+        form = AdvisorForm(request.POST, request.FILES, instance=target)
+        if form.is_valid():
+            saved = form.save()
+            messages.success(request, f'Advisor {saved.nama} berhasil disimpan.')
+            return redirect('admin_advisors')
+        messages.error(request, 'Data advisor belum lengkap. Periksa kembali isian form.')
+    elif request.method == 'POST' and 'delete_advisor' in request.POST:
+        target = get_object_or_404(Advisor, pk=request.POST.get('advisor_id'))
+        jumlah = target.properties.count()
+        if jumlah:
+            messages.error(
+                request,
+                f'Advisor {target.nama} masih dipakai {jumlah} unit. Pindahkan dulu propertinya sebelum menghapus.',
+            )
+        else:
+            target.delete()
+            messages.success(request, 'Advisor berhasil dihapus.')
+        return redirect('admin_advisors')
+    else:
+        form = AdvisorForm(instance=advisor_obj)
+
+    return render(request, 'admin_advisors.html', {
+        'page_title': 'Kelola Advisor',
+        'active_nav': 'advisors',
+        'form': form,
+        'advisors': Advisor.objects.all(),
+        'editing': advisor_obj,
+    })
 
 
 @user_passes_test(is_admin, login_url='login')
