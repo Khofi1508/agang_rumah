@@ -429,6 +429,20 @@
             border-radius: 4px;
         }
 
+        .badge-top-left {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 4px;
+        }
+
+        .badge-ready { background: rgba(15, 118, 78, 0.94); }
+        .badge-sold { background: rgba(20, 21, 25, 0.95); color: #fca5a5; border: 1px solid rgba(248, 113, 113, 0.55); }
+
         .badge-bottom-left {
             position: absolute;
             bottom: 12px;
@@ -1079,9 +1093,9 @@
                             <img loading="lazy" decoding="async" src="{{ prop.gambar_utama.url }}" alt="{{ prop.nama_properti }}">
                         {% endif %}
                         {% if prop.status_penjualan == 'sold' %}
-                            <span class="badge-top-right" style="background:#8f1d2c">SOLD · TERJUAL</span>
+                            <span class="badge-top-right badge-sold">SOLD · TERJUAL</span>
                         {% elif prop.badge_status %}
-                            <span class="badge-top-right">{{ prop.badge_status }}</span>
+                            <span class="badge-top-left badge-ready">{{ prop.badge_status }}</span>
                         {% endif %}
                         <span class="badge-bottom-left">{{ prop.lokasi_detail }}</span>
                     </div>
