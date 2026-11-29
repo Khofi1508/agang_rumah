@@ -13,6 +13,7 @@ from django.conf import settings
 from django.db import transaction
 from django.db.models.deletion import ProtectedError
 from django.forms import inlineformset_factory
+from django import forms
 from django.db.models import Q
 from django.contrib.auth import authenticate, login, logout, update_session_auth_hash
 from django.contrib.auth.forms import PasswordChangeForm
@@ -600,7 +601,11 @@ def _property_gallery_formset():
     return inlineformset_factory(
         Property,
         PropertyGalleryImage,
-        fields=('gambar', 'keterangan', 'urutan'),
+        fields=('gambar', 'judul', 'keterangan', 'urutan'),
+        widgets={
+            'judul': forms.TextInput(attrs={'class': 'admin-input', 'placeholder': 'mis. Fasad Depan'}),
+            'keterangan': forms.TextInput(attrs={'class': 'admin-input'}),
+        },
         extra=2,
         can_delete=True,
     )
@@ -1172,6 +1177,28 @@ def property_detail_view(request, pk):
     if not properti_serupa:
         properti_serupa = Property.objects.exclude(pk=properti.pk)[:3]
 
+    # Kolase halaman detail: 2 foto kecil diisi berulang dari daftar foto
+    # supaya susunan tetap rapi walau unit hanya punya 1-2 gambar.
+    fotos = list(properti.foto_galeri.all())
+    pool = []
+    if properti.gambar_utama:
+        pool.append({
+            'url': properti.gambar_utama.url,
+            'alt': properti.nama_properti,
+        })
+    for foto in fotos:
+        pool.append({
+            'url': foto.gambar.url,
+            'alt': foto.judul or foto.keterangan or properti.nama_properti,
+        })
+    collage_tiles = []
+    if pool:
+        for slot in range(2):
+            index = (slot + 1) % len(pool)
+            tile = dict(pool[index])
+            tile['duplicate'] = (slot + 1) >= len(pool)
+            collage_tiles.append(tile)
+
     context = {
         'prop': properti,
         'is_sold': _property_is_sold(properti),
@@ -1179,6 +1206,7 @@ def property_detail_view(request, pk):
         'list_fasilitas': list_fasilitas,
         'properti_serupa': properti_serupa,
         'gallery_images': properti.foto_galeri.all()[:4],
+        'collage_tiles': collage_tiles,
     }
     return render(request, 'detail_unit.html', context)
 
@@ -1186,10 +1214,39 @@ def property_detail_view(request, pk):
 def property_gallery_view(request, pk):
     properti = get_object_or_404(Property.objects.prefetch_related('foto_galeri'), pk=pk)
     youtube_id = _youtube_video_id(properti.youtube_video_url)
+
+    # Pola kolase: baris 2 foto, lalu baris 3 foto, berulang.
+    # Semua foto tampil sekali, tanpa duplikat. Baris terakhir tetap selebar wadah.
+    fotos = list(properti.foto_galeri.all())
+    daftar = []
+    if properti.gambar_utama:
+        daftar.append({
+            'url': properti.gambar_utama.url,
+            'judul': '',
+            'alt': f'Tampak utama {properti.nama_properti}',
+        })
+    for foto in fotos:
+        daftar.append({
+            'url': foto.gambar.url,
+            'judul': foto.judul or foto.keterangan or '',
+            'alt': foto.judul or foto.keterangan or properti.nama_properti,
+        })
+
+    gallery_rows = []
+    index = 0
+    size_pattern = [2, 3]
+    pattern_index = 0
+    while index < len(daftar):
+        size = size_pattern[pattern_index % len(size_pattern)]
+        gallery_rows.append(daftar[index:index + size])
+        index += size
+        pattern_index += 1
+
     return render(request, 'property_gallery.html', {
         'prop': properti,
         'is_sold': _property_is_sold(properti),
-        'gallery_images': properti.foto_galeri.all(),
+        'gallery_rows': gallery_rows,
+        'gallery_images': fotos,
         'youtube_embed_url': f'https://www.youtube-nocookie.com/embed/{youtube_id}' if youtube_id else '',
     })
 

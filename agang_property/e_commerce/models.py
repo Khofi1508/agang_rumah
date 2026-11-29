@@ -193,6 +193,10 @@ class PropertyGalleryImage(models.Model):
     properti = models.ForeignKey(Property, on_delete=models.CASCADE, related_name='foto_galeri')
     gambar = models.ImageField(upload_to='properti/galeri/')
     keterangan = models.CharField(max_length=150, blank=True)
+    judul = models.CharField(
+        max_length=80, blank=True,
+        help_text='Judul bagian rumah, contoh: Fasad Depan / Ruang Tamu. Kosongkan bila tidak ingin ditampilkan.',
+    )
     urutan = models.PositiveSmallIntegerField(default=1)
     diunggah = models.DateTimeField(auto_now_add=True)
 
