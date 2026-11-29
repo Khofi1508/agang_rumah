@@ -55,12 +55,7 @@
                 <div><div class="side-name">{{ request.user.first_name|default:request.user.username }}</div><div class="side-caption">Pelanggan Agang Property</div></div>
             </div>
 
-            <div class="side-group">
-                <p class="side-heading">Akun Saya</p>
-                <a class="side-link {% if section == 'profile' %}active{% endif %}" href="{% url 'user_dashboard' %}?section=profile"><span class="nav-icon"><svg><use href="#i-user"/></svg></span>Profil Akun</a>
-                <a class="side-link {% if section == 'password' %}active{% endif %}" href="{% url 'user_dashboard' %}?section=password"><span class="nav-icon"><svg><use href="#i-lock"/></svg></span>Ubah Password</a>
-                <a class="side-link {% if section == 'privacy' %}active{% endif %}" href="{% url 'user_dashboard' %}?section=privacy"><span class="nav-icon"><svg><use href="#i-shield"/></svg></span>Pengaturan Privasi</a>
-            </div>
+            <div class="side-group"><p class="side-heading">Ruang Pelanggan</p><a class="side-link {% if section == 'overview' %}active{% endif %}" href="{% url 'user_dashboard' %}"><span class="nav-icon"><svg><use href="#i-home"/></svg></span>Ringkasan</a></div>
             <div class="side-group">
                 <p class="side-heading">Reservasi Hunian</p>
                 <a class="side-link {% if section == 'dp' %}active{% endif %}" href="{% url 'user_dashboard' %}?section=dp"><span class="nav-icon"><svg><use href="#i-house"/></svg></span>DP Rumah <span class="side-count">{{ order_counts.all }}</span></a>
@@ -70,7 +65,12 @@
                 <a class="side-link {% if section == 'order_status' %}active{% endif %}" href="{% url 'user_dashboard' %}?section=order_status"><span class="nav-icon"><svg><use href="#i-bell"/></svg></span>Status Pesanan{% if order_counts.pending %}<span class="side-count">{{ order_counts.pending }}</span>{% endif %}</a>
                 <a class="side-link {% if section == 'site_info' %}active{% endif %}" href="{% url 'user_dashboard' %}?section=site_info"><span class="nav-icon"><svg><use href="#i-info"/></svg></span>Info Agang Property</a>
             </div>
-            <div class="side-group"><p class="side-heading">Ruang Pelanggan</p><a class="side-link {% if section == 'overview' %}active{% endif %}" href="{% url 'user_dashboard' %}"><span class="nav-icon"><svg><use href="#i-home"/></svg></span>Ringkasan</a></div>
+            <div class="side-group">
+                <p class="side-heading">Akun Saya</p>
+                <a class="side-link {% if section == 'profile' %}active{% endif %}" href="{% url 'user_dashboard' %}?section=profile"><span class="nav-icon"><svg><use href="#i-user"/></svg></span>Profil Akun</a>
+                <a class="side-link {% if section == 'password' %}active{% endif %}" href="{% url 'user_dashboard' %}?section=password"><span class="nav-icon"><svg><use href="#i-lock"/></svg></span>Ubah Password</a>
+                <a class="side-link {% if section == 'privacy' %}active{% endif %}" href="{% url 'user_dashboard' %}?section=privacy"><span class="nav-icon"><svg><use href="#i-shield"/></svg></span>Pengaturan Privasi</a>
+            </div>
             <div class="logout-link"><a href="{% url 'logout' %}"><span class="nav-icon"><svg><use href="#i-logout"/></svg></span>Keluar dari akun</a></div>
         </aside>
 
