@@ -2,6 +2,7 @@ from django.db import models
 from django.contrib.auth.models import User
 from django.core.validators import MinValueValidator, MaxValueValidator
 from django.urls import reverse
+from django.utils import timezone
 from django.utils.text import slugify
 import uuid
 
@@ -59,6 +60,28 @@ class Property(models.Model):
     harga = models.DecimalField(max_digits=15, decimal_places=0)
     harga_coret = models.DecimalField(max_digits=15, decimal_places=0, blank=True, null=True, help_text="Harga sebelum diskon/promo")
     estimasi_cicilan = models.CharField(max_length=50, default="Cicilan mulai Rp 3,3 Jt-an / bulan")
+
+    # Simulasi KPR (diatur per unit; dipakai detail unit & halaman DP)
+    suku_bunga = models.DecimalField(
+        max_digits=5, decimal_places=2, default=4.50,
+        help_text="Suku bunga fix per tahun (%), contoh 4.50",
+    )
+    suku_bunga_diperbarui = models.DateField(
+        blank=True, null=True, editable=False,
+        help_text="Terisi otomatis saat suku bunga diubah.",
+    )
+    dp_min = models.PositiveSmallIntegerField(
+        default=10, help_text="DP minimum (%). Slider bergerak kelipatan 5%.",
+    )
+    dp_max = models.PositiveSmallIntegerField(
+        default=50, help_text="DP maksimum (%).",
+    )
+    tenor_min = models.PositiveSmallIntegerField(
+        default=5, help_text="Tenor minimum (tahun). Slider bergerak kelipatan 5 tahun.",
+    )
+    tenor_max = models.PositiveSmallIntegerField(
+        default=20, help_text="Tenor maksimum (tahun).",
+    )
     
     # Badge & Status
     badge_status = models.CharField(max_length=50, default="SIAP HUNI (READY STOCK)")
@@ -119,9 +142,32 @@ class Property(models.Model):
     def __str__(self):
         return f"{self.nama_properti} ({self.lokasi_detail})"
 
+    def save(self, *args, **kwargs):
+        # Tanggal update bunga ikut bergerak hanya saat suku_bunga berubah,
+        # supaya label "BUNGA x% · PER <tanggal>" di detail unit tetap jujur.
+        if not self.suku_bunga_diperbarui:
+            self.suku_bunga_diperbarui = timezone.localdate()
+        elif self.pk:
+            previous = (
+                Property.objects.filter(pk=self.pk)
+                .values_list('suku_bunga', flat=True)
+                .first()
+            )
+            if previous is not None and previous != self.suku_bunga:
+                self.suku_bunga_diperbarui = timezone.localdate()
+                update_fields = kwargs.get('update_fields')
+                if update_fields is not None and 'suku_bunga' in update_fields:
+                    kwargs['update_fields'] = set(update_fields) | {'suku_bunga_diperbarui'}
+        super().save(*args, **kwargs)
+
     @property
     def harga_format_titik(self):
         return f"{int(self.harga):,}".replace(",", ".")
+
+    @property
+    def suku_bunga_format(self):
+        """4.50 -> '4,50' (format angka Indonesia untuk label bunga)."""
+        return f"{self.suku_bunga:.2f}".replace(".", ",")
 
     @property
     def harga_coret_format(self):
@@ -163,6 +209,14 @@ class PaymentOrder(models.Model):
     invoice_number = models.CharField(max_length=30, unique=True)
     user = models.ForeignKey(User, on_delete=models.PROTECT, related_name='property_payments')
     properti = models.ForeignKey(Property, on_delete=models.PROTECT, related_name='payment_orders')
+    JENIS_PEMBELIAN_CHOICES = [
+        ('tunai', 'Tunai (DP reservasi)'),
+        ('kpr', 'KPR (DP + simulasi angsuran)'),
+    ]
+    jenis_pembelian = models.CharField(
+        max_length=10, choices=JENIS_PEMBELIAN_CHOICES, default='kpr',
+        verbose_name='Jenis pembelian',
+    )
     jumlah_dp = models.DecimalField(max_digits=15, decimal_places=0)
     persentase_dp = models.DecimalField(max_digits=5, decimal_places=2)
     bunga_tetap = models.DecimalField(max_digits=5, decimal_places=2, default=4.50)

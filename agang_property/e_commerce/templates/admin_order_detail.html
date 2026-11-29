@@ -27,9 +27,10 @@
                 <div class="detail-row"><dt>Pelanggan</dt><dd><a href="{% url 'admin_user_edit' order.user_id %}">{{ order.user.get_full_name|default:order.user.username }} (@{{ order.user.username }})</a><br>{{ order.user.email|default:'Email belum diisi' }}</dd></div>
                 <div class="detail-row"><dt>Properti</dt><dd><a href="{% url 'admin_property_edit' order.properti_id %}">{{ order.properti.nama_properti }}</a><br>{{ order.properti.kode_properti }} · {{ order.properti.lokasi_detail }}</dd></div>
                 <div class="detail-row"><dt>Jumlah DP</dt><dd class="emphasis">Rp {{ order.jumlah_dp_format }}</dd></div>
+                <div class="detail-row"><dt>Jenis pembelian</dt><dd>{{ order.get_jenis_pembelian_display }}</dd></div>
                 <div class="detail-row"><dt>Persentase DP</dt><dd>{{ order.persentase_dp }}%</dd></div>
-                <div class="detail-row"><dt>Bunga tetap</dt><dd>{{ order.bunga_tetap }}% · {{ order.masa_bunga_tetap }} tahun</dd></div>
-                <div class="detail-row"><dt>Tenor KPR</dt><dd>{{ order.tenor_tahun }} tahun</dd></div>
+                {% if order.jenis_pembelian == 'kpr' %}<div class="detail-row"><dt>Bunga tetap</dt><dd>{{ order.bunga_tetap }}% · {{ order.masa_bunga_tetap }} tahun</dd></div>
+                <div class="detail-row"><dt>Tenor KPR</dt><dd>{{ order.tenor_tahun }} tahun</dd></div>{% endif %}
             </dl>
         </article>
         <article class="order-detail-card">

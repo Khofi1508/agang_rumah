@@ -317,9 +317,10 @@
         .sim-control-head strong { color: var(--gold); }
         .sim-control input[type="range"] { width: 100%; accent-color: var(--burgundy); }
         .range-ends { display: flex; justify-content: space-between; color: var(--text-gray); font-size: 9px; }
-        .tenor-options { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
-        .tenor-button { border: 1px solid var(--border-dark); border-radius: 6px; padding: 9px 4px; color: #d1d5db; background: var(--bg-card-inner); font: 600 10px var(--font-sans); cursor: pointer; }
-        .tenor-button.active { color: var(--gold-bright); border-color: rgba(234,179,8,.45); background: var(--burgundy); }
+        .sim-fixed-note { margin: 0; padding: 10px 12px; border: 1px dashed rgba(234,179,8,.35); border-radius: 6px; color: #d1d5db; font-size: 10.5px; background: rgba(234,179,8,.05); }
+        .sim-shortcuts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+        .sim-shortcut { border: 1px solid var(--border-dark); border-radius: 6px; padding: 6px 9px; color: #d1d5db; background: var(--bg-card-inner); font: 600 9px var(--font-sans); cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
+        .sim-shortcut.active { color: var(--gold-bright); border-color: rgba(234,179,8,.45); background: var(--burgundy); }
         .sim-result { margin-top: 22px; padding: 17px; border-radius: 8px; background: var(--burgundy); }
         .sim-result-label { color: #fecaca; font-size: 9px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
         .sim-result strong { display: block; color: var(--gold-bright); font: 700 29px var(--font-serif); margin: 3px 0 9px; }
@@ -596,37 +597,37 @@
             <!-- KOLOM KANAN (Simulasi KPR & Dedicated Concierge) -->
             <aside id="kpr-section">
                 <!-- Simulasi KPR Angsuran Bulanan -->
-                <div class="kpr-sim-card" id="mortgage-simulator" data-property-price="{{ prop.harga }}">
+                <div class="kpr-sim-card" id="mortgage-simulator"
+                     data-property-price="{{ prop.harga }}"
+                     data-rate="{{ prop.suku_bunga }}"
+                     data-dp-min="{{ prop.dp_min }}" data-dp-max="{{ prop.dp_max }}"
+                     data-tenor-min="{{ prop.tenor_min }}" data-tenor-max="{{ prop.tenor_max }}">
                     <div class="simulator-title">
                         <div><h3>Simulasi KPR</h3><p>Hitung estimasi angsuran pembiayaan bank</p></div>
-                        <span class="simulator-tag">SUKU BUNGA PROMO</span>
+                        <span class="simulator-tag">BUNGA {{ prop.suku_bunga_format }}%{% if prop.suku_bunga_diperbarui %} · PER {{ prop.suku_bunga_diperbarui|date:"j M Y"|upper }}{% endif %}</span>
                     </div>
                     <div class="sim-price-row"><span>HARGA PROPERTI</span><strong>Rp {{ prop.harga_format_titik }}</strong></div>
                     <div class="sim-control">
-                        <div class="sim-control-head"><span>Uang Muka / Down Payment (DP)</span><strong><span id="dp-percent">10</span>% (<span id="dp-amount">Rp 0</span>)</strong></div>
-                        <input id="dp-range" type="range" min="5" max="50" step="1" value="10" aria-label="Persentase uang muka">
-                        <div class="range-ends"><span>Min: 5%</span><span>20%</span><span>Max: 50%</span></div>
+                        <div class="sim-control-head"><span>Uang Muka / Down Payment (DP)</span><strong><span id="dp-percent">{{ prop.dp_min }}</span>% (<span id="dp-amount">Rp 0</span>)</strong></div>
+                        <input id="dp-range" type="range" min="{{ prop.dp_min }}" max="{{ prop.dp_max }}" step="5" value="{{ prop.dp_min }}" aria-label="Persentase uang muka">
+                        <div class="range-ends"><span>Min: {{ prop.dp_min }}%</span><span>Max: {{ prop.dp_max }}%</span></div>
+                        <div class="sim-shortcuts" id="dp-shortcuts" role="group" aria-label="Pilihan cepat uang muka"></div>
                     </div>
                     <div class="sim-control">
-                        <div class="sim-control-head"><span>Suku Bunga Fix per Tahun</span><strong><span id="interest-value">4.50</span>% p.a.</strong></div>
-                        <input id="interest-range" type="range" min="3.5" max="10" step="0.5" value="4.5" aria-label="Suku bunga tahunan">
-                        <div class="range-ends"><span>3.5% Promo</span><span>6.5% Standard</span><span>10%</span></div>
+                        <div class="sim-control-head"><span>Suku Bunga Fix per Tahun</span><strong>{{ prop.suku_bunga_format }}% p.a.</strong></div>
+                        <p class="sim-fixed-note">Bunga fix mengikuti ketentuan Agang Property{% if prop.suku_bunga_diperbarui %}, diperbarui per {{ prop.suku_bunga_diperbarui|date:"j F Y" }}{% endif %}.</p>
                     </div>
                     <div class="sim-control">
-                        <div class="sim-control-head"><span>Jangka Waktu Tenor</span><strong><span id="tenor-value">15</span> Tahun</strong></div>
-                        <div class="tenor-options" role="group" aria-label="Jangka waktu KPR">
-                            <button class="tenor-button" type="button" data-years="5">5 Thn</button>
-                            <button class="tenor-button" type="button" data-years="10">10 Thn</button>
-                            <button class="tenor-button active" type="button" data-years="15">15 Thn</button>
-                            <button class="tenor-button" type="button" data-years="20">20 Thn</button>
-                        </div>
+                        <div class="sim-control-head"><span>Jangka Waktu Tenor</span><strong><span id="tenor-value">{{ prop.tenor_min }}</span> Tahun</strong></div>
+                        <input id="tenor-range" type="range" min="{{ prop.tenor_min }}" max="{{ prop.tenor_max }}" step="5" value="{{ prop.tenor_min }}" aria-label="Jangka waktu KPR dalam tahun">
+                        <div class="range-ends"><span id="tenor-months">= {{ prop.tenor_min }} bulan</span><span>Max: {{ prop.tenor_max }} tahun</span></div>
                     </div>
                     <div class="sim-result">
                         <span class="sim-result-label">Estimasi Angsuran Bulanan</span>
                         <strong id="monthly-payment">Rp 0</strong>
                         <div class="sim-result-detail"><span>Plafon pinjaman</span><b id="loan-amount">Rp 0</b></div>
                     </div>
-                    {% if is_sold %}<span class="btn-preapproval" aria-disabled="true">UNIT SUDAH SOLD</span>{% else %}<a href="{% url 'payment_create' prop.pk %}" class="btn-preapproval">SIMULASIKAN &amp; LANJUT KE DP</a>{% endif %}
+                    {% if is_sold %}<span class="btn-preapproval" aria-disabled="true">UNIT SUDAH SOLD</span>{% else %}<a href="{% url 'payment_create' prop.pk %}?mode=kpr" id="kpr-continue" class="btn-preapproval">SIMULASIKAN &amp; LANJUT KE DP</a>{% endif %}
                     <p class="kpr-note">*Simulasi indikatif. Angsuran final mengikuti penilaian dan ketentuan bank.</p>
                 </div>
 
@@ -726,37 +727,66 @@
             const card = document.getElementById('mortgage-simulator');
             if (!card) return;
             const price = Number(card.dataset.propertyPrice);
+            const annualRate = Number(card.dataset.rate) / 100;
             const dpRange = document.getElementById('dp-range');
-            const interestRange = document.getElementById('interest-range');
-            const tenorButtons = [...document.querySelectorAll('.tenor-button')];
+            const tenorRange = document.getElementById('tenor-range');
+            const dpShortcuts = document.getElementById('dp-shortcuts');
+            const continueLink = document.getElementById('kpr-continue');
+            const continueBase = continueLink ? continueLink.href.split('?')[0] : '';
             const rupiah = new Intl.NumberFormat('id-ID', { maximumFractionDigits: 0 });
-            let years = 15;
+
+            // Tombol pintas DP: mulai dari DP minimum, kelipatan 10, batas atas selalu tampil.
+            const dpMin = Number(dpRange.min);
+            const dpMax = Number(dpRange.max);
+            const quickValues = [];
+            for (let value = dpMin; value <= dpMax; value += 10) quickValues.push(value);
+            if (quickValues[quickValues.length - 1] !== dpMax) quickValues.push(dpMax);
+            quickValues.forEach((value) => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'sim-shortcut';
+                button.dataset.value = value;
+                button.textContent = value + '%';
+                button.addEventListener('click', () => {
+                    dpRange.value = value;
+                    updateSimulation();
+                });
+                dpShortcuts.appendChild(button);
+            });
+
+            // Default tenor 15 tahun kalau masuk rentang unit, kalau tidak mulai dari minimum.
+            if (tenorRange) {
+                const tenorMin = Number(tenorRange.min);
+                const tenorMax = Number(tenorRange.max);
+                tenorRange.value = (15 >= tenorMin && 15 <= tenorMax) ? 15 : tenorMin;
+            }
 
             function updateSimulation() {
                 const dpPercent = Number(dpRange.value);
-                const annualRate = Number(interestRange.value) / 100;
+                const years = tenorRange ? Number(tenorRange.value) : 0;
                 const principal = price * (1 - dpPercent / 100);
                 const months = years * 12;
                 const monthlyRate = annualRate / 12;
-                const monthly = monthlyRate === 0
-                    ? principal / months
-                    : principal * monthlyRate / (1 - Math.pow(1 + monthlyRate, -months));
+                const monthly = months > 0 && monthlyRate > 0
+                    ? principal * monthlyRate / (1 - Math.pow(1 + monthlyRate, -months))
+                    : 0;
 
                 document.getElementById('dp-percent').textContent = dpPercent;
                 document.getElementById('dp-amount').textContent = `Rp ${rupiah.format(price * dpPercent / 100)}`;
-                document.getElementById('interest-value').textContent = Number(interestRange.value).toFixed(2);
                 document.getElementById('tenor-value').textContent = years;
+                document.getElementById('tenor-months').textContent = `= ${months} bulan`;
                 document.getElementById('loan-amount').textContent = `Rp ${rupiah.format(principal)}`;
                 document.getElementById('monthly-payment').textContent = `Rp ${rupiah.format(monthly)}`;
+                dpShortcuts.querySelectorAll('.sim-shortcut').forEach((button) => {
+                    button.classList.toggle('active', Number(button.dataset.value) === dpPercent);
+                });
+                if (continueLink) {
+                    continueLink.href = `${continueBase}?mode=kpr&dp=${dpPercent}&tenor=${years}`;
+                }
             }
 
             dpRange.addEventListener('input', updateSimulation);
-            interestRange.addEventListener('input', updateSimulation);
-            tenorButtons.forEach((button) => button.addEventListener('click', () => {
-                years = Number(button.dataset.years);
-                tenorButtons.forEach((item) => item.classList.toggle('active', item === button));
-                updateSimulation();
-            }));
+            if (tenorRange) tenorRange.addEventListener('input', updateSimulation);
             updateSimulation();
         })();
     </script>

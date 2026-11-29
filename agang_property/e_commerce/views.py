@@ -584,6 +584,7 @@ def admin_properties_view(request):
 PROPERTY_FIELDSETS = (
     ('Identitas dan lokasi', ('kategori', 'nama_cluster', 'nama_properti', 'kode_properti', 'kota', 'lokasi_detail')),
     ('Harga, badge, dan status', ('harga', 'harga_coret', 'estimasi_cicilan', 'badge_status', 'badge_kedua', 'badge_ketiga', 'status_legalitas', 'status_penjualan', 'tampil_di_home')),
+    ('Simulasi KPR', ('suku_bunga', 'dp_min', 'dp_max', 'tenor_min', 'tenor_max')),
     ('Foto dan deskripsi', ('gambar_utama', 'deskripsi_singkat', 'deskripsi_panjang', 'youtube_video_url')),
     ('Spesifikasi unit', ('jumlah_lantai', 'kamar_tidur', 'kamar_mandi', 'luas_bangunan', 'luas_tanah', 'arah_hadap', 'daftar_furnitur', 'fasilitas_lingkungan')),
     ('Legalitas dan konstruksi', ('status_kepemilikan', 'daya_listrik', 'sumber_air', 'pondasi', 'struktur_dinding', 'kusen_jendela', 'lantai_utama', 'sanitari_km', 'rangka_atap', 'lebar_jalan_row')),
@@ -1208,6 +1209,13 @@ def _youtube_video_id(url):
     return video_id if video_id and all(ch.isalnum() or ch in '_-' for ch in video_id) else ''
 
 
+def _snap_to_step(value, minimum, maximum, step):
+    """Bulatkan nilai slider ke kelipatan `step` yang dimulai dari `minimum`."""
+    value = min(max(value, minimum), maximum)
+    steps = round((value - minimum) / step)
+    return min(minimum + steps * step, maximum)
+
+
 @login_required(login_url='login')
 def payment_create_view(request, pk):
     if request.user.is_superuser:
@@ -1224,15 +1232,21 @@ def payment_create_view(request, pk):
                 'dan MIDTRANS_NOTIFICATION_URL HTTPS pada .env.'
             )
             return redirect('payment_create', pk=properti.pk)
+        mode = 'kpr' if request.POST.get('mode') == 'kpr' else 'tunai'
         try:
-            dp_percent = Decimal(request.POST.get('dp_percent', '10'))
+            dp_percent = Decimal(str(request.POST.get('dp_percent') or properti.dp_min))
+            tenor_tahun = int(request.POST.get('tenor_tahun') or properti.tenor_min)
         except (InvalidOperation, TypeError, ValueError):
-            messages.error(request, 'Nilai persentase DP tidak valid. Silakan periksa kembali.')
+            messages.error(request, 'Nilai persentase DP atau tenor tidak valid. Silakan periksa kembali.')
             return redirect('payment_create', pk=properti.pk)
 
-        if not (Decimal('1') <= dp_percent <= Decimal('50')):
-            messages.error(request, 'DP harus berada di antara 1% sampai 50%.')
+        if not (Decimal(properti.dp_min) <= dp_percent <= Decimal(properti.dp_max)):
+            messages.error(
+                request,
+                f'DP untuk unit ini harus berada di antara {properti.dp_min}% sampai {properti.dp_max}%.'
+            )
             return redirect('payment_create', pk=properti.pk)
+        tenor_tahun = max(properti.tenor_min, min(tenor_tahun, properti.tenor_max))
         now = timezone.now()
         invoice = f"AGDP{now:%y%m%d%H%M%S}{uuid.uuid4().hex[:6].upper()}"
         with transaction.atomic():
@@ -1248,11 +1262,12 @@ def payment_create_view(request, pk):
                 invoice_number=invoice,
                 user=request.user,
                 properti=properti,
+                jenis_pembelian=mode,
                 jumlah_dp=amount,
                 persentase_dp=dp_percent,
-                bunga_tetap=Decimal('4.50'),
+                bunga_tetap=properti.suku_bunga,
                 masa_bunga_tetap=1,
-                tenor_tahun=15,
+                tenor_tahun=tenor_tahun if mode == 'kpr' else 0,
                 metode_pembayaran='Midtrans Snap',
                 payment_gateway='midtrans',
                 jatuh_tempo=now + timedelta(hours=24),
@@ -1272,10 +1287,23 @@ def payment_create_view(request, pk):
             return redirect('payment_create', pk=properti.pk)
         return redirect(payment_order.payment_url)
 
+    mode = 'kpr' if request.GET.get('mode') == 'kpr' else 'tunai'
+    try:
+        dp_value = int(request.GET.get('dp') or properti.dp_min)
+    except (TypeError, ValueError):
+        dp_value = properti.dp_min
+    try:
+        tenor_value = int(request.GET.get('tenor') or properti.tenor_min)
+    except (TypeError, ValueError):
+        tenor_value = properti.tenor_min
     return render(request, 'payment_create.html', {
         'prop': properti,
         'payment_configured': midtrans_is_configured(),
         'midtrans_notification_url': settings.MIDTRANS_NOTIFICATION_URL,
+        # Nilai dari tombol "Simulasikan & lanjut ke DP" — di-clamp & di-snap ke batas unit.
+        'mode': mode,
+        'dp_value': _snap_to_step(dp_value, properti.dp_min, properti.dp_max, 5),
+        'tenor_value': _snap_to_step(tenor_value, properti.tenor_min, properti.tenor_max, 5),
     })
 
 

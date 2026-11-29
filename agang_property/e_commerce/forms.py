@@ -23,6 +23,7 @@ class PropertyForm(forms.ModelForm):
         fields = (
             'kategori', 'nama_cluster', 'nama_properti', 'kode_properti',
             'kota', 'lokasi_detail', 'harga', 'harga_coret', 'estimasi_cicilan',
+            'suku_bunga', 'dp_min', 'dp_max', 'tenor_min', 'tenor_max',
             'badge_status', 'badge_kedua', 'badge_ketiga', 'status_legalitas',
             'status_penjualan', 'gambar_utama', 'deskripsi_singkat',
             'deskripsi_panjang', 'youtube_video_url', 'jumlah_lantai',
@@ -45,6 +46,9 @@ class PropertyForm(forms.ModelForm):
             'kota': 'Kota', 'lokasi_detail': 'Lokasi detail', 'harga': 'Harga (Rp)',
             'harga_coret': 'Harga sebelum promo (opsional)',
             'estimasi_cicilan': 'Teks estimasi cicilan', 'badge_status': 'Badge utama',
+            'suku_bunga': 'Suku bunga fix saat ini (% per tahun)',
+            'dp_min': 'DP minimum (%)', 'dp_max': 'DP maksimum (%)',
+            'tenor_min': 'Tenor minimum (tahun)', 'tenor_max': 'Tenor maksimum (tahun)',
             'badge_kedua': 'Badge kedua', 'badge_ketiga': 'Badge ketiga',
             'status_legalitas': 'Status unit / legalitas',
             'status_penjualan': 'Status penjualan', 'gambar_utama': 'Foto utama',
@@ -71,6 +75,24 @@ class PropertyForm(forms.ModelForm):
         for field in self.fields.values():
             field.widget.attrs['class'] = 'admin-input'
         self.fields['tampil_di_home'].widget.attrs['class'] = 'admin-check'
+
+    def clean(self):
+        cleaned = super().clean()
+        dp_min, dp_max = cleaned.get('dp_min'), cleaned.get('dp_max')
+        tenor_min, tenor_max = cleaned.get('tenor_min'), cleaned.get('tenor_max')
+        if dp_min is not None and dp_min < 1:
+            self.add_error('dp_min', 'DP minimum minimal 1%.')
+        if dp_max is not None and dp_max > 90:
+            self.add_error('dp_max', 'DP maksimum tidak boleh melebihi 90%.')
+        if dp_min is not None and dp_max is not None and dp_min >= dp_max:
+            self.add_error('dp_max', 'DP maksimum harus lebih besar dari DP minimum.')
+        if tenor_min is not None and tenor_min < 1:
+            self.add_error('tenor_min', 'Tenor minimum minimal 1 tahun.')
+        if tenor_max is not None and tenor_max > 40:
+            self.add_error('tenor_max', 'Tenor maksimum tidak boleh melebihi 40 tahun.')
+        if tenor_min is not None and tenor_max is not None and tenor_min >= tenor_max:
+            self.add_error('tenor_max', 'Tenor maksimum harus lebih besar dari tenor minimum.')
+        return cleaned
 
 
 class PropertyCategoryForm(forms.ModelForm):
