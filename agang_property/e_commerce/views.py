@@ -1127,6 +1127,11 @@ def catalog_view(request):
         'properties': page_obj,
         'total_terdaftar': total_terdaftar,
         'total_tampil': properties_list.count(),
+        # Gambar pertama katalog dipakai untuk og:image / preview tautan.
+        'seo_image': (
+            page_obj.object_list[0].gambar_utama.url
+            if page_obj.object_list and page_obj.object_list[0].gambar_utama else ''
+        ),
     }
     return render(request, 'katalog.html', context)
 

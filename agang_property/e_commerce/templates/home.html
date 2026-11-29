@@ -5,11 +5,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Agang Property - Anything You Want, Ready in Here</title>
+    {% include 'partials/seo_head.html' with seo_title="Agang Property - Anything You Want, Ready in Here" seo_description="Agang Property menghadirkan rumah siap huni bersertifikat SHM di Makassar dan sekitarnya. Lihat katalog unit, simulasi KPR, dan jadwalkan survei lokasi bersama tim kami." seo_image=hero_slides.0.gambar.url %}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "RealEstateAgent",
+      "name": "Agang Property",
+      "description": "Agen properti yang membantu pembelian rumah siap huni bersertifikat SHM di Makassar dan sekitarnya.",
+      "url": "{{ request.scheme }}://{{ request.get_host }}/",
+      "telephone": "{{ site_settings.telepon_kontak|default:'+6287890518616' }}",
+      "email": "{{ site_settings.email_kontak|default:'halo@agangproperty.id' }}",
+      "priceRange": "Rp 300.000.000 - Rp 8.500.000.000",
+      "areaServed": {"@type": "City", "name": "Makassar"},
+      "address": {"@type": "PostalAddress", "addressLocality": "Makassar", "addressRegion": "Sulawesi Selatan", "addressCountry": "ID", "streetAddress": "{{ site_settings.alamat|default:'Makassar'|escapejs }}"},
+      "sameAs": [{% if site_settings.instagram_url %}"{{ site_settings.instagram_url }}"{% endif %}{% if site_settings.instagram_url and site_settings.facebook_url %},{% endif %}{% if site_settings.facebook_url %}"{{ site_settings.facebook_url }}"{% endif %}]
+    }
+    </script>
     {% include 'partials/site_favicon.html' %}
     <!-- Google Fonts: Playfair Display (Serif) & Plus Jakarta Sans (Sans-Serif) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    {% if hero_slides %}<link rel="preload" as="image" href="{{ hero_slides.0.gambar.url }}" fetchpriority="high">{% endif %}
     {% include 'partials/site_icon_styles.html' %}
     
     <style>
@@ -174,7 +191,7 @@
             margin-bottom: 22px;
         }
 
-        .hero h1 {
+        .hero h1, .hero h2 {
             font-family: var(--font-serif);
             font-size: 56px;
             font-weight: 600;
@@ -182,7 +199,7 @@
             margin-bottom: 20px;
         }
 
-        .hero h1 span {
+        .hero h1 span, .hero h2 span {
             display: block;
             font-family: var(--font-sans);
             color: var(--gold);
@@ -892,7 +909,7 @@
             .search-bar, .property-grid, .review-grid, .upcoming-grid, .footer-grid {
                 grid-template-columns: 1fr;
             }
-            .hero h1 { font-size: 40px; }
+            .hero h1, .hero h2 { font-size: 40px; }
             .nav-links { display: none; }
         }
         @media (prefers-reduced-motion: reduce) {
@@ -949,7 +966,7 @@
                 {% for slide in hero_slides %}
                     <div class="hero-copy {% if forloop.first %}active{% endif %}" data-hero-copy data-index="{{ forloop.counter0 }}" {% if not forloop.first %}aria-hidden="true"{% endif %}>
                         <div class="badge-masterpiece"><span>●</span> {{ slide.tagline }}</div>
-                        <h1>{{ slide.judul }}<span>{{ slide.judul_aksen }}</span></h1>
+                        {% if forloop.first %}<h1>{{ slide.judul }}<span>{{ slide.judul_aksen }}</span></h1>{% else %}<h2>{{ slide.judul }}<span>{{ slide.judul_aksen }}</span></h2>{% endif %}
                         <p class="hero-desc">{{ slide.deskripsi }}</p>
                         <a class="hero-cta" href="#catalog">{{ slide.label_tombol }} <span aria-hidden="true">→</span></a>
                     </div>
@@ -1056,7 +1073,7 @@
                 <div class="prop-card">
                     <div class="prop-img-wrap">
                         {% if prop.gambar_utama %}
-                            <img src="{{ prop.gambar_utama.url }}" alt="{{ prop.nama_properti }}">
+                            <img loading="lazy" decoding="async" src="{{ prop.gambar_utama.url }}" alt="{{ prop.nama_properti }}">
                         {% endif %}
                         {% if prop.status_penjualan == 'sold' %}
                             <span class="badge-top-right" style="background:#8f1d2c">SOLD · TERJUAL</span>
@@ -1087,7 +1104,7 @@
                 <!-- Fallback Data Sesuai Prototipe (Muncul jika Admin belum menginput data) -->
                 <div class="prop-card">
                     <div class="prop-img-wrap">
-                        <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80" alt="Rumah Tinggal Cluster">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80" alt="Rumah Tinggal Cluster">
                         <span class="badge-top-right">Siap Huni</span>
                         <span class="badge-bottom-left">Panakkukang, Makassar</span>
                     </div>
@@ -1110,7 +1127,7 @@
 
                 <div class="prop-card">
                     <div class="prop-img-wrap">
-                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Luxury Home With Green">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Luxury Home With Green">
                         <span class="badge-top-right">Green Living</span>
                         <span class="badge-bottom-left">Antang Raya, Makassar</span>
                     </div>
@@ -1133,7 +1150,7 @@
 
                 <div class="prop-card">
                     <div class="prop-img-wrap">
-                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" alt="Home Surrounded by Nature">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" alt="Home Surrounded by Nature">
                         <span class="badge-top-right">Prestige Signature</span>
                         <span class="badge-bottom-left">Somba Opu, Gowa</span>
                     </div>
@@ -1348,9 +1365,10 @@
                         Menghadirkan mahakarya arsitektur hunian eksklusif dan investasi properti prestisius dengan privasi optimal serta standar kenyamanan tertinggi.
                     </p>
                     <div class="social-icons">
-                        <a href="#" aria-label="Website"><svg class="ap-icon" aria-hidden="true"><use href="#ap-globe"/></svg></a>
-                        <a href="#" aria-label="Instagram"><svg class="ap-icon" aria-hidden="true"><use href="#ap-instagram"/></svg></a>
-                        <a href="#" aria-label="YouTube"><svg class="ap-icon" aria-hidden="true"><use href="#ap-play"/></svg></a>
+                        <a href="https://wa.me/{{ site_settings.whatsapp|default:'6287890518616' }}?text=Halo%20Agang%20Property%2C%20saya%20ingin%20bertanya%20tentang%20unit%20rumah." target="_blank" rel="noopener" aria-label="WhatsApp Agang Property"><svg class="ap-icon" aria-hidden="true"><use href="#ap-message"/></svg></a>
+                        {% if site_settings.instagram_url %}<a href="{{ site_settings.instagram_url }}" target="_blank" rel="noopener" aria-label="Instagram Agang Property"><svg class="ap-icon" aria-hidden="true"><use href="#ap-instagram"/></svg></a>{% endif %}
+                        {% if site_settings.facebook_url %}<a href="{{ site_settings.facebook_url }}" target="_blank" rel="noopener" aria-label="Facebook Agang Property"><svg class="ap-icon" aria-hidden="true"><use href="#ap-globe"/></svg></a>{% endif %}
+                        <a href="https://www.google.com/maps/search/?api=1&amp;query={{ site_settings.alamat|default:'Makassar'|urlencode }}" target="_blank" rel="noopener" aria-label="Lokasi Agang Property di Google Maps"><svg class="ap-icon" aria-hidden="true"><use href="#ap-location"/></svg></a>
                     </div>
                 </div>
 

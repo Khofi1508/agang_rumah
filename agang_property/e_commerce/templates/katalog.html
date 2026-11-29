@@ -5,6 +5,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Katalog Mahakarya Properti - Agang Property</title>
+    {% include 'partials/seo_head.html' with seo_title="Katalog Rumah Siap Huni Makassar - Agang Property" seo_description="Katalog properti Agang Property di Makassar dan sekitarnya: rumah siap huni bersertifikat SHM mulai Rp 460 juta. Filter unit berdasarkan lokasi, kategori, dan anggaran." seo_image=seo_image %}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "Katalog Properti Agang Property",
+      "description": "Daftar rumah siap huni bersertifikat SHM di Makassar dan sekitarnya.",
+      "url": "{{ request.build_absolute_uri }}",
+      "isPartOf": {"@type": "WebSite", "name": "Agang Property", "url": "{{ request.scheme }}://{{ request.get_host }}/"}
+    }
+    </script>
     {% include 'partials/site_favicon.html' %}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1009,7 +1020,7 @@
                 <div class="cat-card">
                     <div class="cat-img-box">
                         {% if prop.gambar_utama %}
-                            <img src="{{ prop.gambar_utama.url }}" alt="{{ prop.nama_properti }}">
+                            <img loading="lazy" decoding="async" src="{{ prop.gambar_utama.url }}" alt="{{ prop.nama_properti }}">
                         {% endif %}
                         <div class="cat-img-overlay"></div>
                         <div class="top-badges">
@@ -1048,7 +1059,7 @@
                 <!-- 6 Kartu Prototipe Bawaan (Tampil jika database kosong / pencarian belum diisi) -->
                 <div class="cat-card">
                     <div class="cat-img-box">
-                        <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80" alt="Rumah Tinggal Cluster">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80" alt="Rumah Tinggal Cluster">
                         <div class="cat-img-overlay"></div>
                         <div class="top-badges">
                             <span class="b-red">SIAP HUNI</span>
@@ -1082,7 +1093,7 @@
 
                 <div class="cat-card">
                     <div class="cat-img-box">
-                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Virginia Park Luxury">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Virginia Park Luxury">
                         <div class="cat-img-overlay"></div>
                         <div class="top-badges">
                             <span class="b-red">ECO-LIVING</span>
@@ -1116,7 +1127,7 @@
 
                 <div class="cat-card">
                     <div class="cat-img-box">
-                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" alt="The Mutiara Springs">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" alt="The Mutiara Springs">
                         <div class="cat-img-overlay"></div>
                         <div class="top-badges">
                             <span class="b-red">PRESTIGE SIGNATURE</span>
@@ -1150,7 +1161,7 @@
 
                 <div class="cat-card">
                     <div class="cat-img-box">
-                        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80" alt="CitraLand Grand Boulevard">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80" alt="CitraLand Grand Boulevard">
                         <div class="cat-img-overlay"></div>
                         <div class="top-badges">
                             <span class="b-red">BEST SELLER</span>
@@ -1184,7 +1195,7 @@
 
                 <div class="cat-card">
                     <div class="cat-img-box">
-                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80" alt="The Lakeview Pavilion Villa">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80" alt="The Lakeview Pavilion Villa">
                         <div class="cat-img-overlay"></div>
                         <div class="top-badges">
                             <span class="b-red">WATERFRONT LUXURY</span>
@@ -1218,7 +1229,7 @@
 
                 <div class="cat-card">
                     <div class="cat-img-box">
-                        <img src="https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=800&q=80" alt="Artisan Facade Townhouse">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=800&q=80" alt="Artisan Facade Townhouse">
                         <div class="cat-img-overlay"></div>
                         <div class="top-badges">
                             <span class="b-red">INDENT TAHAP 1</span>
@@ -1310,7 +1321,7 @@
                 </div>
                 <div class="kpr-actions">
                     <a href="#footer" class="btn-kpr-sim">SIMULASI<br>KALKULATOR<br>KPR</a>
-                    <a href="https://wa.me/628118900234" target="_blank" class="btn-kpr-consult">HUBUNGI<br>KONSULTAN<br>KAMI</a>
+                    <a href="https://wa.me/{{ site_settings.whatsapp|default:'6287890518616' }}" target="_blank" class="btn-kpr-consult">HUBUNGI<br>KONSULTAN<br>KAMI</a>
                 </div>
             </div>
 
@@ -1329,9 +1340,10 @@
                         Menghadirkan mahakarya arsitektur hunian eksklusif dan investasi properti prestisius dengan privasi optimal serta standar kenyamanan tertinggi.
                     </p>
                     <div class="social-icons">
-                        <a href="#" aria-label="Website"><svg class="ap-icon" aria-hidden="true"><use href="#ap-globe"/></svg></a>
-                        <a href="#" aria-label="Instagram"><svg class="ap-icon" aria-hidden="true"><use href="#ap-instagram"/></svg></a>
-                        <a href="#" aria-label="YouTube"><svg class="ap-icon" aria-hidden="true"><use href="#ap-play"/></svg></a>
+                        <a href="https://wa.me/{{ site_settings.whatsapp|default:'6287890518616' }}?text=Halo%20Agang%20Property%2C%20saya%20ingin%20bertanya%20tentang%20unit%20rumah." target="_blank" rel="noopener" aria-label="WhatsApp Agang Property"><svg class="ap-icon" aria-hidden="true"><use href="#ap-message"/></svg></a>
+                        {% if site_settings.instagram_url %}<a href="{{ site_settings.instagram_url }}" target="_blank" rel="noopener" aria-label="Instagram Agang Property"><svg class="ap-icon" aria-hidden="true"><use href="#ap-instagram"/></svg></a>{% endif %}
+                        {% if site_settings.facebook_url %}<a href="{{ site_settings.facebook_url }}" target="_blank" rel="noopener" aria-label="Facebook Agang Property"><svg class="ap-icon" aria-hidden="true"><use href="#ap-globe"/></svg></a>{% endif %}
+                        <a href="https://www.google.com/maps/search/?api=1&amp;query={{ site_settings.alamat|default:'Makassar'|urlencode }}" target="_blank" rel="noopener" aria-label="Lokasi Agang Property di Google Maps"><svg class="ap-icon" aria-hidden="true"><use href="#ap-location"/></svg></a>
                     </div>
                 </div>
 

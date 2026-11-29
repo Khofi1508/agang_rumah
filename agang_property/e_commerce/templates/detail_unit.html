@@ -5,6 +5,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ prop.nama_properti }} - Agang Property</title>
+    {% include 'partials/seo_head.html' with seo_title=prop.nama_properti|add:" - Rumah Dijual di "|add:prop.kota|add:" | Agang Property" seo_description=prop.seo_description seo_image=prop.gambar_utama.url seo_type="product" %}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Residence",
+          "name": "{{ prop.nama_properti|escapejs }}",
+          "description": "{{ prop.deskripsi_singkat|striptags|truncatewords:40|escapejs }}",
+          "url": "{{ request.build_absolute_uri }}",
+          {% if prop.gambar_utama %}"image": ["{{ request.scheme }}://{{ request.get_host }}{{ prop.gambar_utama.url }}"],{% endif %}
+          "address": {"@type": "PostalAddress", "streetAddress": "{{ prop.lokasi_detail|escapejs }}", "addressLocality": "{{ prop.kota|escapejs }}", "addressRegion": "Sulawesi Selatan", "addressCountry": "ID"},
+          "floorSize": {"@type": "QuantitativeValue", "value": {{ prop.luas_bangunan }}, "unitCode": "MTK"},
+          "offers": {"@type": "Offer", "price": "{{ prop.harga }}", "priceCurrency": "IDR", "availability": "https://schema.org/{% if is_sold %}SoldOut{% else %}InStock{% endif %}", "url": "{{ request.build_absolute_uri }}", "seller": {"@type": "RealEstateAgent", "name": "Agang Property"}}
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Beranda", "item": "{{ request.scheme }}://{{ request.get_host }}/"},
+            {"@type": "ListItem", "position": 2, "name": "Katalog", "item": "{{ request.scheme }}://{{ request.get_host }}{% url 'catalog' %}"},
+            {"@type": "ListItem", "position": 3, "name": "{{ prop.nama_properti|escapejs }}"}
+          ]
+        }
+      ]
+    }
+    </script>
     {% include 'partials/site_favicon.html' %}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -412,7 +438,7 @@
                 <li><a href="{% url 'about_us' %}">ABOUT US</a></li>
                 <li><a href="#contact-footer">CONTACT</a></li>
             </ul>
-            <a href="https://wa.me/628118900234" class="btn-konsultasi" target="_blank">KONSULTASI MARKETING</a>
+            <a href="https://wa.me/{{ site_settings.whatsapp|default:'6287890518616' }}" class="btn-konsultasi" target="_blank">KONSULTASI MARKETING</a>
         </div>
     </header>
 
@@ -463,27 +489,27 @@
         <div class="gallery-grid" id="property-gallery">
             <a class="main-img-box" href="{% url 'property_gallery' prop.pk %}" aria-label="Buka galeri {{ prop.nama_properti }}">
                 {% if prop.gambar_utama %}
-                    <img src="{{ prop.gambar_utama.url }}" alt="{{ prop.nama_properti }}">
+                    <img src="{{ prop.gambar_utama.url }}" alt="{{ prop.nama_properti }}" fetchpriority="high" decoding="async">
                 {% endif %}
                 <span class="img-tag-label">TAMPAK FASAD UTAMA</span>
             </a>
             <div class="sub-img-grid">
                 {% for foto in gallery_images %}
                     <a class="sub-img-box" href="{% url 'property_gallery' prop.pk %}" aria-label="Buka galeri {{ prop.nama_properti }}">
-                        <img src="{{ foto.gambar.url }}" alt="{{ foto.keterangan|default:prop.nama_properti }}">
+                        <img loading="lazy" decoding="async" src="{{ foto.gambar.url }}" alt="{{ foto.keterangan|default:prop.nama_properti }}">
                         <span class="img-tag-label">{{ foto.keterangan|default:'Foto properti' }}</span>
                     </a>
                 {% empty %}
                     {% if prop.gambar_utama %}
                         <a class="sub-img-box" href="{% url 'property_gallery' prop.pk %}" aria-label="Buka galeri {{ prop.nama_properti }}">
-                            <img src="{{ prop.gambar_utama.url }}" alt="{{ prop.nama_properti }}">
+                            <img loading="lazy" decoding="async" src="{{ prop.gambar_utama.url }}" alt="{{ prop.nama_properti }}">
                             <span class="img-tag-label">Lihat galeri lengkap</span>
                         </a>
                     {% endif %}
                 {% endfor %}
                 {% if prop.youtube_video_url %}
                     <a class="sub-img-box" href="{% url 'property_gallery' prop.pk %}" aria-label="Buka video {{ prop.nama_properti }}">
-                        {% if prop.gambar_utama %}<img src="{{ prop.gambar_utama.url }}" alt="Video {{ prop.nama_properti }}">{% endif %}
+                        {% if prop.gambar_utama %}<img loading="lazy" decoding="async" src="{{ prop.gambar_utama.url }}" alt="Video {{ prop.nama_properti }}">{% endif %}
                         <span class="img-tag-label">▶ Tonton video properti</span>
                     </a>
                 {% endif %}
@@ -501,7 +527,7 @@
                     <strong>Butuh denah & informasi lengkap?</strong>
                     <span>Minta e-brochure unit ini melalui konsultan kami.</span>
                 </div>
-                <a class="brochure-action" href="https://wa.me/628118900234?text=Halo%20Agang%20Property,%20saya%20ingin%20meminta%20e-brochure%20dan%20denah%20{{ prop.nama_properti|urlencode }}" target="_blank" rel="noopener">Minta Brosur</a>
+                <a class="brochure-action" href="https://wa.me/{{ site_settings.whatsapp|default:'6287890518616' }}?text=Halo%20Agang%20Property,%20saya%20ingin%20meminta%20e-brochure%20dan%20denah%20{{ prop.nama_properti|urlencode }}" target="_blank" rel="noopener">Minta Brosur</a>
             </div>
         </section>
 
@@ -635,7 +661,7 @@
                 <div class="concierge-card">
                     <span style="font-size: 10px; font-weight: 700; color: var(--gold); letter-spacing: 1px; text-transform: uppercase; display: block; margin-bottom: 12px;">DEDICATED CONCIERGE</span>
                     <div class="concierge-header">
-                        <img alt="Kholid Firdaus" class="concierge-avatar">
+                        <img loading="lazy" decoding="async" alt="Kholid Firdaus" class="concierge-avatar">
                         <div>
                             <h4 class="concierge-name">Kholid Firdaus</h4>
                             <span class="concierge-role">Senior Property Advisor Agang</span>
@@ -644,8 +670,8 @@
                     </div>
                     <p class="concierge-desc">Butuh negosiasi harga, pendampingan legalitas sertifikat, atau ingin survey ke unit langsung? Saya siap memandu Anda secara privat.</p>
                     <div class="concierge-actions">
-                        <a href="tel:+628118900234" class="btn-c-telp"><svg class="ap-icon" aria-hidden="true"><use href="#ap-phone"/></svg> TELEPON</a>
-                        <a href="https://wa.me/628118900234?text=Halo%20Pak%20Deng%20Kolit,%20saya%20ingin%20berkonsultasi%20privat%20terkait%20unit%20{{ prop.nama_properti }}" target="_blank" class="btn-c-wa"><svg class="ap-icon" aria-hidden="true"><use href="#ap-message"/></svg> WHATSAPP</a>
+                        <a href="tel:{{ site_settings.telepon_kontak|default:'+6287890518616' }}" class="btn-c-telp"><svg class="ap-icon" aria-hidden="true"><use href="#ap-phone"/></svg> TELEPON</a>
+                        <a href="https://wa.me/{{ site_settings.whatsapp|default:'6287890518616' }}?text=Halo%20Pak%20Deng%20Kolit,%20saya%20ingin%20berkonsultasi%20privat%20terkait%20unit%20{{ prop.nama_properti }}" target="_blank" class="btn-c-wa"><svg class="ap-icon" aria-hidden="true"><use href="#ap-message"/></svg> WHATSAPP</a>
                     </div>
                 </div>
 
@@ -681,7 +707,7 @@
                 <span class="eyebrow">KENALI LINGKUNGAN</span>
                 <h3 style="margin-top: 4px;">Hunian di {{ prop.kota }}</h3>
                 <p>{{ prop.lokasi_detail }} menjadi titik awal yang nyaman untuk menjangkau kebutuhan harian. Hubungi konsultan untuk informasi akses, fasilitas sekitar, dan jadwal kunjungan ke lokasi.</p>
-                <a class="btn-preapproval" href="https://wa.me/628118900234?text=Halo%20Agang%20Property,%20saya%20ingin%20bertanya%20tentang%20lokasi%20{{ prop.nama_properti|urlencode }}" target="_blank" rel="noopener">TANYAKAN AKSES LOKASI</a>
+                <a class="btn-preapproval" href="https://wa.me/{{ site_settings.whatsapp|default:'6287890518616' }}?text=Halo%20Agang%20Property,%20saya%20ingin%20bertanya%20tentang%20lokasi%20{{ prop.nama_properti|urlencode }}" target="_blank" rel="noopener">TANYAKAN AKSES LOKASI</a>
             </div>
         </section>
 
@@ -692,7 +718,7 @@
                     {% for rekomendasi in properti_serupa %}
                         <a class="related-card" href="{% url 'property_detail' rekomendasi.pk %}">
                             <div class="related-image">
-                                {% if rekomendasi.gambar_utama %}<img src="{{ rekomendasi.gambar_utama.url }}" alt="{{ rekomendasi.nama_properti }}">{% endif %}
+                                {% if rekomendasi.gambar_utama %}<img loading="lazy" decoding="async" src="{{ rekomendasi.gambar_utama.url }}" alt="{{ rekomendasi.nama_properti }}">{% endif %}
                                 {% if rekomendasi.status_penjualan == 'sold' %}<span class="badge-sold">SOLD</span>{% else %}<span class="badge-dark">{{ rekomendasi.badge_status }}</span>{% endif %}
                             </div>
                             <div class="related-content">
@@ -716,7 +742,7 @@
                     <p class="footer-description">Menghadirkan mahakarya arsitektur hunian eksklusif dan investasi properti prestisius dengan privasi optimal serta standar kenyamanan tertinggi.</p>
                 </div>
                 <div><h3 class="footer-title">EKSPLORASI PROPERTI</h3><div class="footer-links"><a href="{% url 'home' %}">Home</a><a href="{% url 'gallery' %}">Gallery</a><a href="{% url 'catalog' %}">Catalog</a><a href="{% url 'about_us' %}">About Us</a></div></div>
-                <div><h3 class="footer-title">PRIVATE CONCIERGE</h3><p class="footer-contact">Hubungi konsultan properti privat kami untuk reservasi dan penawaran eksklusif.<br><a href="tel:+628118900234">+62 811 8900 234</a><br><a href="https://wa.me/628118900234" target="_blank" rel="noopener">WhatsApp Agang Property</a><br>{{ prop.kota }}</p></div>
+                <div><h3 class="footer-title">PRIVATE CONCIERGE</h3><p class="footer-contact">Hubungi konsultan properti privat kami untuk reservasi dan penawaran eksklusif.<br><a href="tel:{{ site_settings.telepon_kontak|default:'+6287890518616' }}">{{ site_settings.telepon_kontak|default:'+62 878 9051 8616' }}</a><br><a href="https://wa.me/{{ site_settings.whatsapp|default:'6287890518616' }}" target="_blank" rel="noopener">WhatsApp Agang Property</a><br>{% if site_settings.instagram_url %}<a href="{{ site_settings.instagram_url }}" target="_blank" rel="noopener">Instagram</a> &middot; {% endif %}{% if site_settings.facebook_url %}<a href="{{ site_settings.facebook_url }}" target="_blank" rel="noopener">Facebook</a> &middot; {% endif %}<a href="https://www.google.com/maps/search/?api=1&amp;query={{ site_settings.alamat|default:'Makassar'|urlencode }}" target="_blank" rel="noopener">Google Maps</a><br>{{ prop.kota }}</p></div>
             </div>
             <div class="footer-bottom"><span>© 2026 Agang Property. Seluruh hak cipta dilindungi undang-undang.</span><span>Kebijakan Privasi &nbsp;&nbsp; Syarat Layanan</span></div>
         </div>

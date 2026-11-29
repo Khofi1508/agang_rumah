@@ -170,6 +170,19 @@ class Property(models.Model):
         return f"{self.suku_bunga:.2f}".replace(".", ",")
 
     @property
+    def seo_description(self):
+        """Meta description detail unit, dipotong ~160 karakter di batas kata."""
+        teks = (
+            f"{self.nama_properti} di {self.lokasi_detail}, {self.kota}. "
+            f"Harga Rp {self.harga_format_titik}, {self.kamar_tidur} kamar tidur, "
+            f"{self.kamar_mandi} kamar mandi, luas bangunan {self.luas_bangunan} m2. "
+            f"Simulasi KPR dan jadwal survei di Agang Property."
+        )
+        if len(teks) <= 160:
+            return teks
+        return teks[:157].rsplit(' ', 1)[0].rstrip(',. ') + '...'
+
+    @property
     def harga_coret_format(self):
         if self.harga_coret:
             return f"{int(self.harga_coret):,}".replace(",", ".")

@@ -1,0 +1,21 @@
+{# Meta SEO standar untuk halaman publik. Parameter: seo_title, seo_description, seo_image (opsional), seo_type (opsional). #}
+<meta name="description" content="{{ seo_description }}">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="{{ request.build_absolute_uri }}">
+<link rel="alternate" hreflang="id" href="{{ request.build_absolute_uri }}">
+<link rel="alternate" hreflang="x-default" href="{{ request.build_absolute_uri }}">
+<meta name="author" content="Agang Property">
+<meta name="theme-color" content="#111215">
+<meta property="og:type" content="{{ seo_type|default:'website' }}">
+<meta property="og:site_name" content="Agang Property">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="{{ seo_title }}">
+<meta property="og:description" content="{{ seo_description }}">
+<meta property="og:url" content="{{ request.build_absolute_uri }}">
+{% if seo_image %}<meta property="og:image" content="{% if 'http' in seo_image %}{{ seo_image }}{% else %}{{ request.scheme }}://{{ request.get_host }}{{ seo_image }}{% endif %}">
+<meta property="og:image:alt" content="{{ seo_title }}">{% endif %}
+<meta name="twitter:card" content="{% if seo_image %}summary_large_image{% else %}summary{% endif %}">
+<meta name="twitter:title" content="{{ seo_title }}">
+<meta name="twitter:description" content="{{ seo_description }}">
+{% if site_settings.instagram_url %}<meta property="og:see_also" content="{{ site_settings.instagram_url }}">{% endif %}
+{% if site_settings.instagram_url %}<link rel="me" href="{{ site_settings.instagram_url }}">{% endif %}
