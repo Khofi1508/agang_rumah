@@ -203,9 +203,17 @@
             display: grid;
             grid-template-columns: 1.6fr 1fr;
             gap: 36px;
-            margin-bottom: 80px;
-            align-items: start;
+            margin-bottom: 40px;
+            align-items: stretch;
         }
+        /* Kolom kiri & kanan dipaksa sama tinggi: kartu terakhir tiap kolom
+           memanjang mengisi sisa ruang, jadi tidak ada lubang kosong di bawah. */
+        .layout-grid > div:first-child { display: flex; flex-direction: column; }
+        #kpr-section { display: flex; flex-direction: column; }
+        #kpr-section .ulasan-box { flex: 1 1 auto; }
+        .ulasan-box { margin: 24px 0 0; }
+        #kpr-section .ulasan-box { flex: 1 1 auto; }
+        .booking-section { margin: 0 0 40px; }
 
         .section-box {
             background: var(--bg-card);
@@ -304,7 +312,12 @@
         .btn-c-telp { background: var(--bg-card-inner); border: 1px solid var(--border-dark); color: #fff; text-align: center; padding: 10px; border-radius: 6px; font-size: 10.5px; font-weight: 700; text-transform: uppercase; }
         .btn-c-wa { background: var(--burgundy); color: #fff; text-align: center; padding: 10px; border-radius: 6px; font-size: 10.5px; font-weight: 700; text-transform: uppercase; }
 
-        .intro-grid, .location-grid { display: grid; grid-template-columns: 1.25fr 0.9fr; gap: 28px; align-items: start; margin: 0 0 44px; }
+        .intro-grid, .location-grid { display: grid; grid-template-columns: 1.25fr 0.9fr; gap: 28px; align-items: stretch; margin: 0 0 40px; }
+        .location-grid > .section-box { display: flex; flex-direction: column; }
+        .location-grid > .section-box .btn-preapproval { margin-top: auto; }
+        .loc-facility-list { list-style: none; margin: 14px 0 18px; padding: 0; display: grid; gap: 7px; }
+        .loc-facility-list li { position: relative; padding-left: 16px; font-size: 12px; color: #cbd5e1; }
+        .loc-facility-list li::before { content: '✓'; position: absolute; left: 0; color: var(--gold); font-weight: 700; }
         .intro-copy h2, .location-heading h2, .related-heading h2 { font-family: var(--font-serif); font-size: 29px; line-height: 1.25; margin: 4px 0 14px; }
         .eyebrow { color: var(--gold); font-size: 10px; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase; }
         .intro-copy p { color: #d1d5db; font-size: 14px; line-height: 1.8; white-space: pre-line; }
@@ -342,7 +355,7 @@
         .sim-result-label { color: #fecaca; font-size: 9px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
         .sim-result strong { display: block; color: var(--gold-bright); font: 700 29px var(--font-serif); margin: 3px 0 9px; }
         .sim-result-detail { display: flex; justify-content: space-between; gap: 10px; font-size: 10px; color: #f3f4f6; }
-        .booking-form { margin-top: 24px; padding: 22px; background: var(--bg-card); border: 1px solid var(--border-dark); border-radius: 14px; }
+        .booking-form { margin-top: 0; padding: 22px; background: var(--bg-card); border: 1px solid var(--border-dark); border-radius: 14px; }
         .booking-form h3 { font-family: var(--font-serif); color: var(--gold); font-size: 21px; margin-bottom: 14px; }
         .booking-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
         .booking-fields input, .booking-fields select, .booking-fields textarea { width: 100%; padding: 11px 12px; color: var(--text-white); border: 1px solid var(--border-dark); border-radius: 6px; background: var(--bg-card-inner); font: 12px var(--font-sans); }
@@ -578,13 +591,6 @@
                     </table>
                 </div>
 
-                <!-- Ulasan & Nilai Investasi Properti -->
-                <div class="section-box">
-                    <h3>Ulasan & Nilai Investasi Properti</h3>
-                    <p style="margin-top: 12px;">
-                        {{ prop.ulasan_investasi|default:"Menjawab tingginya kebutuhan akan hunian tengah kota dengan kenyamanan maksimal dan privasi tinggi, Rumah Tinggal Cluster dirancang khusus bagi profesional muda maupun keluarga yang mengutamakan mobilitas praktis. Berada di lingkungan asri dengan keamanan one-gate system, rumah ini menawarkan perpaduan sempurna antara estetika arsitektur modern dan ketahanan bangunan jangka panjang." }}
-                    </p>
-                </div>
             </div>
 
             <!-- KOLOM KANAN (Simulasi KPR & Dedicated Concierge) -->
@@ -646,25 +652,35 @@
                     </div>
                 </div>
 
-                <form class="booking-form" id="booking-section" method="post">
-                    {% csrf_token %}
-                    <input type="hidden" name="ajukan_survei" value="1">
-                    <h3>Jadwalkan Survei Unit</h3>
-                    <div class="booking-fields">
-                        <input type="text" name="nama_pemohon" placeholder="Nama lengkap" required>
-                        <input type="tel" name="no_whatsapp" placeholder="Nomor WhatsApp" required>
-                        <input type="date" name="tanggal_survei" required>
-                        <select name="sesi_waktu" required>
-                            <option value="Pagi (09:00 - 11:30 WITA)">Pagi (09:00–11:30 WITA)</option>
-                            <option value="Siang (13:00 - 15:00 WITA)">Siang (13:00–15:00 WITA)</option>
-                            <option value="Sore (15:30 - 17:30 WITA)">Sore (15:30–17:30 WITA)</option>
-                        </select>
-                        <textarea name="catatan" placeholder="Catatan tambahan (opsional)"></textarea>
-                    </div>
-                    <button class="btn-preapproval booking-submit" type="submit">KIRIM PERMINTAAN SURVEI</button>
-                </form>
+                <div class="section-box ulasan-box">
+                            <h3>Ulasan & Nilai Investasi Properti</h3>
+                            <p style="margin-top: 12px;">
+                                {{ prop.ulasan_investasi|default:"Menjawab tingginya kebutuhan akan hunian tengah kota dengan kenyamanan maksimal dan privasi tinggi, Rumah Tinggal Cluster dirancang khusus bagi profesional muda maupun keluarga yang mengutamakan mobilitas praktis. Berada di lingkungan asri dengan keamanan one-gate system, rumah ini menawarkan perpaduan sempurna antara estetika arsitektur modern dan ketahanan bangunan jangka panjang." }}
+                            </p>
+                        </div>
             </aside>
         </div>
+
+<!-- Ulasan & Nilai Investasi Properti -->
+<section class="booking-section">
+            <form class="booking-form" id="booking-section" method="post">
+                {% csrf_token %}
+                <input type="hidden" name="ajukan_survei" value="1">
+                <h3>Jadwalkan Survei Unit</h3>
+                <div class="booking-fields">
+                    <input type="text" name="nama_pemohon" placeholder="Nama lengkap" required>
+                    <input type="tel" name="no_whatsapp" placeholder="Nomor WhatsApp" required>
+                    <input type="date" name="tanggal_survei" required>
+                    <select name="sesi_waktu" required>
+                        <option value="Pagi (09:00 - 11:30 WITA)">Pagi (09:00–11:30 WITA)</option>
+                        <option value="Siang (13:00 - 15:00 WITA)">Siang (13:00–15:00 WITA)</option>
+                        <option value="Sore (15:30 - 17:30 WITA)">Sore (15:30–17:30 WITA)</option>
+                    </select>
+                    <textarea name="catatan" placeholder="Catatan tambahan (opsional)"></textarea>
+                </div>
+                <button class="btn-preapproval booking-submit" type="submit">KIRIM PERMINTAAN SURVEI</button>
+                </form>
+        </section>
 
         <section class="location-grid">
             <div>
@@ -678,6 +694,7 @@
                 <span class="eyebrow">KENALI LINGKUNGAN</span>
                 <h3 style="margin-top: 4px;">Hunian di {{ prop.kota }}</h3>
                 <p>{{ prop.lokasi_detail }} menjadi titik awal yang nyaman untuk menjangkau kebutuhan harian. Hubungi konsultan untuk informasi akses, fasilitas sekitar, dan jadwal kunjungan ke lokasi.</p>
+                {% if list_fasilitas %}<ul class="loc-facility-list">{% for item in list_fasilitas|slice:':3' %}<li>{{ item }}</li>{% endfor %}</ul>{% endif %}
                 <a class="btn-preapproval" href="https://wa.me/{{ site_settings.whatsapp|default:'6287890518616' }}?text=Halo%20Agang%20Property,%20saya%20ingin%20bertanya%20tentang%20lokasi%20{{ prop.nama_properti|urlencode }}" target="_blank" rel="noopener">TANYAKAN AKSES LOKASI</a>
             </div>
         </section>
