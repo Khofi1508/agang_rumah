@@ -156,7 +156,6 @@ def fetch_snap_transaction_status(identifier):
             'Accept': 'application/json',
             'Content-Type': 'application/json',
             'Authorization': f'Basic {authorization}',
-            'transaction-source': 'SNAP_API',
         },
         method='GET',
     )

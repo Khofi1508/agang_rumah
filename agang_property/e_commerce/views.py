@@ -1450,10 +1450,17 @@ def payment_status_view(request, reference):
                         order.payment_transaction_id = str(status_payload.get('transaction_id') or '')
                         order.payment_type = str(status_payload.get('payment_type') or '')
                         order.payment_channel = order.payment_type
+                        _va_numbers = status_payload.get('va_numbers') or []
+                        _va_info = _va_numbers[0] if isinstance(_va_numbers, list) and _va_numbers and isinstance(_va_numbers[0], dict) else {}
+                        order.nomor_virtual_account = str(
+                            _va_info.get('va_number') or status_payload.get('permata_va_number') or order.nomor_virtual_account
+                        )
+                        order.nama_bank = str(_va_info.get('bank') or status_payload.get('bank') or order.nama_bank)
                         order.payment_payload = status_payload
                         order.save(update_fields=(
                             'status', 'dibayar_pada', 'payment_transaction_id',
-                            'payment_type', 'payment_channel', 'payment_payload', 'diperbarui',
+                            'payment_type', 'payment_channel', 'nomor_virtual_account',
+                            'nama_bank', 'payment_payload', 'diperbarui',
                         ))
                         _mark_property_sold(order.properti_id)
     if order.status == PaymentOrder.Status.PENDING and order.jatuh_tempo <= timezone.now():
