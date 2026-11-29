@@ -121,7 +121,17 @@ WSGI_APPLICATION = 'agang_property.wsgi.application'
 
 _database_url = os.environ.get('DATABASE_URL', '').strip()
 
-if _database_url:
+# LOCAL_SQLITE wins over DATABASE_URL on purpose: a stray DATABASE_URL in the
+# shell must never let local edits write to the production database.
+if os.environ.get('LOCAL_SQLITE'):
+    # Local dev without Docker/Postgres: LOCAL_SQLITE=1 python manage.py runserver
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db_local.sqlite3',
+        }
+    }
+elif _database_url:
     _database_parts = urlparse(_database_url)
     if _database_parts.scheme not in {'postgres', 'postgresql'}:
         raise ValueError('DATABASE_URL must use the postgres:// or postgresql:// scheme.')
@@ -140,14 +150,6 @@ if _database_url:
                 # Supabase's shared transaction pooler does not support prepared statements.
                 'prepare_threshold': None,
             },
-        }
-    }
-elif os.environ.get('LOCAL_SQLITE'):
-    # Local dev without Docker/Postgres: LOCAL_SQLITE=1 python manage.py runserver
-    DATABASES = {
-        'default': {
-            'ENGINE': 'django.db.backends.sqlite3',
-            'NAME': BASE_DIR / 'db_local.sqlite3',
         }
     }
 else:
