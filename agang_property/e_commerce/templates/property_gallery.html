@@ -50,6 +50,7 @@
     </style>
 </head>
 <body>
+    {% include 'partials/nav_metrics.html' %}
     {% include 'partials/site_icon_sprite.html' %}
     <header class="nav"><div class="wrap navin"><a href="{% url 'home' %}">{% include 'partials/site_logo_image.html' with logo_class='logo' %}</a><a class="back" href="{% url 'property_detail' prop.pk %}">← Kembali ke detail unit</a></div></header>
     <main class="wrap">

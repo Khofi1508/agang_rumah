@@ -38,6 +38,7 @@
     </style>
 </head>
 <body>
+    {% include 'partials/nav_metrics.html' %}
 <header><div class="wrap nav">
     <a href="{% url 'home' %}" class="brand">{% include 'partials/site_logo_image.html' with logo_class='article-site-logo' %}</a>
     <nav><a href="{% url 'home' %}">HOME</a><a href="{% url 'gallery' %}">GALLERY</a><a href="{% url 'catalog' %}">KATALOG</a><a href="{% url 'article_list' %}" class="active">ARTIKEL</a><a href="{% url 'about_us' %}">ABOUT US</a></nav>

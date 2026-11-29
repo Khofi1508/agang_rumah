@@ -30,6 +30,7 @@
     </style>
 </head>
 <body>
+    {% include 'partials/nav_metrics.html' %}
     <header class="nav"><div class="wrap navin"><a href="{% url 'home' %}">{% include 'partials/site_logo_image.html' with logo_class='logo' %}</a><a href="{% url 'property_detail' prop.pk %}">← Kembali ke detail unit</a></div></header>
     <main class="wrap">
         <span class="eyebrow">Reservasi Unit · Midtrans Snap Sandbox</span><h1 class="page-title">Down Payment Properti</h1>
