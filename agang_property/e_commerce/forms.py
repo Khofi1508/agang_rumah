@@ -32,6 +32,7 @@ class PropertyForm(forms.ModelForm):
             'status_kepemilikan', 'daya_listrik', 'sumber_air', 'pondasi',
             'struktur_dinding', 'kusen_jendela', 'lantai_utama', 'sanitari_km',
             'rangka_atap', 'lebar_jalan_row', 'ulasan_investasi', 'tampil_di_home',
+            'advisor_nama', 'advisor_jabatan', 'advisor_pengalaman', 'advisor_whatsapp', 'advisor_foto',
         )
         widgets = {
             'deskripsi_singkat': forms.Textarea(attrs={'rows': 4}),
@@ -68,6 +69,11 @@ class PropertyForm(forms.ModelForm):
             'lebar_jalan_row': 'Lebar jalan (ROW)',
             'ulasan_investasi': 'Ulasan dan nilai investasi',
             'tampil_di_home': 'Tampilkan di halaman beranda',
+            'advisor_nama': 'Nama advisor unit',
+            'advisor_jabatan': 'Jabatan advisor',
+            'advisor_pengalaman': 'Teks pengalaman advisor',
+            'advisor_whatsapp': 'Nomor WhatsApp advisor (opsional)',
+            'advisor_foto': 'Foto advisor',
         }
 
     def __init__(self, *args, **kwargs):

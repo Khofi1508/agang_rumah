@@ -586,6 +586,7 @@ PROPERTY_FIELDSETS = (
     ('Identitas dan lokasi', ('kategori', 'nama_cluster', 'nama_properti', 'kode_properti', 'kota', 'lokasi_detail')),
     ('Harga, badge, dan status', ('harga', 'harga_coret', 'estimasi_cicilan', 'badge_status', 'badge_kedua', 'badge_ketiga', 'status_legalitas', 'status_penjualan', 'tampil_di_home')),
     ('Simulasi KPR', ('suku_bunga', 'dp_min', 'dp_max', 'tenor_min', 'tenor_max')),
+    ('Advisor Unit', ('advisor_nama', 'advisor_jabatan', 'advisor_pengalaman', 'advisor_whatsapp', 'advisor_foto')),
     ('Foto dan deskripsi', ('gambar_utama', 'deskripsi_singkat', 'deskripsi_panjang', 'youtube_video_url')),
     ('Spesifikasi unit', ('jumlah_lantai', 'kamar_tidur', 'kamar_mandi', 'luas_bangunan', 'luas_tanah', 'arah_hadap', 'daftar_furnitur', 'fasilitas_lingkungan')),
     ('Legalitas dan konstruksi', ('status_kepemilikan', 'daya_listrik', 'sumber_air', 'pondasi', 'struktur_dinding', 'kusen_jendela', 'lantai_utama', 'sanitari_km', 'rangka_atap', 'lebar_jalan_row')),

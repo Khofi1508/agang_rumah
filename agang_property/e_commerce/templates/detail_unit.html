@@ -294,7 +294,8 @@
             padding: 26px;
         }
         .concierge-header { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
-        .concierge-avatar { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); }
+        .concierge-avatar { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); flex:none; }
+        .concierge-avatar-initial { display:grid; place-items:center; background:var(--burgundy); color:var(--gold-bright); font:700 20px var(--font-serif); }
         .concierge-name { font-weight: 700; font-size: 16px; margin-bottom: 2px; }
         .concierge-role { font-size: 11px; color: var(--gold); font-weight: 600; display: block; }
         .concierge-exp { font-size: 10.5px; color: var(--text-gray); }
@@ -627,17 +628,21 @@
                 <div class="concierge-card">
                     <span style="font-size: 10px; font-weight: 700; color: var(--gold); letter-spacing: 1px; text-transform: uppercase; display: block; margin-bottom: 12px;">DEDICATED CONCIERGE</span>
                     <div class="concierge-header">
-                        <img loading="lazy" decoding="async" alt="Kholid Firdaus" class="concierge-avatar">
+                        {% if prop.advisor_foto %}
+                            <img loading="lazy" decoding="async" src="{{ prop.advisor_foto.url }}" alt="Foto {{ prop.advisor_nama|default:'advisor Agang Property' }}" class="concierge-avatar">
+                        {% else %}
+                            <span class="concierge-avatar concierge-avatar-initial" aria-hidden="true">{{ prop.advisor_nama|default:'Kholid Firdaus'|slice:':1'|upper }}</span>
+                        {% endif %}
                         <div>
-                            <h4 class="concierge-name">Kholid Firdaus</h4>
-                            <span class="concierge-role">Senior Property Advisor Agang</span>
-                            <span class="concierge-exp">Pengalaman 4 Tahun Area Makassar</span>
+                            <h4 class="concierge-name">{{ prop.advisor_nama|default:'Kholid Firdaus' }}</h4>
+                            <span class="concierge-role">{{ prop.advisor_jabatan|default:'Senior Property Advisor Agang' }}</span>
+                            {% if prop.advisor_pengalaman %}<span class="concierge-exp">{{ prop.advisor_pengalaman }}</span>{% endif %}
                         </div>
                     </div>
                     <p class="concierge-desc">Butuh negosiasi harga, pendampingan legalitas sertifikat, atau ingin survey ke unit langsung? Saya siap memandu Anda secara privat.</p>
                     <div class="concierge-actions">
-                        <a href="tel:{{ site_settings.telepon_kontak|default:'+6287890518616' }}" class="btn-c-telp"><svg class="ap-icon" aria-hidden="true"><use href="#ap-phone"/></svg> TELEPON</a>
-                        <a href="https://wa.me/{{ site_settings.whatsapp|default:'6287890518616' }}?text=Halo%20Pak%20Deng%20Kolit,%20saya%20ingin%20berkonsultasi%20privat%20terkait%20unit%20{{ prop.nama_properti }}" target="_blank" class="btn-c-wa"><svg class="ap-icon" aria-hidden="true"><use href="#ap-message"/></svg> WHATSAPP</a>
+                        <a href="tel:+{{ prop.advisor_whatsapp|default:site_settings.whatsapp|default:'6287890518616' }}" class="btn-c-telp"><svg class="ap-icon" aria-hidden="true"><use href="#ap-phone"/></svg> TELEPON</a>
+                        <a href="https://wa.me/{{ prop.advisor_whatsapp|default:site_settings.whatsapp|default:'6287890518616' }}?text=Halo%20{{ prop.advisor_nama|default:'Agang Property'|urlencode }},%20saya%20ingin%20berkonsultasi%20privat%20terkait%20unit%20{{ prop.nama_properti|urlencode }}" target="_blank" rel="noopener" class="btn-c-wa"><svg class="ap-icon" aria-hidden="true"><use href="#ap-message"/></svg> WHATSAPP</a>
                     </div>
                 </div>
 

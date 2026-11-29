@@ -139,6 +139,28 @@ class Property(models.Model):
     tampil_di_home = models.BooleanField(default=True)
     tanggal_dibuat = models.DateTimeField(auto_now_add=True)
 
+    # Advisor unit (kartu "Dedicated Concierge" di halaman detail unit)
+    advisor_nama = models.CharField(
+        max_length=100, blank=True, default='Kholid Firdaus',
+        help_text='Nama advisor yang tampil di halaman detail unit.',
+    )
+    advisor_jabatan = models.CharField(
+        max_length=120, blank=True, default='Senior Property Advisor Agang',
+        help_text='Jabatan / peran advisor.',
+    )
+    advisor_pengalaman = models.CharField(
+        max_length=100, blank=True, default='Pengalaman 4 Tahun · Area Makassar',
+        help_text='Teks kecil di bawah nama advisor.',
+    )
+    advisor_whatsapp = models.CharField(
+        max_length=30, blank=True,
+        help_text='Nomor WhatsApp advisor (format 628xxxxxxxxxx). Kosong = pakai nomor website.',
+    )
+    advisor_foto = models.ImageField(
+        upload_to='advisor/', blank=True, null=True,
+        help_text='Foto advisor. Disarankan persegi, minimal 400x400 px.',
+    )
+
     def __str__(self):
         return f"{self.nama_properti} ({self.lokasi_detail})"
 
