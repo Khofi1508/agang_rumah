@@ -18,6 +18,29 @@ from urllib.parse import parse_qs, unquote, urlparse
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
+def _load_local_env(path):
+    """Muat .env lokal tanpa dependency tambahan.
+
+    Nilai yang sudah ada di environment proses tidak ditimpa, jadi dashboard
+    hosting (Vercel) tetap menang. Baris kosong/komentar diabaikan.
+    """
+    try:
+        content = path.read_text(encoding='utf-8')
+    except OSError:
+        return
+    for raw_line in content.splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith('#') or '=' not in line:
+            continue
+        key, _, value = line.partition('=')
+        key = key.strip()
+        if key and key not in os.environ:
+            os.environ[key] = value.strip().strip('"').strip("'")
+
+
+_load_local_env(BASE_DIR / '.env')
+
+
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
