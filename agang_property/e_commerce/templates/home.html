@@ -162,7 +162,10 @@
         .hero-slide-bg.active { opacity:1; transform:scale(1); }
         .hero::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg, rgba(14,15,18,.93) 0%, rgba(14,15,18,.76) 53%, rgba(14,15,18,.48) 100%); }
         .hero > .container { position:relative; z-index:1; width:100%; }
-        .hero-copy { display:none; max-width:780px; }
+        /* Semua slide ditumpuk di posisi yang sama supaya tinggi hero tidak berubah
+           saat berganti slide (tidak ada lompatan layout). */
+        .hero-copy-stack { position:relative; min-height:330px; }
+        .hero-copy { display:none; max-width:780px; position:absolute; inset:0 auto auto 0; width:100%; }
         .hero-copy.active { display:block; animation:hero-copy-in .42s ease both; }
         @keyframes hero-copy-in { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
         .hero-cta { display:inline-flex; align-items:center; gap:9px; margin:0 0 28px; color:var(--gold-bright); font-size:10px; font-weight:800; letter-spacing:1px; text-transform:uppercase; }
@@ -1411,6 +1414,39 @@
             if (!hero) return;
             const backgrounds = [...hero.querySelectorAll('[data-hero-bg]')];
             const copies = [...hero.querySelectorAll('[data-hero-copy]')];
+            const copyStack = hero.querySelector('.hero-copy-stack');
+
+            // Kunci tinggi area teks ke slide tertinggi supaya tidak ada pergeseran.
+            function lockCopyHeight() {
+                if (!copyStack) return;
+                let tallest = 0;
+                copies.forEach((copy) => {
+                    const wasActive = copy.classList.contains('active');
+                    copy.style.visibility = 'hidden';
+                    copy.style.display = 'block';
+                    tallest = Math.max(tallest, copy.getBoundingClientRect().height);
+                    copy.style.display = '';
+                    copy.style.visibility = '';
+                    if (!wasActive) copy.classList.remove('active');
+                });
+                if (tallest) copyStack.style.height = `${Math.ceil(tallest)}px`;
+            }
+            lockCopyHeight();
+            window.addEventListener('load', lockCopyHeight);
+            window.addEventListener('resize', lockCopyHeight, {passive: true});
+
+            // Decode gambar slide lebih dulu supaya pergantian tidak tampak kosong.
+            backgrounds.forEach((bg) => {
+                const raw = bg.style.backgroundImage || getComputedStyle(bg).backgroundImage || '';
+                let url = raw.slice(raw.indexOf('url(') + 4);
+                url = url.replace(/^["']/, '').replace(/["']\)$/, '');
+                if (!url) return;
+                const preload = new Image();
+                preload.decoding = 'async';
+                preload.src = url;
+                if (preload.decode) preload.decode().catch(() => {});
+            });
+
             const dots = [...hero.querySelectorAll('[data-hero-dot]')];
             const currentLabel = hero.querySelector('[data-hero-current]');
             if (copies.length < 2) return;
