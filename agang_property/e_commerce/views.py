@@ -1535,7 +1535,31 @@ def doku_notification_view(request):
         ))
         if payment_order.status == PaymentOrder.Status.PAID:
             _mark_property_sold(payment_order.properti_id)
+        _log_notification_event(
+            payment_order, payload,
+            f'hasil:{payment_order.status}:{transaction_status}:{status_code}:{fraud_status}',
+            ok=payment_order.status == PaymentOrder.Status.PAID,
+        )
     return HttpResponse('OK')
+
+
+def _log_notification_event(payment_order, payload, alasan, ok):
+    """Simpan tiap notifikasi Midtrans (termasuk yang ditolak) untuk diagnosis."""
+    try:
+        event_key = hashlib.sha256(
+            (json.dumps(payload, sort_keys=True) + '|' + alasan).encode('utf-8')
+        ).hexdigest()
+        PaymentNotificationEvent.objects.update_or_create(
+            event_key=event_key,
+            defaults={
+                'payment': payment_order,
+                'alasan': alasan[:60],
+                'diterima_ok': ok,
+                'payload': payload if isinstance(payload, dict) else {},
+            },
+        )
+    except Exception:
+        logger.exception('Gagal menyimpan event notifikasi for %s', payment_order.invoice_number)
 
 
 @csrf_exempt
@@ -1597,15 +1621,24 @@ def midtrans_notification_view(request):
             payment_gateway='midtrans',
         ).first()
         if payment_order is None:
+            logger.warning(
+                'Midtrans notif untuk invoice tak dikenal: %s | payload=%s',
+                invoice, json.dumps(payload, ensure_ascii=False)[:900],
+            )
             return HttpResponse('Unknown invoice', status=404)
         if amount != payment_order.jumlah_dp:
+            _log_notification_event(
+                payment_order, payload,
+                f'amount_mismatch:{payload.get("gross_amount")} vs {payment_order.jumlah_dp}',
+                ok=False,
+            )
+            logger.warning(
+                'Midtrans amount mismatch %s: gross=%s lokal=%s',
+                invoice, payload.get('gross_amount'), payment_order.jumlah_dp,
+            )
             return HttpResponseBadRequest('Amount mismatch')
 
-        event_key = hashlib.sha256(json.dumps(payload, sort_keys=True).encode('utf-8')).hexdigest()
-        PaymentNotificationEvent.objects.get_or_create(
-            event_key=event_key,
-            defaults={'payment': payment_order},
-        )
+        _log_notification_event(payment_order, payload, 'signature_valid', ok=False)
 
         transaction_status = str(payload.get('transaction_status', '')).lower()
         fraud_status = str(payload.get('fraud_status', '')).lower()

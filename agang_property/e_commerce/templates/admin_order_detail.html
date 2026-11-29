@@ -58,8 +58,14 @@
         </article>
         <article class="order-detail-card">
             <h3>Riwayat notifikasi gateway</h3>
-            <div class="admin-table-wrap"><table class="detail-table"><thead><tr><th>Event</th><th>Diterima</th></tr></thead><tbody>
-                {% for event in notification_events %}<tr><td>{{ event.event_key }}</td><td>{{ event.diterima|date:'d M Y, H:i:s' }}</td></tr>{% empty %}<tr><td colspan="2" class="admin-empty">Belum ada notifikasi gateway tercatat.</td></tr>{% endfor %}
+            <div class="admin-table-wrap"><table class="detail-table"><thead><tr><th>Waktu</th><th>Alasan / Hasil</th><th>Gross</th><th>Status</th><th>Bank</th></tr></thead><tbody>
+                {% for event in notification_events %}<tr>
+                    <td>{{ event.diterima|date:'d M Y, H:i:s' }}</td>
+                    <td>{{ event.alasan|default:'-' }}{% if event.diterima_ok %} <span style="color:#34d399">✓</span>{% endif %}</td>
+                    <td>{{ event.payload.gross_amount|default:'-' }}</td>
+                    <td>{{ event.payload.transaction_status|default:'-' }} / {{ event.payload.status_code|default:'-' }}</td>
+                    <td>{{ event.payload.va_numbers.0.bank|default:event.payload.payment_type|default:'-' }}</td>
+                </tr>{% empty %}<tr><td colspan="5" class="admin-empty">Belum ada notifikasi gateway tercatat.</td></tr>{% endfor %}
             </tbody></table></div>
         </article>
         <article class="order-detail-card" style="grid-column:1/-1">

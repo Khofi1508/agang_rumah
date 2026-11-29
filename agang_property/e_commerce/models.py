@@ -305,6 +305,10 @@ class PaymentNotificationEvent(models.Model):
     event_key = models.CharField(max_length=128, unique=True)
     payment = models.ForeignKey(PaymentOrder, on_delete=models.CASCADE, related_name='notifications')
     diterima = models.DateTimeField(auto_now_add=True)
+    # Jejak diagnosis: notifikasi yang DITOLAK tetap tersimpan beserta alasannya.
+    alasan = models.CharField(max_length=60, blank=True, default='')
+    diterima_ok = models.BooleanField(default=False)
+    payload = models.JSONField(default=dict, blank=True)
 
     class Meta:
         verbose_name = 'Notifikasi Pembayaran Gateway'
