@@ -21,7 +21,8 @@
                 {% for field in fields %}
                 <div class="admin-field {% if field.field.widget.attrs.rows or field.name == 'gambar_utama' or field.name == 'youtube_video_url' %}wide{% endif %}">
                     <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>
-                    {% if field.name == 'gambar_utama' and properti.gambar_utama %}<img class="property-main-preview" src="{{ properti.gambar_utama.url }}" alt="Foto utama {{ properti.nama_properti }}">{% endif %}
+                    {% if field.name == 'gambar_utama' and properti.gambar_utama %}<img class="property-main-preview" src="{{ properti.gambar_utama.url }}" alt="Foto utama {{ prop.nama_properti }}">{% endif %}
+                    {% if field.name == 'advisor_foto' and properti.advisor_foto %}<img class="property-main-preview" src="{{ properti.advisor_foto.url }}" alt="Foto advisor {{ properti.advisor_nama }}">{% endif %}
                     {{ field }}
                     {% if field.help_text %}<small class="admin-help">{{ field.help_text }}</small>{% endif %}
                     {% for error in field.errors %}<div class="admin-error">{{ error }}</div>{% endfor %}
