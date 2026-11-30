@@ -509,4 +509,27 @@ Dimuat setelah CSS halaman supaya menimpa nilai :root lama (gelap) di tiap templ
     .btn-kpr-consult *, .btn-vip-gold *, .badge-collection *, .page-btn.active * {
         color: #FFFFFF !important;
     }
+
+    /* ---------- Kartu besar REVIEW: gradasi maroon ---------- */
+    .review-container {
+        background: linear-gradient(135deg, #7F2D2D 0%, #6B2626 46%, #4A1717 100%) !important;
+        border-color: rgba(255, 255, 255, .18) !important;
+    }
+    .review-container h2, .review-container h2 em,
+    .review-container .review-sub-label { color: #FFFFFF !important; }
+    .review-container .badge-review {
+        background: rgba(255, 255, 255, .93) !important; color: #7F2D2D !important;
+    }
+    .review-container .review-cta-row { background: transparent !important; }
+    /* kartu ulasan tetap terang agar terbaca di atas maroon */
+    .review-container .review-card {
+        background: #FFFFFF !important; border-color: rgba(255, 255, 255, .28) !important;
+    }
+    /* tombol BERI REVIEW: putih di atas maroon */
+    .review-container .btn-give-review {
+        background: #FFFFFF !important; color: #7F2D2D !important; border-color: #FFFFFF !important;
+    }
+    .review-container .btn-give-review:hover {
+        background: #F2DFA6 !important; color: #7F2D2D !important; border-color: #F2DFA6 !important;
+    }
 </style>
