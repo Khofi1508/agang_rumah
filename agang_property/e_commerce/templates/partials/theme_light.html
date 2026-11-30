@@ -370,4 +370,27 @@ Dimuat setelah CSS halaman supaya menimpa nilai :root lama (gelap) di tiap templ
 
     /* Badge SOLD di katalog: pekat */
     .cat-card .b-sold { background: #1D1D1F; color: #FFFFFF; }
+
+    /* ============================================================
+       ATURAN KONTRAS (dipaksa, menimpa aturan kartu terang):
+       latar gelap  -> teks terang
+       latar terang -> teks gelap
+       ============================================================ */
+    .badge-prebooking, .badge-red, .b-sold, .badge-sold, .badge-top-right,
+    .btn-give-review, .btn-konsultasi, .btn-cari, .btn-search, .nav-cta,
+    .sim-result, .sim-result *, .closing-card .button, .closing-card a.button,
+    a[href*="logout"], .logout-link a, .admin-button.danger:hover {
+        color: #FFFFFF !important;
+    }
+    .badge-prebooking, .badge-red, .side-badge,
+    .btn-give-review, .btn-konsultasi, .btn-cari, .btn-search, .nav-cta {
+        background: #7F2D2D !important;
+        border-color: #7F2D2D !important;
+    }
+    /* Badge/label yang menempel di foto dan memakai latar gelap */
+    .b-sold, .badge-sold, .badge-top-right { background: rgba(20, 20, 22, .96) !important; }
+    /* Kartu terang tetap teks gelap */
+    .b-mid, .b-ready, .badge-dark, .badge-bottom-left, .badge-top-left {
+        color: #1D1D1F !important;
+    }
 </style>
