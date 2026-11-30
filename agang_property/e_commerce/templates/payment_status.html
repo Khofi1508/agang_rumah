@@ -43,5 +43,6 @@
         function tick(){const left=end-Date.now();if(left<=0){countdown.textContent='00:00:00';location.reload();return}const h=Math.floor(left/3600000),m=Math.floor(left%3600000/60000),s=Math.floor(left%60000/1000);countdown.textContent=`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`}
         tick();setInterval(tick,1000);setTimeout(()=>location.reload(),30000);
     </script>{% endif %}
+    {% include 'partials/mobile_quicknav.html' %}
 </body>
 </html>

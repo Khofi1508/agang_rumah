@@ -68,5 +68,6 @@
     </div></section>{% endif %}
 </main>
 <footer><div class="wrap footer-row">{% include 'partials/footer_logo.html' %}<span>{% for page in public_pages %}<a href="{{ page.get_absolute_url }}">{{ page.judul }}</a> · {% endfor %}<a href="{% url 'article_list' %}">Semua artikel</a> · <a href="{% url 'sitemap' %}">Sitemap</a></span></div></footer>
+    {% include 'partials/mobile_quicknav.html' %}
 </body>
 </html>

@@ -49,5 +49,6 @@
     <nav class="page-links" aria-label="Halaman informasi"><a href="{% url 'gallery' %}">Gallery</a><a href="{% url 'about_us' %}">About Us</a>{% for item in public_pages %}<a href="{{ item.get_absolute_url }}">{{ item.judul }}</a>{% endfor %}<a href="{% url 'article_list' %}">Artikel</a><a href="{% url 'sitemap' %}">Sitemap</a></nav>
     <span>© 2026 Agang Property</span>
 </div></footer>
+    {% include 'partials/mobile_quicknav.html' %}
 </body>
 </html>

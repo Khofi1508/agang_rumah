@@ -171,6 +171,10 @@
         .hero-cta { display:inline-flex; align-items:center; gap:9px; margin:0 0 28px; color:var(--gold-bright); font-size:10px; font-weight:800; letter-spacing:1px; text-transform:uppercase; }
         .hero-cta:hover { color:white; }
         .hero-carousel-controls { display:flex; align-items:center; gap:10px; margin:0 0 18px; }
+        @media (max-width: 640px) {
+            /* HP: kontrol geser manual disembunyikan, informasi slide terakhir tetap tampil */
+            .hero-carousel-controls { display: none !important; }
+        }
         .hero-arrow { width:31px; height:31px; display:grid; place-items:center; border:1px solid rgba(255,255,255,.22); border-radius:50%; color:#1D1D1F; background:rgba(17,18,21,.46); cursor:pointer; transition:.2s; }
         .hero-arrow:hover { border-color:var(--gold); color:var(--gold); }
         .hero-dots { display:flex; align-items:center; gap:6px; }
@@ -1502,5 +1506,6 @@
             startTimer();
         })();
     </script>
+    {% include 'partials/mobile_quicknav.html' %}
 </body>
 </html>

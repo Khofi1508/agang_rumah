@@ -67,12 +67,13 @@ supaya tampilan desktop 1280px tidak berubah.
         .property-card img { min-height: 260px; }
     }
     @media (max-width: 640px) {
-        .property-grid, .catalog-grid, .community-grid, .furnish-grid,
-        .facility-list, .privacy-grid, .info-grid, .metrics,
+        .furnish-grid, .facility-list, .privacy-grid, .info-grid, .metrics,
         .prop-specs, .cat-specs, .specs-bar-6, .columns, .form-grid, .fields {
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 12px;
         }
+        /* kartu properti/galeri: satu per baris agar lega */
+        .property-grid, .catalog-grid, .community-grid { grid-template-columns: 1fr; gap: 16px; }
         .metrics, .prop-specs, .cat-specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .layout-grid, .intro-grid, .location-grid, .property-card,
         .interior-main, .concierge-actions, .actions, .hero-actions { grid-template-columns: 1fr; }

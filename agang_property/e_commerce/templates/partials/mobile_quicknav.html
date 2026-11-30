@@ -1,0 +1,93 @@
+{# Pintasan navigasi khusus HP/tablet: tombol bulat kanan bawah, membuka lembar menu #}
+<div class="mq-nav" data-mq-nav>
+    <button class="mq-fab" type="button" aria-label="Buka menu halaman" aria-expanded="false" aria-controls="mq-sheet">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <div class="mq-backdrop" data-mq-close hidden></div>
+    <div class="mq-sheet" id="mq-sheet" role="dialog" aria-modal="true" aria-label="Menu halaman" hidden>
+        <div class="mq-handle"></div>
+        <p class="mq-title">Halaman</p>
+        <nav class="mq-links">
+            <a href="{% url 'home' %}">Beranda</a>
+            <a href="{% url 'gallery' %}">Gallery</a>
+            <a href="{% url 'catalog' %}">Katalog</a>
+            <a href="{% url 'article_list' %}">Artikel</a>
+            <a href="{% url 'about_us' %}">About Us</a>
+            <a href="{% url 'home' %}#footer">Kontak</a>
+        </nav>
+        <a class="mq-cta" href="{% url 'home' %}#footer">KONSULTASI MARKETING</a>
+    </div>
+</div>
+<style>
+    .mq-nav { display: none; }
+    @media (max-width: 900px) {
+        .mq-nav { display: block; }
+        .mq-fab {
+            position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+            z-index: 900; width: 54px; height: 54px; display: grid; place-items: center;
+            border: 1px solid rgba(127,45,45,.28); border-radius: 50%;
+            background: #7F2D2D; color: #FFFFFF; cursor: pointer;
+            box-shadow: 0 10px 24px rgba(29,29,31,.22);
+            transition: transform .18s ease, background .18s ease;
+        }
+        .mq-fab:active { transform: scale(.94); }
+        .mq-fab svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+        .mq-nav[data-open="true"] .mq-fab { background: #1D1D1F; border-color: #1D1D1F; }
+        .mq-backdrop {
+            position: fixed; inset: 0; z-index: 901;
+            background: rgba(29,29,31,.32); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+        }
+        .mq-sheet {
+            position: fixed; left: 12px; right: 12px;
+            bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+            z-index: 902; padding: 10px 16px 16px;
+            border: 1px solid rgba(229,229,234,.9); border-radius: 22px;
+            background: rgba(251,251,253,.94); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 18px 44px rgba(29,29,31,.24);
+            transform: translateY(14px); opacity: 0; pointer-events: none;
+            transition: transform .22s ease, opacity .22s ease;
+        }
+        .mq-nav[data-open="true"] .mq-sheet { transform: translateY(0); opacity: 1; pointer-events: auto; }
+        .mq-handle { width: 38px; height: 4px; margin: 2px auto 10px; border-radius: 999px; background: #DCDCE1; }
+        .mq-title { margin: 0 0 6px; color: #6E6E73; font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+        .mq-links { display: grid; gap: 2px; margin-bottom: 10px; }
+        .mq-links a {
+            display: block; padding: 13px 4px; border-bottom: 1px solid #EFEFF2;
+            color: #1D1D1F; font-size: 15px; font-weight: 600; text-decoration: none;
+        }
+        .mq-links a:last-child { border-bottom: 0; }
+        .mq-links a:active { color: #7F2D2D; }
+        .mq-cta {
+            display: block; padding: 14px; border-radius: 12px; text-align: center;
+            background: #7F2D2D; color: #FFFFFF; font-size: 11px; font-weight: 700;
+            letter-spacing: .06em; text-decoration: none;
+        }
+    }
+</style>
+<script>
+    (function () {
+        var nav = document.querySelector('[data-mq-nav]');
+        if (!nav) return;
+        var fab = nav.querySelector('.mq-fab');
+        var sheet = nav.querySelector('.mq-sheet');
+        var backdrop = nav.querySelector('.mq-backdrop');
+        function atur(buka) {
+            nav.setAttribute('data-open', buka ? 'true' : 'false');
+            fab.setAttribute('aria-expanded', buka ? 'true' : 'false');
+            sheet.hidden = false;
+            backdrop.hidden = !buka;
+            document.documentElement.style.overflow = buka ? 'hidden' : '';
+        }
+        fab.addEventListener('click', function () {
+            atur(nav.getAttribute('data-open') !== 'true');
+        });
+        backdrop.addEventListener('click', function () { atur(false); });
+        sheet.querySelectorAll('a').forEach(function (a) {
+            a.addEventListener('click', function () { atur(false); });
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') atur(false);
+        });
+        atur(false);
+    })();
+</script>
