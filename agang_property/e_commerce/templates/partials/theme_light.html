@@ -150,4 +150,51 @@ Dimuat setelah CSS halaman supaya menimpa nilai :root lama (gelap) di tiap templ
 
     /* Bayangan: satu level saja */
     .card, .panel, .summary-card, .content-panel { box-shadow: none; }
+
+    /* ---------- Kontras teks ---------- */
+    /* Harga di kartu: maroon, bukan emas pucat */
+    .price, .prop-price, .price-gold-lg, .price-number, .cat-price,
+    .card-price, .price-label, .price-label-sm, .catalog-price, .promo-price { color: #7F2D2D; }
+
+    /* Label kecil di form pencarian & kartu: lebih gelap supaya terbaca */
+    .filter-label, .search-bar label, .search-bar .field-label, .limits,
+    .sort-label, .pintas-label, .cicilan-pill, .specs div, .specs span,
+    .prop-specs span, .cat-specs span, .loc, .location, .meta, .kicker-small { color: #4A4A4F; }
+
+    /* Tag simulasi KPR */
+    .simulator-tag, .kpr-note { color: #7F2D2D; }
+
+    /* Kartu denah di kolase detail: latar putih, teks gelap */
+    .collage-denah, .denah-card { background: #FFFFFF; border: 1px solid #E5E5EA; }
+    .denah-title, .collage-denah h3, .collage-denah strong { color: #1D1D1F; }
+    .denah-sub, .collage-denah p, .collage-denah small { color: #6E6E73; }
+
+    /* Hero berfoto: selubung gelap, teks putih — kontras pasti di atas gambar apa pun */
+    .hero::before, .page-hero::before, .hero-section::before {
+        content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+        background: linear-gradient(180deg, rgba(9, 10, 12, .52) 0%, rgba(9, 10, 12, .72) 55%, rgba(9, 10, 12, .84) 100%);
+    }
+    .hero h1, .hero h2, .hero-copy h1, .hero-desc, .hero-copy p, .hero p { color: #FFFFFF; }
+    .hero .eyebrow, .hero .kicker, .hero .badge-masterpiece, .hero .hero-count { color: #F2DFA6; }
+
+    /* Panel pencarian di hero: kartu putih, isian terang */
+    .search-bar {
+        background: rgba(255, 255, 255, .97);
+        border: 1px solid #E5E5EA;
+        box-shadow: 0 10px 30px rgba(17, 17, 19, .10);
+        backdrop-filter: blur(12px);
+    }
+    .search-bar .filter-item { background: #F5F5F7; border: 1px solid #E5E5EA; color: #1D1D1F; }
+    .search-bar .filter-item:hover { border-color: rgba(201, 162, 39, .55); }
+    .search-bar select, .search-bar input { background: transparent; color: #1D1D1F; border: 0; }
+    .search-bar label, .search-bar .filter-label { color: #4A4A4F; font-weight: 700; }
+    .search-bar option { background: #FFFFFF; color: #1D1D1F; }
+
+    /* Harga yang menumpuk di atas foto: selubung gelap + teks putih */
+    .img-bottom-info {
+        background: linear-gradient(180deg, rgba(9, 10, 12, 0) 0%, rgba(9, 10, 12, .58) 52%, rgba(9, 10, 12, .86) 100%);
+    }
+    .img-bottom-info .price-gold-lg, .img-bottom-info .price-number, .img-bottom-info .price { color: #FFFFFF; }
+    .img-bottom-info .price-label-sm, .img-bottom-info .cicilan-pill { color: #F4E7C4; }
+    .img-bottom-info .cicilan-pill { background: rgba(255, 255, 255, .14); }
 </style>
