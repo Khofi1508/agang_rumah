@@ -104,4 +104,14 @@ Dimuat setelah CSS admin_base supaya menimpa nilai gelap.
         background: rgba(127, 45, 45, .08); color: #7F2D2D; border: 1px solid rgba(127, 45, 45, .18);
     }
     .admin-category-pill a, .admin-chip a, .category-pill a { color: #7F2D2D; }
+
+    /* Tombol keluar di sidebar: latar maroon, teks putih (gelap -> terang) */
+    .logout-link a, .admin-logout a, .admin-sidebar a[href*="logout"],
+    a[href*="logout"] {
+        background: #7F2D2D; color: #FFFFFF; border-radius: 10px; padding: 11px 14px;
+    }
+    .logout-link a:hover, .admin-sidebar a[href*="logout"]:hover, a[href*="logout"]:hover {
+        background: #6E2626; color: #FFFFFF;
+    }
+    .logout-link a svg, a[href*="logout"] svg { stroke: #FFFFFF; }
 </style>
