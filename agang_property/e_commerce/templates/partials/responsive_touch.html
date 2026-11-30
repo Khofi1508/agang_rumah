@@ -14,7 +14,7 @@ supaya tampilan desktop 1280px tidak berubah.
         .btn-konsultasi, .btn-give-review, .btn-survey, .btn-dp, .map-link,
         footer a, .footer a, .footer-links a, .footer-legal a, .footer-row a,
         .links li a, .nav-links li a, .page-links a, .footer-bottom a,
-        .related-heading a {
+        .related-heading a, .brand, a.brand {
             min-height: 44px;
             display: inline-flex;
             align-items: center;
@@ -117,7 +117,21 @@ supaya tampilan desktop 1280px tidak berubah.
         .btn-cari, .search-button { padding: 12px 10px; }
     }
 
-    /* ---------- 6. Hero di HP & tablet: ringkas, tidak setinggi layar lebih ---------- */
+    /* ---------- 7. Skala komponen mengikuti ukuran layar ---------- */
+    @media (max-width: 1024px) {
+        .ap-icon, svg.ap-icon, .nav-icon svg { width: 16px; height: 16px; }
+        .specs, .prop-specs, .cat-specs { gap: 10px; }
+        .card, .panel, .property-card, .cat-card, .section-box { border-radius: 14px; }
+    }
+    @media (max-width: 640px) {
+        .ap-icon, svg.ap-icon { width: 15px; height: 15px; }
+        .card h3, .prop-card h3, .cat-card h3 { font-size: clamp(14px, 4vw, 16px); }
+        .price, .prop-price, .price-gold-lg { font-size: clamp(16px, 4.8vw, 19px); }
+        .btn, button, .button, .cat-card .btn { font-size: clamp(11px, 3.2vw, 12.5px); }
+        .card, .panel, .property-card, .cat-card, .section-box { border-radius: 12px; }
+        .card, .property-card, .cat-card { padding: 0; }
+    }
+
     @media (max-width: 1024px) {
         .search-bar { gap: 10px; padding: 14px; grid-template-columns: 1fr 1fr; }
         .search-bar .btn-search, .search-bar button { grid-column: 1 / -1; }

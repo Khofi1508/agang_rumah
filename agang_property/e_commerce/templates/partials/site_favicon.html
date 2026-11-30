@@ -1,3 +1,4 @@
-{% if site_settings and site_settings.favicon %}
-    <link rel="icon" href="{{ site_settings.favicon.url }}">
-{% endif %}
+{% load static %}
+<link rel="icon" href="{% static 'e_commerce/images/agang-symbol.ico' %}" sizes="any">
+<link rel="icon" type="image/png" href="{% static 'e_commerce/images/agang-symbol.png' %}" sizes="512x512">
+<link rel="apple-touch-icon" href="{% static 'e_commerce/images/agang-symbol-180.png' %}">

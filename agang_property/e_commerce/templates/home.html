@@ -22,29 +22,29 @@
     }
     </script>
     {% include 'partials/site_favicon.html' %}
-    <!-- Google Fonts: Playfair Display (Serif) & Plus Jakarta Sans (Sans-Serif) -->
+    <!-- Google Fonts: Plus Jakarta Sans (Serif) & Plus Jakarta Sans (Sans-Serif) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     {% if hero_slides %}<link rel="preload" as="image" href="{{ hero_slides.0.gambar.url }}" fetchpriority="high">{% endif %}
     {% include 'partials/site_icon_styles.html' %}
     
     <style>
         :root {
-            --bg-main: #111215;
-            --bg-card: #1a1b1e;
-            --bg-card-inner: #222428;
-            --gold: #eab308;
-            --gold-bright: #facc15;
+            --bg-main: #FBFBFD;
+            --bg-card: #FFFFFF;
+            --bg-card-inner: #F5F5F7;
+            --gold: #C9A227;
+            --gold-bright: #8A6B1F;
             --gold-muted: #c59b27;
-            --burgundy: #7f2d2d;
-            --burgundy-pill: #6e2a2a;
-            --burgundy-dark: #3a191b;
-            --text-white: #f8fafc;
-            --text-gray: #9ca3af;
-            --text-muted: #6b7280;
-            --border-dark: rgba(255, 255, 255, 0.07);
-            --font-serif: 'Playfair Display', Georgia, serif;
+            --burgundy: #7F2D2D;
+            --burgundy-pill: #7F2D2D;
+            --burgundy-dark: #F7E9CE;
+            --text-white: #1D1D1F;
+            --text-gray: #6E6E73;
+            --text-muted: #6E6E73;
+            --border-dark: rgba(0,0,0,.06);
+            --font-serif: 'Plus Jakarta Sans', Georgia, serif;
             --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
         }
 
@@ -79,7 +79,7 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            background: rgba(17, 18, 21, 0.92);
+            background: rgba(251, 251, 253, 0.92);
             backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border-dark);
             padding: 18px 0;
@@ -126,11 +126,11 @@
             letter-spacing: 1px;
             text-transform: uppercase;
             padding: 11px 20px;
-            border-radius: 6px;
+            border-radius: 10px;
         }
 
         .btn-konsultasi:hover {
-            background-color: #963636;
+            background-color: #93343A;
         }
 
         .nav-auth-link {
@@ -171,12 +171,12 @@
         .hero-cta { display:inline-flex; align-items:center; gap:9px; margin:0 0 28px; color:var(--gold-bright); font-size:10px; font-weight:800; letter-spacing:1px; text-transform:uppercase; }
         .hero-cta:hover { color:white; }
         .hero-carousel-controls { display:flex; align-items:center; gap:10px; margin:0 0 18px; }
-        .hero-arrow { width:31px; height:31px; display:grid; place-items:center; border:1px solid rgba(255,255,255,.22); border-radius:50%; color:#f8fafc; background:rgba(17,18,21,.46); cursor:pointer; transition:.2s; }
+        .hero-arrow { width:31px; height:31px; display:grid; place-items:center; border:1px solid rgba(255,255,255,.22); border-radius:50%; color:#1D1D1F; background:rgba(17,18,21,.46); cursor:pointer; transition:.2s; }
         .hero-arrow:hover { border-color:var(--gold); color:var(--gold); }
         .hero-dots { display:flex; align-items:center; gap:6px; }
         .hero-dot { width:17px; height:3px; padding:0; border:0; border-radius:99px; background:rgba(255,255,255,.38); cursor:pointer; transition:width .2s,background .2s; }
         .hero-dot.active { width:31px; background:var(--gold-bright); }
-        .hero-slide-count { margin-left:2px; color:#d1d5db; font-size:9px; font-weight:700; letter-spacing:.08em; }
+        .hero-slide-count { margin-left:2px; color:#6E6E73; font-size:9px; font-weight:700; letter-spacing:.08em; }
 
         .badge-masterpiece {
             display: inline-flex;
@@ -233,7 +233,7 @@
         .filter-item {
             background: rgba(34, 36, 40, 0.9);
             padding: 10px 16px;
-            border-radius: 6px;
+            border-radius: 10px;
             border: 1px solid rgba(255, 255, 255, 0.04);
         }
 
@@ -277,7 +277,7 @@
             background: var(--gold-bright);
             color: #111;
             border: none;
-            border-radius: 6px;
+            border-radius: 10px;
             padding: 0 28px;
             font-weight: 700;
             font-size: 12px;
@@ -365,7 +365,7 @@
 
         .pill {
             padding: 9px 16px;
-            border-radius: 6px;
+            border-radius: 10px;
             font-size: 10px;
             font-weight: 700;
             letter-spacing: 1px;
@@ -441,7 +441,7 @@
         }
 
         .badge-ready { background: rgba(15, 118, 78, 0.94); }
-        .badge-sold { background: rgba(20, 21, 25, 0.95); color: #fca5a5; border: 1px solid rgba(248, 113, 113, 0.55); }
+        .badge-sold { background: rgba(20, 21, 25, 0.95); color: #7F2D2D; border: 1px solid rgba(248, 113, 113, 0.55); }
 
         .badge-bottom-left {
             position: absolute;
@@ -449,7 +449,7 @@
             left: 12px;
             background: rgba(17, 18, 21, 0.85);
             backdrop-filter: blur(4px);
-            color: #e2e8f0;
+            color: #3A3A3C;
             font-size: 10px;
             font-weight: 500;
             padding: 5px 12px;
@@ -513,7 +513,7 @@
             grid-template-columns: repeat(4, 1fr);
             background: var(--bg-card-inner);
             padding: 12px 8px;
-            border-radius: 8px;
+            border-radius: 10px;
             margin-bottom: 18px;
             text-align: center;
         }
@@ -537,10 +537,10 @@
             display: block;
             width: 100%;
             text-align: center;
-            background: #25272c;
+            background: #F5F5F7;
             color: var(--text-white);
             padding: 12px;
-            border-radius: 6px;
+            border-radius: 10px;
             font-size: 11px;
             font-weight: 700;
             letter-spacing: 1px;
@@ -562,7 +562,7 @@
             border: 1px solid var(--border-dark);
             color: var(--gold);
             padding: 14px 28px;
-            border-radius: 6px;
+            border-radius: 10px;
             font-size: 11px;
             font-weight: 700;
             letter-spacing: 1.2px;
@@ -581,7 +581,7 @@
         .review-container {
             background: radial-gradient(circle at 85% 50%, rgba(110, 38, 42, 0.42) 0%, rgba(24, 25, 28, 0.96) 65%);
             border: 1px solid rgba(255, 255, 255, 0.06);
-            border-radius: 16px;
+            border-radius: 14px;
             padding: 56px 48px;
         }
 
@@ -625,7 +625,7 @@
             font-weight: 700;
             letter-spacing: 1px;
             padding: 12px 24px;
-            border-radius: 6px;
+            border-radius: 10px;
             text-transform: uppercase;
             display: inline-flex;
             align-items: center;
@@ -677,7 +677,7 @@
 
         .rev-text {
             font-size: 12px;
-            color: #d1d5db;
+            color: #6E6E73;
             margin-bottom: 22px;
             line-height: 1.55;
         }
@@ -738,7 +738,7 @@
             display: flex;
             align-items: flex-end;
             padding: 36px;
-            background: linear-gradient(180deg, rgba(17, 18, 21, 0.1) 0%, rgba(17, 18, 21, 0.92) 85%),
+            background: linear-gradient(180deg, rgba(17, 18, 21, 0.1) 0%, rgba(251, 251, 253, 0.92) 85%),
                         url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
             border: 1px solid var(--border-dark);
         }
@@ -763,7 +763,7 @@
         }
 
         .upcoming-main-card p {
-            color: #cbd5e1;
+            color: #6E6E73;
             font-size: 12.5px;
             max-width: 520px;
             margin-bottom: 16px;
@@ -876,7 +876,7 @@
         .social-icons a {
             width: 32px;
             height: 32px;
-            border-radius: 6px;
+            border-radius: 10px;
             background: var(--bg-card-inner);
             display: flex;
             align-items: center;
@@ -910,7 +910,7 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            color: #d1d5db;
+            color: #6E6E73;
         }
 
         .footer-bottom {
@@ -938,6 +938,7 @@
 <body>
     {% include 'partials/nav_metrics.html' %}
     {% include 'partials/responsive_touch.html' %}
+    {% include 'partials/theme_light.html' %}
     {% include 'partials/site_icon_sprite.html' %}
 
     <!-- ================= NAVBAR ================= -->
@@ -1292,7 +1293,7 @@
                 <!-- 2. KARTU HIGHLIGHT UTAMA KIRI (Menampilkan proyek yang dicentang is_highlight_utama) -->
                 {% for proj in upcoming_projects %}
                     {% if proj.is_highlight_utama %}
-                    <div class="upcoming-main-card" {% if proj.gambar %}style="background: linear-gradient(180deg, rgba(17, 18, 21, 0.1) 0%, rgba(17, 18, 21, 0.92) 85%), url('{{ proj.gambar.url }}') center/cover no-repeat;"{% endif %}>
+                    <div class="upcoming-main-card" {% if proj.gambar %}style="background: linear-gradient(180deg, rgba(17, 18, 21, 0.1) 0%, rgba(251, 251, 253, 0.92) 85%), url('{{ proj.gambar.url }}') center/cover no-repeat;"{% endif %}>
                         <div>
                             <span class="badge-prebooking">{{ proj.badge_info }}</span>
                             <h3>{{ proj.nama_proyek }}</h3>
@@ -1378,7 +1379,7 @@
             <div class="footer-grid">
                 <div>
                     <div class="brand">
-                        {% include 'partials/site_logo_image.html' with logo_class='brand-logo' %}
+                        {% include 'partials/footer_logo.html' %}
                     </div>
                     <p class="footer-desc">
                         Menghadirkan mahakarya arsitektur hunian eksklusif dan investasi properti prestisius dengan privasi optimal serta standar kenyamanan tertinggi.

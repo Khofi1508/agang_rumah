@@ -2,30 +2,30 @@
 Satu ukuran navbar untuk semua halaman publik.
 Dimuat SETELAH CSS halaman (tepat setelah <body>) supaya menimpa aturan lokal
 yang ukurannya beda-beda (gallery 82px, halaman konten 78px, dst).
-Nilai acuan = navbar beranda: tinggi 95px, logo 174x58, tautan 12px, gap 28px.
+Nilai acuan: tinggi 88px, logo 132x44, tautan 12px, gap 26px.
 {% endcomment %}
 <style>
-    .navbar, .nav { min-height: 95px; padding: 18px 0; box-sizing: border-box; }
-    .nav-inner { height: 59px; }
-    .navin { height: 59px; }
-    .navbar .nav-content { min-height: 59px; }
+    .navbar, .nav { min-height: 88px; padding: 16px 0; box-sizing: border-box; }
+    .nav-inner { height: 52px; }
+    .navin { height: 52px; }
+    .navbar .nav-content { min-height: 52px; }
     .navbar .brand img, .nav .brand img, .navbar .brand-logo, .nav .brand-logo,
     .navbar .logo, .nav .logo, .article-site-logo {
-        width: 174px; max-height: 58px; object-fit: contain; flex: 0 0 auto;
+        width: 132px; max-height: 44px; object-fit: contain; flex: 0 0 auto;
     }
     .navbar .brand, .nav .brand, .nav-inner > a:first-child, .navin > a:first-child { flex: 0 0 auto; }
-    .navbar .nav-links, .nav .nav-links, .nav .links, .navbar nav, .nav nav { gap: 28px; }
+    .navbar .nav-links, .nav .nav-links, .nav .links, .navbar nav, .nav nav { gap: 26px; }
     .navbar .nav-links a, .nav .nav-links a, .nav .links a, .navbar nav a, .nav nav a { font-size: 12px; letter-spacing: .08em; }
-    .nav .nav-cta { font-size: 11px; padding: 13px 18px; }
+    .nav .nav-cta { font-size: 11px; padding: 11px 16px; }
 
     @media (max-width: 900px) {
         .navbar, .nav { min-height: 72px; padding: 12px 0; }
         .nav-inner { height: 59px; flex-wrap: nowrap; padding: 0; }
-        .navin { height: 59px; }
+        .navin { height: 52px; }
         .nav .links { order: 0; width: auto; max-width: 100%; min-width: 0; overflow-x: auto; flex-wrap: nowrap; white-space: nowrap; scrollbar-width: none; }
         .nav .links::-webkit-scrollbar { display: none; }
         .navbar .brand img, .nav .brand img, .navbar .brand-logo, .nav .brand-logo,
-        .navbar .logo, .nav .logo, .article-site-logo { width: 138px; max-height: 46px; }
+        .navbar .logo, .nav .logo, .article-site-logo { width: 108px; max-height: 36px; }
         .navbar .nav-links, .nav .nav-links, .nav .links, .navbar nav, .nav nav { gap: 14px; }
         .navbar .nav-links a, .nav .nav-links a, .nav .links a, .navbar nav a, .nav nav a { font-size: 10px; }
     }

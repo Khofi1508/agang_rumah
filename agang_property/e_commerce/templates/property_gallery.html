@@ -8,25 +8,25 @@
     {% include 'partials/site_favicon.html' %}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     {% include 'partials/site_icon_styles.html' %}
     <style>
-        :root{--bg:#111215;--card:#191a1e;--gold:#facc15;--muted:#a1a1aa;--line:#2a2b30}
-        *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f8fafc;font:15px 'Plus Jakarta Sans',sans-serif;line-height:1.6}
+        :root{--bg:#FBFBFD;--card:#FFFFFF;--gold:#8A6B1F;--muted:#6E6E73;--line:#E5E5EA}
+        *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#1D1D1F;font:15px 'Plus Jakarta Sans',sans-serif;line-height:1.6}
         a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 36px));margin:auto}.nav{border-bottom:1px solid var(--line);padding:16px 0}.navin{display:flex;justify-content:space-between;align-items:center}.logo{width:170px;max-height:56px;object-fit:contain}.back{color:var(--gold);font-size:13px;font-weight:700}
-        .hero{padding:38px 0 20px}.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:1px;font-size:11px;font-weight:700}.hero h1{font:600 clamp(28px,4.6vw,44px) 'Playfair Display',serif;margin:7px 0 4px}.hero p{color:var(--muted);margin:0;font-size:13px}
+        .hero{padding:38px 0 20px}.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:1px;font-size:11px;font-weight:700}.hero h1{font:600 clamp(28px,4.6vw,44px) 'Plus Jakarta Sans',serif;margin:7px 0 4px}.hero p{color:var(--muted);margin:0;font-size:13px}
         /* Kolase 2 foto (lebar 3/6) lalu 3 foto (lebar 2/6), berulang, jarak rapat */
         .gallery{display:flex;flex-direction:column;gap:6px;padding:6px 0 46px}
         .photo-row{display:flex;gap:6px}
-        .photo{position:relative;display:block;flex:1 1 0;min-width:0;padding:0;border:0;border-radius:8px;overflow:hidden;background:var(--card);cursor:zoom-in;aspect-ratio:4/3}
+        .photo{position:relative;display:block;flex:1 1 0;min-width:0;padding:0;border:0;border-radius: 10px;overflow:hidden;background:var(--card);cursor:zoom-in;aspect-ratio:4/3}
         .photo-row.two .photo{aspect-ratio:16/9}
         .photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
         /* Watermark pojok kanan bawah: kotak putih rounded + teks, opacity tipis */
-        .photo::after{content:'AGANG PROPERTY';position:absolute;right:9px;bottom:9px;padding:5px 8px;border-radius:5px;background:#fff;color:#111215;font:800 8px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.1em;opacity:.5;pointer-events:none;white-space:nowrap}
+        .photo::after{content:'AGANG PROPERTY';position:absolute;right:9px;bottom:9px;padding:5px 8px;border-radius:5px;background:#fff;color:#FBFBFD;font:800 8px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.1em;opacity:.5;pointer-events:none;white-space:nowrap}
         .photo:hover img{transform:scale(1.03)}
         .empty{padding:26px;border-radius:10px;background:var(--card);color:var(--muted)}
-        .video-section{padding:6px 0 60px}.video-section h2{font:600 28px 'Playfair Display',serif}.video-frame{overflow:hidden;aspect-ratio:16/9;border-radius:12px;background:var(--card);border:1px solid var(--line)}.video-frame iframe{width:100%;height:100%;border:0}
-        .actions{display:flex;gap:10px;margin:0 0 60px}.button{display:inline-block;padding:12px 16px;border-radius:7px;background:var(--gold);color:#171717;font-weight:700;font-size:12px}.button.alt{background:#28292d;color:#eee}
+        .video-section{padding:6px 0 60px}.video-section h2{font:600 28px 'Plus Jakarta Sans',serif}.video-frame{overflow:hidden;aspect-ratio:16/9;border-radius:12px;background:var(--card);border:1px solid var(--line)}.video-frame iframe{width:100%;height:100%;border:0}
+        .actions{display:flex;gap:10px;margin:0 0 60px}.button{display:inline-block;padding:12px 16px;border-radius: 10px;background:var(--gold);color:#171717;font-weight:700;font-size:12px}.button.alt{background:#28292d;color:#1D1D1F}
         /* Lightbox: gambar di atas, caption di luar gambar dengan jarak sendiri */
         .lightbox{width:min(96vw,1200px);height:min(92vh,860px);max-width:none;max-height:none;padding:52px 20px 18px;border:1px solid #45464d;border-radius:14px;background:#101114;color:#fff;display:flex;flex-direction:column;gap:14px;overflow:hidden}
         /* Dialog tetap tersembunyi sampai gambar diklik (menimpa display:flex di atas) */
@@ -35,23 +35,24 @@
         .lightbox-stage{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none;padding:0 44px}
         .lightbox-image{max-width:100%;max-height:100%;object-fit:contain;transform-origin:center;user-select:none;-webkit-user-drag:none;cursor:grab}
         .lightbox-image.dragging{cursor:grabbing}
-        .lightbox-close,.lightbox-control,.lightbox-arrow{position:absolute;border:1px solid #45464d;border-radius:8px;background:#222329;color:#fff;font:600 14px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+        .lightbox-close,.lightbox-control,.lightbox-arrow{position:absolute;border:1px solid #45464d;border-radius: 10px;background:#F5F5F7;color:#fff;font:600 14px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
         .lightbox-close{top:12px;right:14px;padding:8px 12px}
         .lightbox-tools{position:absolute;top:12px;left:14px;display:flex;gap:7px}
         .lightbox-control{position:static;padding:8px 11px}
         .lightbox-arrow{top:50%;transform:translateY(-50%);width:36px;height:44px;font-size:20px}
         .lightbox-arrow.prev{left:8px}.lightbox-arrow.next{right:8px}
-        .lightbox-counter{position:absolute;top:21px;left:50%;transform:translateX(-50%);color:#d4d4d8;font-size:12px}
+        .lightbox-counter{position:absolute;top:21px;left:50%;transform:translateX(-50%);color:#6E6E73;font-size:12px}
         /* Caption: di luar area gambar, ada padding + garis pemisah supaya tidak menumpuk */
         .lightbox-caption{flex:0 0 auto;margin:0;padding:12px 6px 2px;border-top:1px solid #2c2d33;color:#e5e5ea;font-size:13px;line-height:1.5;text-align:center;min-height:0}
         .lightbox-caption[hidden]{display:none}
         @media(max-width:780px){.photo-row{flex-wrap:wrap}.photo{flex:1 1 46%}.photo-row.two .photo{aspect-ratio:4/3}.logo{width:140px}.lightbox{padding:50px 10px 14px}.lightbox-stage{padding:0 30px}}
-        @media(max-width:460px){.gallery{gap:4px}.photo{border-radius:6px}.actions{flex-direction:column}.lightbox{width:100vw;height:100vh;border-radius:0}.lightbox-caption{font-size:12px}}
+        @media(max-width:460px){.gallery{gap:4px}.photo{border-radius: 10px}.actions{flex-direction:column}.lightbox{width:100vw;height:100vh;border-radius:0}.lightbox-caption{font-size:12px}}
     </style>
 </head>
 <body>
     {% include 'partials/nav_metrics.html' %}
     {% include 'partials/responsive_touch.html' %}
+    {% include 'partials/theme_light.html' %}
     {% include 'partials/site_icon_sprite.html' %}
     <header class="nav"><div class="wrap navin"><a href="{% url 'home' %}">{% include 'partials/site_logo_image.html' with logo_class='logo' %}</a><a class="back" href="{% url 'property_detail' prop.pk %}">← Kembali ke detail unit</a></div></header>
     <main class="wrap">

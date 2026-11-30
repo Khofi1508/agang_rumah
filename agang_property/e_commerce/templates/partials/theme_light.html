@@ -1,0 +1,153 @@
+{% comment %}
+Tema terang Agang Property — maroon sebagai warna aksi, emas sebagai penanda.
+Dimuat setelah CSS halaman supaya menimpa nilai :root lama (gelap) di tiap template.
+{% endcomment %}
+<style>
+    :root {
+        /* ---- latar & permukaan ---- */
+        --bg-main: #FBFBFD;
+        --bg: #FBFBFD;
+        --bg-card: #FFFFFF;
+        --card: #FFFFFF;
+        --panel: #FFFFFF;
+        --surface: #FFFFFF;
+        --bg-card-inner: #F5F5F7;
+        --card2: #F5F5F7;
+        --panel2: #F5F5F7;
+        --inner: #F5F5F7;
+        --surface-2: #F5F5F7;
+        --surface-3: #EDEDF0;
+        --bg-input: #FFFFFF;
+
+        /* ---- garis ---- */
+        --line: #E5E5EA;
+        --border: #E5E5EA;
+        --border-dark: #E5E5EA;
+
+        /* ---- teks ---- */
+        --text-white: #1D1D1F;
+        --text: #1D1D1F;
+        --white: #1D1D1F;
+        --text-gray: #6E6E73;
+        --muted: #6E6E73;
+        --text-muted: #6E6E73;
+
+        /* ---- aksen: maroon = aksi, emas = penanda ---- */
+        --burgundy: #7F2D2D;
+        --wine: #7F2D2D;
+        --red: #7F2D2D;
+        --burgundy-pill: #7F2D2D;
+        --burgundy-hover: #93343A;
+        --burgundy-dark: #F7E9CE;
+
+        --gold: #8A6B1F;
+        --gold-bright: #8A6B1F;
+        --bright: #8A6B1F;
+        --gold-muted: #A0801F;
+        --gold-soft: #8A6B1F;
+
+        /* ---- status ---- */
+        --green: #1E7A52;
+        --blue: #2F5D8C;
+
+        /* ---- bentuk & bayangan ---- */
+        --radius-card: 14px;
+        --radius-control: 10px;
+        --shadow: 0 1px 2px rgba(17, 17, 19, .04), 0 8px 24px rgba(17, 17, 19, .06);
+
+        /* ---- tipografi: satu keluarga sans, tanpa serif ---- */
+        --font-serif: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        --serif: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    html { background: #FBFBFD; color-scheme: light; }
+    body { background: #FBFBFD; color: #1D1D1F; }
+
+    /* Judul: tanpa serif, tracking rapat ala Apple */
+    h1, h2, h3, h4, .page-title, .section-title {
+        font-family: var(--font-sans);
+        letter-spacing: -0.025em;
+    }
+    h1 { letter-spacing: -0.032em; font-weight: 600; }
+    em, .accent, i.accent { color: #8A6B1F; font-style: normal; }
+
+    /* Navigasi: latar terang, tautan aktif maroon */
+    .navbar, header.nav, .nav, .topbar { background: #FBFBFD; border-color: #E5E5EA; }
+    .nav-links a, .links a, nav a, .nav-auth-link { color: #6E6E73; }
+    .nav-links a:hover, .links a:hover, nav a:hover,
+    .nav-links .active, .links .current, .links .active, nav .active, nav .current,
+    .nav-links a[aria-current], .nav-auth-link:hover { color: #7F2D2D; }
+
+    /* Tombol aksi maroon: teks putih, tanpa kecuali */
+    .btn-primary, .button.pay, .head-action, .btn-dp, .button.survey, .nav-cta,
+    .btn-maroon, .btn-konsultasi, .btn-search, .btn-cari, .sim-btn, .btn-c-wa,
+    .btn-preapproval, .detail-link, .btn-give-review {
+        background: #7F2D2D; color: #FFFFFF; border-color: #7F2D2D;
+    }
+    .btn-primary:hover, .btn-konsultasi:hover, .nav-cta:hover, .btn-cari:hover,
+    .btn-search:hover, .button.pay:hover { background: #6E2626; border-color: #6E2626; }
+
+    /* Tombol sekunder: garis emas, teks maroon */
+    .button-secondary, .btn.secondary, .button.alt, .btn-ghost, .btn-c-telp {
+        background: transparent; color: #7F2D2D; border: 1px solid rgba(201, 162, 39, .65);
+    }
+
+    /* Kartu: putih, satu garis rambut, gradasi satu arah */
+    .panel, .summary-card, .control-card, .property-card, .section-box,
+    .detail-card, .content-panel, .card {
+        background: linear-gradient(160deg, #FFFFFF 0%, #FAFAFC 62%, #F4F4F7 100%);
+        border-color: #E5E5EA;
+        color: #1D1D1F;
+    }
+
+    /* Tabel & baris data */
+    table, .detail-table { border-color: #E5E5EA; }
+    th { color: #6E6E73; }
+    td { color: #1D1D1F; }
+    .row { border-color: #EDEDF0; }
+
+    /* Isian form */
+    input, select, textarea {
+        background: #FFFFFF; color: #1D1D1F; border-color: #DCDCE1;
+    }
+    input::placeholder, textarea::placeholder { color: #A1A1A6; }
+    input:focus, select:focus, textarea:focus { border-color: #C9A227; box-shadow: 0 0 0 3px rgba(201, 162, 39, .18); }
+
+    /* Tombol: aksi = maroon, sekunder = garis emas */
+    .btn-primary, .button.pay, .head-action, .btn-dp, .button.survey, .nav-cta, .btn-maroon {
+        background: #7F2D2D; color: #FFFFFF; border-color: #7F2D2D;
+    }
+    .button-secondary, .btn.secondary, .button.alt {
+        background: transparent; color: #7F2D2D; border-color: rgba(201, 162, 39, .65);
+    }
+
+    /* Pil filter aktif: maroon, teks putih */
+    .pill.active, .q-pill.active, .filter.active, .filter-tab.active, .chip.selected {
+        background: #7F2D2D; color: #FFFFFF; border-color: #7F2D2D;
+    }
+
+    /* Label kecil di atas foto: tetap gelap supaya terbaca */
+    .badge-bottom-left, .badge-dark { background: rgba(29, 29, 31, .78); color: #FFFFFF; }
+
+    /* Badge status: tepat dua per kartu */
+    .b-ready, .badge-ready, .b-ok { background: #FFFFFF; color: #7F2D2D; border: 1px solid rgba(201, 162, 39, .55); }
+    .b-sold, .badge-sold { background: rgba(255, 255, 255, .86); color: #6E6E73; border: 1px solid #E5E5EA; }
+
+    /* Hasil simulasi KPR & kartu aksen: latar maroon, angka putih */
+    .sim-result, .sim-result * { color: #FFFFFF; }
+    .sim-result { background: #7F2D2D; }
+    .denah-action, .btn-detail-red { background: #7F2D2D; color: #FFFFFF; border-color: #7F2D2D; }
+    .cicilan-pill { color: #6E6E73; }
+    .rev-name, .rev-time, .rev-text { color: #4A4A4F; }
+    .pillar-number { color: #7F2D2D; }
+    .footer-title { color: #7F2D2D; }
+    .footer-description, .footer a, footer a, .breadcrumbs a { color: #5A5A5F; }
+
+    /* Footer */
+    footer, .footer { background: #F5F5F7; color: #6E6E73; border-color: #E5E5EA; }
+    footer img, .footer img, .footer-logo { width: clamp(120px, 11vw, 168px); height: auto; max-height: 54px; object-fit: contain; }
+
+    /* Bayangan: satu level saja */
+    .card, .panel, .summary-card, .content-panel { box-shadow: none; }
+</style>
