@@ -174,8 +174,15 @@ Dimuat setelah CSS halaman supaya menimpa nilai :root lama (gelap) di tiap templ
         content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
         background: linear-gradient(180deg, rgba(9, 10, 12, .52) 0%, rgba(9, 10, 12, .72) 55%, rgba(9, 10, 12, .84) 100%);
     }
-    .hero h1, .hero h2, .hero-copy h1, .hero-desc, .hero-copy p, .hero p { color: #FFFFFF; }
-    .hero .eyebrow, .hero .kicker, .hero .badge-masterpiece, .hero .hero-count { color: #F2DFA6; }
+    /* Hero BERFOTO (beranda): teks putih di atas gambar */
+    .hero .hero-copy h1, .hero .hero-copy h1 em, .hero .hero-copy h1 span,
+    .hero .hero-desc, .hero .hero-copy p, .hero .hero-cta { color: #FFFFFF; }
+    .hero .hero-copy .eyebrow, .hero .badge-masterpiece, .hero .hero-count { color: #F2DFA6; }
+    /* Hero halaman terang (galeri, about us, artikel): teks gelap */
+    .hero .hero-content h1, .hero .hero-content h2,
+    .hero .hero-content p, .hero .hero-content em,
+    .hero .hero-content strong { color: #1D1D1F; }
+    .hero .hero-content .eyebrow, .hero .hero-content .kicker { color: #8A6B1F; }
 
     /* Panel pencarian di hero: kartu putih, isian terang */
     .search-bar {
@@ -263,4 +270,104 @@ Dimuat setelah CSS halaman supaya menimpa nilai :root lama (gelap) di tiap templ
     .sim-shortcuts .sim-shortcut.active, .sim-shortcut.active {
         background: #7F2D2D; color: #FFFFFF; border-color: #7F2D2D;
     }
+
+    /* ---------- Kartu testimoni("kata mereka") ---------- */
+    .review-card, .review-item {
+        background-image: linear-gradient(160deg, #FFFFFF 0%, #F8F8FB 60%, #F1F1F4 100%);
+        background-color: #FFFFFF; border: 1px solid #E5E5EA;
+    }
+    .review-card *, .review-item * { color: #4A4A4F; }
+    .review-card .rev-name, .review-card h3, .review-card h4, .review-card strong { color: #1D1D1F; }
+    .rev-stars, .badge-review, .review-card .stars { color: #8A6B1F; }
+    .badge-review { background: #FBF3DC; border: 1px solid rgba(201, 162, 39, .40); }
+    .review-sub-label { color: #6E6E73; }
+
+    /* ---------- Hero: aksen di dalam judul tetap terang di atas foto ---------- */
+    .hero .hero-copy h1 em, .hero .hero-copy h1 span { color: #F6E3A1; }
+    .hero .hero-copy .hero-trust span, .hero .hero-copy .hero-trust div,
+    .hero .hero-copy .icon, .hero .hero-slide-count, .hero .hero-slide-count span { color: #F2DFA6; }
+    .hero .hero-content .icon, .hero .hero-content span { color: #4A4A4F; }
+    .hero-trust .icon svg, .hero .icon svg { stroke: #F2DFA6; }
+    .hero-trust .icon, .hero .icon, .hero-trust .icon span { color: #F2DFA6; }
+    .hero .btn-search span, .hero .btn-konsultasi span { color: #FFFFFF; }
+
+    /* ---------- Badge yang menumpuk di foto ---------- */
+    .badge-prebooking { background: #7F2D2D; color: #FFFFFF; border-color: #7F2D2D; }
+    .badge-bottom-left { background: rgba(255, 255, 255, .94); color: #1D1D1F; border: 1px solid rgba(0, 0, 0, .06); }
+    .badge-top-right.badge-sold { background: rgba(20, 20, 22, .96); color: #FFFFFF; }
+
+    /* ---------- Bagian testimoni & kartu "upcoming project": gradasi terang ---------- */
+    .review-container, .review-section, .review-cta-row,
+    .upcoming-main-card, .upcoming-side-card {
+        background-image: linear-gradient(160deg, #FFFFFF 0%, #F8F8FB 58%, #F0F0F4 100%);
+        background-color: #FFFFFF;
+    }
+    .review-container *, .upcoming-main-card *, .upcoming-side-card * { color: #4A4A4F; }
+    .upcoming-main-card h3, .upcoming-main-card h4, .upcoming-side-card h3, .upcoming-side-card h4,
+    .review-container h2, .review-container h3 { color: #1D1D1F; }
+    .upcoming-main-card .side-badge, .upcoming-side-card .side-badge {
+        background: #7F2D2D; color: #FFFFFF; border-color: #7F2D2D;
+    }
+    .upcoming-main-card .side-icon, .upcoming-side-card .side-icon { color: #8A6B1F; }
+    .upcoming-main-card .icon, .upcoming-side-card .icon { color: #8A6B1F; }
+
+    /* ---------- Banner & kartu yang masih bergradasi gelap ---------- */
+    .prebooking-banner, .kpr-banner, .interior-showcase, .signature-card,
+    .pillar, .leadership, .leader-meta, .closing-card, .site-footer {
+        background-color: #FFFFFF;
+        background-image: linear-gradient(160deg, #FFFFFF 0%, #F8F8FB 58%, #F0F0F4 100%);
+        border-color: #E5E5EA;
+    }
+    .prebooking-banner *, .kpr-banner *, .interior-showcase *, .signature-card *,
+    .pillar *, .leadership *, .leader-meta *, .closing-card * { color: #4A4A4F; }
+    .prebooking-banner h2, .prebooking-banner h3, .prebooking-banner h4,
+    .kpr-banner h2, .kpr-banner h3, .interior-showcase h2, .interior-showcase h3,
+    .signature-card h2, .signature-card h3, .pillar h3, .pillar h4,
+    .leadership h2, .leadership h3, .closing-card h2, .closing-card h3,
+    .prebooking-banner strong, .kpr-banner strong { color: #1D1D1F; }
+    .prebooking-banner .perk-check, .kpr-banner .kpr-icon { color: #7F2D2D; }
+    .interior-showcase img, .signature-card img { border-radius: 12px; }
+
+    /* Footer detail unit */
+    .site-footer { background-color: #F5F5F7; background-image: none; color: #6E6E73; }
+    .site-footer *, .site-footer a, .site-footer span, .site-footer li { color: #5A5A5F; }
+    .site-footer .footer-title, .site-footer h3 { color: #7F2D2D; }
+
+    /* Tombol gelap di banner pre-booking */
+    .btn-progress-dark { background: #7F2D2D; color: #FFFFFF; border-color: #7F2D2D; }
+
+    /* Keterangan di atas foto: teks putih */
+    .map-caption, .image-caption, .map-caption *, .image-caption * { color: #FFFFFF; }
+
+    /* ---------- Kartu galeri: keterangan di atas foto ---------- */
+    .gallery-card-copy, .gallery-card .copy {
+        background: linear-gradient(180deg, rgba(9, 10, 12, 0) 0%, rgba(9, 10, 12, .55) 45%, rgba(9, 10, 12, .82) 100%);
+    }
+    .gallery-card-copy *, .gallery-card .copy * { color: #FFFFFF; }
+    .gallery-card .card-arrow, .gallery-card-copy .arrow { color: #F2DFA6; }
+
+    /* Panah & label kecil di kartu galeri */
+    .gallery-card .card-arrow {
+        background: rgba(9, 10, 12, .62); color: #FFFFFF; border-radius: 999px;
+        display: inline-flex; align-items: center; justify-content: center;
+    }
+    .gallery-card h3, .gallery-card p, .gallery-card span { color: #FFFFFF; }
+
+    /* Baris kepercayaan di hero beranda */
+    .hero-features .icon, .hero-features span, .hero-features div { color: #F2DFA6; }
+    .hero-features .icon svg { stroke: #F2DFA6; }
+
+    /* Kartu penutup (about us): tombol & aksen */
+    .closing-card em, .closing-card h2 em { color: #8A6B1F; }
+    .closing-card .button, .closing-card a.button {
+        background: #7F2D2D; color: #FFFFFF; border-color: #7F2D2D;
+    }
+    .closing-card .button-secondary, .closing-card a.button-secondary {
+        background: #FFFFFF; color: #7F2D2D; border: 1px solid rgba(201, 162, 39, .70);
+    }
+    .closing-card .closing-reassurance strong, .closing-card .closing-kicker,
+    .closing-card .closing-reassurance span { color: #7F2D2D; }
+
+    /* Badge SOLD di katalog: pekat */
+    .cat-card .b-sold { background: #1D1D1F; color: #FFFFFF; }
 </style>
