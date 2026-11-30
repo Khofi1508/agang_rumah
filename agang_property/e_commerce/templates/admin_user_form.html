@@ -3,7 +3,7 @@
 {% block content %}
 <section class="admin-section">
     <div class="admin-panel">
-        <div class="admin-section-head"><div><span class="admin-eyebrow">Pelanggan</span><h2>{% if is_create %}Tambah User{% else %}Edit User{% endif %}</h2><p>Atur data akun dan profil pelanggan dari dashboard Agang Property.</p></div><a class="admin-button secondary" href="{% url 'admin_users' %}">← Kembali ke daftar user</a></div>
+        <div class="admin-section-head"><div><span class="admin-eyebrow">Akun Website</span><h2>{% if is_create %}Tambah User{% else %}Edit User{% endif %}</h2><p>Atur akun pelanggan atau admin aplikasi dari dashboard Agang Property.</p></div><a class="admin-button secondary" href="{% url 'admin_users' %}">← Kembali ke daftar user</a></div>
         {% if account %}<div class="admin-message">Dibuat pada {{ account.date_joined|date:'d M Y, H:i' }} · Login terakhir {{ account.last_login|date:'d M Y, H:i'|default:'belum pernah' }}</div>{% endif %}
         {% if form.non_field_errors %}<div class="admin-error">{{ form.non_field_errors }}</div>{% endif %}
         <form method="post" enctype="multipart/form-data">
@@ -18,7 +18,7 @@
                 </div>
                 {% endfor %}
             </div>
-            <div class="admin-form-actions"><button class="admin-button gold" type="submit">Simpan Akun</button><span class="admin-note">Akun pelanggan tidak diberi akses superadmin melalui formulir ini.</span></div>
+            <div class="admin-form-actions"><button class="admin-button gold" type="submit">Simpan Akun</button><span class="admin-note">Admin aplikasi dapat memakai dashboard website, tetapi tidak mendapat akses Django Admin.</span></div>
         </form>
     </div>
 </section>

@@ -62,6 +62,7 @@ from .midtrans import (
     midtrans_is_configured,
     verify_notification as verify_midtrans_notification,
 )
+from .roles import APP_ADMIN_GROUP, is_app_admin
 
 logger = logging.getLogger(__name__)
 
@@ -90,9 +91,9 @@ def _fetch_midtrans_status_for_order(payment_order, identifiers):
         raise last_error
     raise MidtransError('Tidak ada ID transaksi Midtrans yang dapat diverifikasi.')
 
-# Fungsi pengecekan apakah user adalah Admin (Superuser)
+# Superuser lama tetap kompatibel; admin aplikasi memakai grup tersendiri.
 def is_admin(user):
-    return user.is_authenticated and user.is_superuser
+    return user.is_authenticated and (user.is_superuser or is_app_admin(user))
 
 
 # ==========================================
@@ -268,7 +269,7 @@ def about_us_view(request):
 def login_view(request):
     # Jika sudah login, langsung arahkan sesuai role
     if request.user.is_authenticated:
-        if request.user.is_superuser:
+        if is_admin(request.user):
             return redirect('admin_dashboard')
         return redirect('user_dashboard')
 
@@ -282,8 +283,8 @@ def login_view(request):
             next_url = request.POST.get('next') or request.GET.get('next')
             if next_url and url_has_allowed_host_and_scheme(next_url, allowed_hosts={request.get_host()}):
                 return redirect(next_url)
-            # Cek apakah yang login adalah Admin (Superuser) atau Pengguna biasa
-            if user.is_superuser:
+            # Admin aplikasi masuk ke dashboard internal, bukan Django Admin.
+            if is_admin(user):
                 messages.success(request, f'Selamat datang kembali, Admin {user.username}!')
                 return redirect('admin_dashboard')
             else:
@@ -343,21 +344,26 @@ def logout_view(request):
 
 
 # ==========================================
-# 3. AREA KHUSUS ADMIN (SUPERUSER)
+# 3. AREA KHUSUS ADMIN APLIKASI
 # ==========================================
 @user_passes_test(is_admin, login_url='login')
 def admin_dashboard_view(request):
     context = {
         'total_properti': Property.objects.count(),
-        'total_customer': User.objects.filter(is_superuser=False).count(),
+        'total_customer': User.objects.filter(is_superuser=False, is_staff=False).exclude(
+            groups__name=APP_ADMIN_GROUP
+        ).count(),
         'total_testimoni': Testimonial.objects.count(),
         'total_upcoming': UpcomingProject.objects.count(),
         'total_artikel': Article.objects.count(),
         'total_artikel_terbit': Article.objects.filter(status=Article.Status.PUBLISHED).count(),
         'properties': Property.objects.all().order_by('-tanggal_dibuat')[:5],
         'articles': Article.objects.select_related('kategori').order_by('-diperbarui')[:5],
-        'customers': CustomerProfile.objects.select_related('user').filter(user__is_superuser=False)[:8],
+        'customers': CustomerProfile.objects.select_related('user').filter(
+            user__is_superuser=False, user__is_staff=False
+        ).exclude(user__groups__name=APP_ADMIN_GROUP)[:8],
         'admin_profile': CustomerProfile.objects.filter(user=request.user).first(),
+        'is_super_admin': request.user.is_superuser,
         'page_title': 'Dashboard Administrator',
         'active_nav': 'dashboard',
     }
@@ -366,7 +372,10 @@ def admin_dashboard_view(request):
 
 @user_passes_test(is_admin, login_url='login')
 def admin_users_view(request):
-    users = User.objects.filter(is_superuser=False).select_related('profile').order_by('-date_joined')
+    users = User.objects.filter(is_superuser=False, is_staff=False)
+    if not request.user.is_superuser:
+        users = users.exclude(groups__name=APP_ADMIN_GROUP)
+    users = users.select_related('profile').order_by('-date_joined')
     query = request.GET.get('q', '').strip()
     account_status = request.GET.get('status', 'all')
     if query:
@@ -386,7 +395,13 @@ def admin_users_view(request):
         account_status = 'all'
 
     page_obj = Paginator(users, 20).get_page(request.GET.get('page'))
-    all_customers = User.objects.filter(is_superuser=False)
+    all_customers = User.objects.filter(is_superuser=False, is_staff=False)
+    if not request.user.is_superuser:
+        all_customers = all_customers.exclude(groups__name=APP_ADMIN_GROUP)
+    app_admin_ids = set(
+        User.objects.filter(is_superuser=False, groups__name=APP_ADMIN_GROUP)
+        .values_list('pk', flat=True)
+    ) if request.user.is_superuser else set()
     return render(request, 'admin_users.html', {
         'page_title': 'Kelola User',
         'active_nav': 'users',
@@ -396,12 +411,18 @@ def admin_users_view(request):
         'total_users': all_customers.count(),
         'active_users': all_customers.filter(is_active=True).count(),
         'inactive_users': all_customers.filter(is_active=False).count(),
+        'app_admin_ids': app_admin_ids,
+        'can_manage_admins': request.user.is_superuser,
     })
 
 
 @user_passes_test(is_admin, login_url='login')
 def admin_user_create_view(request):
-    form = AdminUserForm(request.POST or None, request.FILES or None)
+    form = AdminUserForm(
+        request.POST or None,
+        request.FILES or None,
+        can_manage_admins=request.user.is_superuser,
+    )
     if request.method == 'POST' and form.is_valid():
         account = form.save()
         messages.success(request, f'Akun @{account.username} berhasil dibuat.')
@@ -416,8 +437,16 @@ def admin_user_create_view(request):
 
 @user_passes_test(is_admin, login_url='login')
 def admin_user_edit_view(request, pk):
-    account = get_object_or_404(User, pk=pk, is_superuser=False)
-    form = AdminUserForm(request.POST or None, request.FILES or None, instance=account)
+    accounts = User.objects.filter(is_superuser=False, is_staff=False)
+    if not request.user.is_superuser:
+        accounts = accounts.exclude(groups__name=APP_ADMIN_GROUP)
+    account = get_object_or_404(accounts, pk=pk)
+    form = AdminUserForm(
+        request.POST or None,
+        request.FILES or None,
+        instance=account,
+        can_manage_admins=request.user.is_superuser,
+    )
     if request.method == 'POST' and form.is_valid():
         form.save()
         messages.success(request, f'Akun @{account.username} berhasil diperbarui.')
@@ -434,7 +463,10 @@ def admin_user_edit_view(request, pk):
 @user_passes_test(is_admin, login_url='login')
 @require_POST
 def admin_user_delete_view(request, pk):
-    account = get_object_or_404(User, pk=pk, is_superuser=False)
+    accounts = User.objects.filter(is_superuser=False, is_staff=False)
+    if not request.user.is_superuser:
+        accounts = accounts.exclude(groups__name=APP_ADMIN_GROUP)
+    account = get_object_or_404(accounts, pk=pk)
     username = account.username
     try:
         account.delete()
@@ -977,7 +1009,7 @@ def admin_edit_profile_view(request):
 @login_required(login_url='login')
 def user_dashboard_view(request):
     # Jika admin tidak sengaja membuka URL user, arahkan ke dashboard admin
-    if request.user.is_superuser:
+    if is_admin(request.user):
         return redirect('admin_dashboard')
 
     profile, _ = CustomerProfile.objects.get_or_create(user=request.user)
@@ -1041,7 +1073,7 @@ def user_dashboard_view(request):
 
 @login_required(login_url='login')
 def user_edit_profile_view(request):
-    if request.user.is_superuser:
+    if is_admin(request.user):
         return redirect('admin_edit_profile')
 
     profile, _ = CustomerProfile.objects.get_or_create(user=request.user)
@@ -1223,7 +1255,7 @@ def _snap_to_step(value, minimum, maximum, step):
 
 @login_required(login_url='login')
 def payment_create_view(request, pk):
-    if request.user.is_superuser:
+    if is_admin(request.user):
         return redirect('admin_dashboard')
     properti = get_object_or_404(Property, pk=pk)
     if _property_is_sold(properti):

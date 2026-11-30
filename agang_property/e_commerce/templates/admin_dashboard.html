@@ -10,7 +10,7 @@
             <div class="profile-detail"><span>Email Admin</span><strong>{{ request.user.email|default:'Belum diatur' }}</strong></div>
             <div class="profile-detail"><span>Divisi Operasional</span><strong>OPERASIONAL & PROPERTI</strong></div>
             <div class="profile-detail"><span>No. Kontak / WhatsApp</span><strong>{{ admin_profile.no_telepon|default:'-' }}</strong></div>
-            <div class="profile-detail"><span>Hak Akses</span><strong>Super Administrator</strong></div>
+            <div class="profile-detail"><span>Hak Akses</span><strong>{% if is_super_admin %}Super Administrator{% else %}Admin Aplikasi{% endif %}</strong></div>
         </div>
         <div class="profile-actions"><a class="admin-button secondary" href="{% url 'admin_edit_profile' %}">Edit Profil Admin</a></div>
     </div>

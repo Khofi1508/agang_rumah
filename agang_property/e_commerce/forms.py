@@ -1,5 +1,5 @@
 from django import forms
-from django.contrib.auth.models import User
+from django.contrib.auth.models import Group, User
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
 from django.utils.text import slugify
@@ -15,6 +15,7 @@ from .models import (
     WebSetting,
     WebsitePage,
 )
+from .roles import APP_ADMIN_GROUP
 
 
 class PropertyForm(forms.ModelForm):
@@ -120,6 +121,13 @@ class PropertyCategoryForm(forms.ModelForm):
 
 
 class AdminUserForm(forms.ModelForm):
+    ROLE_CUSTOMER = 'customer'
+    ROLE_APP_ADMIN = 'app_admin'
+
+    account_role = forms.ChoiceField(
+        label='Jenis akun',
+        choices=((ROLE_CUSTOMER, 'Pelanggan'),),
+    )
     no_telepon = forms.CharField(label='Nomor telepon / WhatsApp', required=False, max_length=20)
     alamat = forms.CharField(label='Alamat', required=False, widget=forms.Textarea(attrs={'rows': 3}))
     foto_profil = forms.ImageField(label='Foto profil', required=False)
@@ -139,7 +147,16 @@ class AdminUserForm(forms.ModelForm):
         }
 
     def __init__(self, *args, **kwargs):
+        self.can_manage_admins = kwargs.pop('can_manage_admins', False)
         super().__init__(*args, **kwargs)
+        self.fields['account_role'].choices = [(self.ROLE_CUSTOMER, 'Pelanggan')]
+        if self.can_manage_admins:
+            self.fields['account_role'].choices.append((self.ROLE_APP_ADMIN, 'Admin Aplikasi'))
+        if self.instance and self.instance.pk:
+            if self.instance.groups.filter(name=APP_ADMIN_GROUP).exists():
+                self.fields['account_role'].initial = self.ROLE_APP_ADMIN
+            else:
+                self.fields['account_role'].initial = self.ROLE_CUSTOMER
         for field in self.fields.values():
             field.widget.attrs['class'] = 'admin-input'
         self.fields['is_active'].widget.attrs['class'] = 'admin-check'
@@ -166,11 +183,20 @@ class AdminUserForm(forms.ModelForm):
 
     def save(self, commit=True):
         user = super().save(commit=False)
+        # Admin aplikasi memakai dashboard internal dan tidak mendapat akses /admin/.
+        user.is_staff = False
+        user.is_superuser = False
         password = self.cleaned_data.get('password')
         if password:
             user.set_password(password)
         if commit:
             user.save()
+            if self.can_manage_admins:
+                app_admin_group, _ = Group.objects.get_or_create(name=APP_ADMIN_GROUP)
+                if self.cleaned_data.get('account_role') == self.ROLE_APP_ADMIN:
+                    user.groups.add(app_admin_group)
+                else:
+                    user.groups.remove(app_admin_group)
             profile, _ = CustomerProfile.objects.get_or_create(user=user)
             profile.no_telepon = self.cleaned_data.get('no_telepon', '')
             profile.alamat = self.cleaned_data.get('alamat', '')
