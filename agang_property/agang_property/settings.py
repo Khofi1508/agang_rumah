@@ -269,8 +269,11 @@ if SUPABASE_STORAGE_ENABLED:
                 **_supabase_s3,
                 'addressing_style': 'path',
                 'signature_version': 's3v4',
-                'querystring_auth': True,
-                'querystring_expire': 3600,
+                # Bila domain publik bucket diisi, URL gambar tidak kedaluwarsa.
+                # Bila tidak, tanda tangan diperpanjang 7 hari (bukan 1 jam).
+                'querystring_auth': not bool(os.environ.get('SUPABASE_S3_PUBLIC_DOMAIN', '').strip()),
+                'querystring_expire': 604800,
+                'custom_domain': os.environ.get('SUPABASE_S3_PUBLIC_DOMAIN', '').strip() or None,
                 'file_overwrite': False,
                 'default_acl': None,
                 'object_parameters': {'CacheControl': 'private, max-age=300'},
