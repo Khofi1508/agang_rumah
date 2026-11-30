@@ -3,7 +3,7 @@
 {% block content %}
 <section class="admin-section">
     <div class="admin-panel">
-        <div class="admin-section-head"><div><span class="admin-eyebrow">Akun Website</span><h2>Kelola User</h2><p>Tambah dan atur akun pelanggan. Superuser juga dapat membuat admin aplikasi.</p></div><a class="admin-button gold" href="{% url 'admin_user_create' %}">+ Tambah User</a></div>
+        <div class="admin-section-head"><div><span class="admin-eyebrow">Akun Website</span><h2>Kelola User</h2><p>Tambah akun pelanggan atau admin aplikasi.</p></div><a class="admin-button gold" href="{% url 'admin_user_create' %}">+ Tambah User</a></div>
         <div class="admin-metrics">
             <div class="admin-metric"><span>Total User</span><strong>{{ total_users }}</strong></div>
             <div class="admin-metric"><span>Akun Aktif</span><strong>{{ active_users }}</strong></div>

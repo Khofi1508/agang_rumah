@@ -415,7 +415,7 @@ def admin_users_view(request):
         'active_users': all_customers.filter(is_active=True).count(),
         'inactive_users': all_customers.filter(is_active=False).count(),
         'app_admin_ids': app_admin_ids,
-        'can_manage_admins': request.user.is_superuser,
+        'can_manage_admins': is_admin(request.user),
     })
 
 
@@ -424,7 +424,7 @@ def admin_user_create_view(request):
     form = AdminUserForm(
         request.POST or None,
         request.FILES or None,
-        can_manage_admins=request.user.is_superuser,
+        can_manage_admins=is_admin(request.user),
     )
     if request.method == 'POST' and form.is_valid():
         account = form.save()
@@ -448,7 +448,7 @@ def admin_user_edit_view(request, pk):
         request.POST or None,
         request.FILES or None,
         instance=account,
-        can_manage_admins=request.user.is_superuser,
+        can_manage_admins=is_admin(request.user),
     )
     if request.method == 'POST' and form.is_valid():
         form.save()
