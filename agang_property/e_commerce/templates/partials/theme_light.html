@@ -450,4 +450,22 @@ Dimuat setelah CSS halaman supaya menimpa nilai :root lama (gelap) di tiap templ
     /* Tombol sekunder umum: gelap saat diam, terang saat hover */
     .button-secondary { background: #FFFFFF; color: #1D1D1F; border-color: rgba(201,162,39,.6); }
     .button-secondary:hover, .button-secondary:focus-visible { background: #7F2D2D; color: #FFFFFF; border-color: #7F2D2D; }
+
+    /* ---------- Tombol keluar/logout: selalu maroon + teks putih ---------- */
+    .logout-link, a.logout-link {
+        background: #7F2D2D !important; border: 1px solid #7F2D2D !important;
+        border-radius: 10px !important; margin-top: 12px;
+    }
+    .logout-link > a, a.logout-link, a[href*="logout"] {
+        display: flex; align-items: center; gap: 9px;
+        padding: 10px 12px; background: transparent !important;
+        color: #FFFFFF !important; font-size: 11px; font-weight: 700;
+        border-radius: 9px;
+    }
+    a.logout-link, a[href*="logout"]:not(.logout-link > a) { background: #7F2D2D !important; }
+    .logout-link:hover, a.logout-link:hover,
+    .logout-link > a:hover, a[href*="logout"]:hover { background: #682323 !important; }
+    .logout-link svg, .logout-link a svg, a[href*="logout"] svg {
+        stroke: #FFFFFF !important; fill: none !important; color: #FFFFFF !important;
+    }
 </style>
