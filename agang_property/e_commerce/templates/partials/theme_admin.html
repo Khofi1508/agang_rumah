@@ -88,4 +88,20 @@ Dimuat setelah CSS admin_base supaya menimpa nilai gelap.
     }
     .admin-button.danger:hover, .btn-danger:hover { background: #7F2D2D; color: #FFFFFF; }
     .admin-button .ap-icon, .admin-tile .ap-icon, .quick-action .ap-icon { color: #8A6B1F; }
+
+    /* Judul kartu admin: gelap, bukan emas */
+    body h1, body h2, body h3, body h4, .admin-card h3, .panel h3, .form-card h3,
+    .admin-panel h3, .card-title, .section-title, .admin-section-title { color: #1D1D1F; }
+    .admin-card .eyebrow, .admin-panel .eyebrow, .card-eyebrow, .admin-eyebrow { color: #8A6B1F; }
+
+    /* Tautan aksi kecil di tabel */
+    .table-action, .row-action, .admin-table a, .detail-table a,
+    a.admin-link, .link-action { color: #7F2D2D; font-weight: 600; }
+    .note-placeholder, .textarea-note, .help-text { color: #6E6E73; }
+
+    /* Pil kategori & chip kecil di admin: terang, teks maroon */
+    .admin-category-pill, .admin-chip, .category-pill, .tag-pill {
+        background: rgba(127, 45, 45, .08); color: #7F2D2D; border: 1px solid rgba(127, 45, 45, .18);
+    }
+    .admin-category-pill a, .admin-chip a, .category-pill a { color: #7F2D2D; }
 </style>
