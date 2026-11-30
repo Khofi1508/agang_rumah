@@ -532,4 +532,36 @@ Dimuat setelah CSS halaman supaya menimpa nilai :root lama (gelap) di tiap templ
     .review-container .btn-give-review:hover {
         background: #F2DFA6 !important; color: #7F2D2D !important; border-color: #F2DFA6 !important;
     }
+
+    /* ============================================================
+       HP & tablet: kartu dilegakan, teks tidak lagi 9-10px
+       ============================================================ */
+    @media (max-width: 900px) {
+        .card, .content-panel, .notification-card, .order-detail-card,
+        .property-card, .ulasan-box, .section-box, .map-card, .map-caption,
+        .concierge-card, .kpr-sim-card, .sim-result, .price-card-top,
+        .furnish-item, .facility-item, .rev-card, .review-card {
+            padding-left: clamp(15px, 4vw, 22px) !important;
+            padding-right: clamp(15px, 4vw, 22px) !important;
+            padding-top: clamp(14px, 3.6vw, 20px) !important;
+            padding-bottom: clamp(14px, 3.6vw, 20px) !important;
+        }
+        .card-head, .panel-head, .section-head { flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+        .card > * + *, .content-panel > * + * { margin-top: 10px; }
+        .card h2, .content-panel h2, .section-box h2 { font-size: 19px !important; line-height: 1.32 !important; margin-bottom: 8px !important; }
+        .card h3, .content-panel h3, .section-box h3 { font-size: 16px !important; line-height: 1.36 !important; margin-bottom: 7px !important; }
+        .card p, .content-panel p, .section-box p, .rev-text,
+        .notification-card p, .order-detail-card p, .property-card p,
+        .card li, .content-panel li { font-size: 12.5px !important; line-height: 1.65 !important; }
+        .card span, .content-panel span, .notification-card span,
+        .order-detail-card span, .property-card span { line-height: 1.5; }
+        [class*="grid"] { gap: clamp(12px, 3vw, 16px) !important; }
+        .layout { gap: 16px !important; }
+        .sidebar { padding: 14px !important; }
+        /* baris spesifikasi & pintasan: beri napas */
+        .cat-specs, .prop-specs, .specs-bar-6 { gap: 12px !important; padding: 14px !important; }
+        .quick-pills-row, .quick-pills { gap: 12px !important; }
+        .cicilan-pill, .price-label-sm { padding: 12px 14px !important; line-height: 1.5 !important; }
+        .facility-item, .furnish-item { padding: 15px !important; }
+    }
 </style>
