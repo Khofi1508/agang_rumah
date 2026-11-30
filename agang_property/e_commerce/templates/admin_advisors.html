@@ -22,7 +22,7 @@
                     {% for advisor in advisors %}<tr>
                         <td>
                             <span style="display:flex;align-items:center;gap:10px">
-                                {% if advisor.foto %}<img src="{{ advisor.foto.url }}" alt="Foto {{ advisor.nama }}" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:1px solid var(--line)">{% else %}<span style="width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#311c1d;color:#f5d67b;font-weight:800">{{ advisor.nama|slice:':1'|upper }}</span>{% endif %}
+                                {% if advisor.foto %}<img src="{{ advisor.foto.url }}" alt="Foto {{ advisor.nama }}" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:1px solid var(--line)">{% else %}<span style="width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#F7E9CE;color:#8A6B1F;font-weight:800">{{ advisor.nama|slice:':1'|upper }}</span>{% endif %}
                                 <span><span class="table-primary">{{ advisor.nama }}</span><span class="table-secondary">{{ advisor.jabatan }}{% if not advisor.aktif %} · NONAKTIF{% endif %}</span></span>
                             </span>
                         </td>

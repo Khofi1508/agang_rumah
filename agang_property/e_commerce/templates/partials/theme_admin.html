@@ -1,0 +1,87 @@
+{% comment %}
+Tema terang untuk panel admin — disamakan dengan situs publik:
+maroon sebagai warna aksi, emas sebagai penanda, tanpa serif.
+Dimuat setelah CSS admin_base supaya menimpa nilai gelap.
+{% endcomment %}
+<style>
+    :root {
+        --bg: #FBFBFD;
+        --sidebar: #FFFFFF;
+        --panel: #FFFFFF;
+        --panel2: #F5F5F7;
+        --surface: #FFFFFF;
+        --surface-2: #F5F5F7;
+        --gold: #8A6B1F;
+        --gold-light: #C9A227;
+        --gold-soft: #8A6B1F;
+        --burgundy: #7F2D2D;
+        --burgundy-dark: #F7E9CE;
+        --wine: #7F2D2D;
+        --green: #1E7A52;
+        --red: #7F2D2D;
+        --blue: #2F5D8C;
+        --text: #1D1D1F;
+        --muted: #6E6E73;
+        --subtle: #6E6E73;
+        --line: #E5E5EA;
+        --serif: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        --shadow: 0 1px 2px rgba(17, 17, 19, .04), 0 10px 28px rgba(17, 17, 19, .06);
+    }
+
+    html { background: #FBFBFD; color-scheme: light; }
+    body { background: #FBFBFD; color: #1D1D1F; }
+
+    h1, h2, h3, h4 { font-family: var(--sans); letter-spacing: -0.02em; font-weight: 600; }
+
+    .admin-topbar, .admin-sidebar, .admin-card, .admin-stat, .table-wrap,
+    .admin-panel, .admin-table-wrap, .order-detail-card, .content-panel {
+        background: #FFFFFF; border-color: #E5E5EA; color: #1D1D1F;
+    }
+    .admin-sidebar { background: #FBFBFD; }
+
+    .admin-table th { color: #6E6E73; background: #F5F5F7; }
+    .admin-table td, table td { color: #1D1D1F; }
+    .admin-table tr:hover td { background: #FAFAFC; }
+
+    input, select, textarea {
+        background: #FFFFFF; color: #1D1D1F; border-color: #DCDCE1;
+    }
+    input:focus, select:focus, textarea:focus {
+        border-color: #C9A227; box-shadow: 0 0 0 3px rgba(201, 162, 39, .18);
+    }
+
+    /* Tombol aksi admin */
+    .admin-btn, .btn, .head-action, button[type=submit] {
+        background: #7F2D2D; color: #FFFFFF; border-color: #7F2D2D;
+    }
+    .admin-btn.ghost, .btn.secondary, .button-secondary, .admin-link {
+        background: transparent; color: #7F2D2D; border: 1px solid rgba(201, 162, 39, .65);
+    }
+
+    /* Pil status: terbaca di atas putih */
+    .status-pill.live, .status-pill.ready, .property-status-pill.on {
+        background: rgba(30, 122, 82, .12); color: #1E7A52; border: 1px solid rgba(30, 122, 82, .28);
+    }
+    .status-pill.sold, .status-pill.failed, .property-status-pill.off {
+        background: rgba(127, 45, 45, .10); color: #7F2D2D; border: 1px solid rgba(127, 45, 45, .26);
+    }
+    .status-pill.pending { background: rgba(201, 162, 39, .16); color: #7A5F12; border: 1px solid rgba(201, 162, 39, .35); }
+
+    .table-secondary, .admin-table small, .detail-table small { color: #4A4A4F; }
+    .payload-block, pre { background: #F5F5F7; color: #1D1D1F; border: 1px solid #E5E5EA; }
+    .admin-empty { color: #6E6E73; }
+
+    /* Teks kecil admin: label, nama user, badge, tombol kartu */
+    label, .admin-label, .field label, .filter label, form label,
+    .form-grid label, .admin-form label, .admin-field label,
+    .detail-table th, .stats span, .admin-meta span { color: #4A4A4F; }
+    .user-name, .admin-user, .user-email { color: #1D1D1F; }
+    .user-initial, .avatar-fallback { background: rgba(201, 162, 39, .16); color: #7F2D2D; }
+    .admin-badge, .badge-role { background: rgba(127, 45, 45, .10); color: #7F2D2D; border: 1px solid rgba(127, 45, 45, .22); }
+    .admin-button, .admin-tile, .quick-action {
+        background: #FFFFFF; color: #1D1D1F; border: 1px solid #E5E5EA;
+    }
+    .admin-button:hover, .admin-tile:hover, .quick-action:hover { border-color: rgba(201, 162, 39, .6); color: #7F2D2D; }
+    .admin-button .ap-icon, .admin-tile .ap-icon, .quick-action .ap-icon { color: #8A6B1F; }
+</style>
