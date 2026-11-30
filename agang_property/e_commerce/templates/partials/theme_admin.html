@@ -116,4 +116,73 @@ Dimuat setelah CSS admin_base supaya menimpa nilai gelap.
         background: #6E2626; color: #FFFFFF;
     }
     .logout-link a svg, a[href*="logout"] svg { stroke: #FFFFFF; }
+
+    /* ============================================================
+       ADMIN RESPONSIF: tablet & HP
+       Tabel lebar berubah jadi kartu bertumpuk, tanpa geser samping.
+       ============================================================ */
+    @media (max-width: 1024px) {
+        .admin-table-wrap { overflow: visible; }
+        .property-admin-table { min-width: 0; display: block; border: 0; }
+        .property-admin-table thead { display: none; }
+        .property-admin-table tbody { display: block; }
+        .property-admin-table tr {
+            display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px 14px; padding: 14px; margin: 0 0 12px;
+            border: 1px solid #E5E5EA; border-radius: 12px; background: #FFFFFF;
+        }
+        .property-admin-table td { display: block; width: auto; min-width: 0; padding: 0; border: 0; }
+        .property-admin-table td:nth-child(5) { grid-column: 1 / -1; }
+        .property-admin-table td:nth-child(6) { grid-column: 1 / -1; }
+        .property-admin-table td:nth-child(1)::before { content: "Properti"; }
+        .property-admin-table td:nth-child(2)::before { content: "Kategori / Lokasi"; }
+        .property-admin-table td:nth-child(3)::before { content: "Harga"; }
+        .property-admin-table td:nth-child(4)::before { content: "Status saat ini"; }
+        .property-admin-table td:nth-child(5)::before { content: "Atur status & badge"; }
+        .property-admin-table td:nth-child(6)::before { content: "Aksi"; }
+        .property-admin-table td::before {
+            display: block; margin-bottom: 5px; color: #6E6E73;
+            font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+        }
+        .property-admin-table .property-inline-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .property-admin-table .admin-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+        .property-admin-table .admin-actions .admin-button { flex: 1 1 auto; justify-content: center; }
+
+        /* Tabel admin lain: tetap tabel, tapi boleh bergeser di dalam kotaknya sendiri */
+        .admin-table-wrap { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        .admin-table:not(.property-admin-table) { min-width: 560px; }
+        .admin-panel, .admin-card, .admin-section-head { min-width: 0; max-width: 100%; }
+        .admin-table-wrap { max-width: 100%; overflow-x: auto; }
+        .admin-table td, .admin-table th { padding: 9px 8px; }
+    }
+
+    @media (max-width: 640px) {
+        .property-admin-table tr { grid-template-columns: 1fr; gap: 12px; padding: 13px; }
+        .property-admin-table td:nth-child(5), .property-admin-table td:nth-child(6) { grid-column: auto; }
+        .property-admin-table .property-inline-form { grid-template-columns: 1fr; }
+        .property-admin-table .admin-button, .property-admin-table .admin-actions .admin-button { width: 100%; }
+        .admin-table:not(.property-admin-table) { min-width: 0; width: 100%; font-size: 11px; }
+        .admin-table:not(.property-admin-table) th,
+        .admin-table:not(.property-admin-table) td { white-space: normal; overflow-wrap: anywhere; padding: 8px 7px; }
+        .admin-panel, .admin-card, .admin-section-head { min-width: 0; max-width: 100%; }
+        .admin-field, .admin-field input, .admin-field select, .admin-input, .admin-form-grid { min-width: 0; width: 100%; }
+        .admin-filter-grid, .admin-form-grid { grid-template-columns: 1fr !important; }
+        .admin-content, .admin-main { padding-left: 14px; padding-right: 14px; }
+        .admin-topbar { height: auto; padding: 10px 0; }
+        .admin-topbar .admin-topbar-inner { flex-wrap: wrap; gap: 10px; }
+    }
+
+    /* Form pencarian admin: desktop berjajar, tablet 3 kolom, HP 1 kolom */
+    .admin-search-form {
+        display: grid; gap: 10px; align-items: end;
+        grid-template-columns: minmax(180px, 1fr) 150px 170px 170px 150px auto;
+    }
+    @media (max-width: 1024px) {
+        .admin-search-form { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .admin-search-form .admin-button { grid-column: 1 / -1; width: 100%; }
+    }
+    @media (max-width: 640px) {
+        .admin-search-form { grid-template-columns: 1fr; }
+        .admin-search-form .admin-field, .admin-search-form .admin-input { min-width: 0; width: 100%; }
+    }
 </style>

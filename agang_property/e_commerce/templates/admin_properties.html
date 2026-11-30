@@ -18,7 +18,7 @@
 
 <section class="admin-section">
     <div class="admin-panel">
-        <form method="get" class="admin-search-form" style="grid-template-columns:minmax(180px,1fr) 150px 170px 170px 150px auto">
+        <form method="get" class="admin-search-form">
             <div class="admin-field"><label for="property-search">Cari properti</label><input class="admin-input" id="property-search" name="q" value="{{ query }}" placeholder="Nama, kode, cluster, kota, lokasi"></div>
             <div class="admin-field"><label for="property-status">Status penjualan</label><select class="admin-input" id="property-status" name="status"><option value="all" {% if property_status == 'all' %}selected{% endif %}>Semua status</option><option value="available" {% if property_status == 'available' %}selected{% endif %}>Ready / Tersedia</option><option value="sold" {% if property_status == 'sold' %}selected{% endif %}>Sold</option></select></div>
             <div class="admin-field"><label for="property-category">Kategori</label><select class="admin-input" id="property-category" name="category"><option value="all">Semua kategori</option>{% for category in property_categories %}<option value="{{ category.pk }}" {% if category_id == category.pk %}selected{% endif %}>{{ category.nama_kategori }}</option>{% endfor %}</select></div>
@@ -37,7 +37,7 @@
                         <td>Rp {{ prop.harga_format_titik }}<span class="table-secondary">{% if prop.tampil_di_home %}Tampil di beranda{% else %}Tidak tampil di beranda{% endif %}</span></td>
                         <td><span class="status-pill property-status-pill {% if prop.status_penjualan == 'available' %}ready{% else %}sold{% endif %}"><svg viewBox="0 0 24 24" aria-hidden="true">{% if prop.status_penjualan == 'sold' %}<path d="M6 6l12 12M18 6 6 18"/><circle cx="12" cy="12" r="9"/>{% else %}<path d="m6 12 4 4 8-9"/><circle cx="12" cy="12" r="9"/>{% endif %}</svg>{% if prop.status_penjualan == 'sold' %}SOLD · TERJUAL{% else %}READY · TERSEDIA{% endif %}</span><span class="table-secondary">{{ prop.badge_status }}{% if prop.badge_kedua %} · {{ prop.badge_kedua }}{% endif %}{% if prop.badge_ketiga %} · {{ prop.badge_ketiga }}{% endif %}</span></td>
                         <td>
-                            <form method="post" class="admin-form-grid property-inline-form" style="grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:7px">
+                            <form method="post" class="admin-form-grid property-inline-form">
                                 {% csrf_token %}<input type="hidden" name="update_listing" value="1"><input type="hidden" name="property_id" value="{{ prop.pk }}">
                                 <div class="admin-field"><label>Status</label><select class="admin-input" name="status_penjualan"><option value="available" {% if prop.status_penjualan == 'available' %}selected{% endif %}>Ready / Tersedia</option><option value="sold" {% if prop.status_penjualan == 'sold' %}selected{% endif %}>Sold</option></select></div>
                                 <div class="admin-field"><label>Badge utama</label><input class="admin-input" name="badge_status" value="{{ prop.badge_status }}" maxlength="50" required></div>
