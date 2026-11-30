@@ -27,7 +27,7 @@
             <button class="admin-button gold" type="submit">Cari</button>
         </form>
         <div class="admin-table-wrap">
-            <table class="admin-table property-admin-table" style="min-width:1480px">
+            <table class="admin-table property-admin-table">
                 <thead><tr><th>Properti</th><th>Kategori / Lokasi</th><th>Harga</th><th>Status Saat Ini</th><th>Atur Status & Badge</th><th>Aksi</th></tr></thead>
                 <tbody>
                     {% for prop in page_obj %}
@@ -37,7 +37,7 @@
                         <td>Rp {{ prop.harga_format_titik }}<span class="table-secondary">{% if prop.tampil_di_home %}Tampil di beranda{% else %}Tidak tampil di beranda{% endif %}</span></td>
                         <td><span class="status-pill property-status-pill {% if prop.status_penjualan == 'available' %}ready{% else %}sold{% endif %}"><svg viewBox="0 0 24 24" aria-hidden="true">{% if prop.status_penjualan == 'sold' %}<path d="M6 6l12 12M18 6 6 18"/><circle cx="12" cy="12" r="9"/>{% else %}<path d="m6 12 4 4 8-9"/><circle cx="12" cy="12" r="9"/>{% endif %}</svg>{% if prop.status_penjualan == 'sold' %}SOLD · TERJUAL{% else %}READY · TERSEDIA{% endif %}</span><span class="table-secondary">{{ prop.badge_status }}{% if prop.badge_kedua %} · {{ prop.badge_kedua }}{% endif %}{% if prop.badge_ketiga %} · {{ prop.badge_ketiga }}{% endif %}</span></td>
                         <td>
-                            <form method="post" class="admin-form-grid" style="grid-template-columns:145px repeat(3,minmax(145px,1fr)) 140px auto;align-items:end;gap:7px">
+                            <form method="post" class="admin-form-grid property-inline-form" style="grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:7px">
                                 {% csrf_token %}<input type="hidden" name="update_listing" value="1"><input type="hidden" name="property_id" value="{{ prop.pk }}">
                                 <div class="admin-field"><label>Status</label><select class="admin-input" name="status_penjualan"><option value="available" {% if prop.status_penjualan == 'available' %}selected{% endif %}>Ready / Tersedia</option><option value="sold" {% if prop.status_penjualan == 'sold' %}selected{% endif %}>Sold</option></select></div>
                                 <div class="admin-field"><label>Badge utama</label><input class="admin-input" name="badge_status" value="{{ prop.badge_status }}" maxlength="50" required></div>
