@@ -170,17 +170,34 @@
         @keyframes hero-copy-in { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
         .hero-cta { display:inline-flex; align-items:center; gap:9px; margin:0 0 28px; color:var(--gold-bright); font-size:10px; font-weight:800; letter-spacing:1px; text-transform:uppercase; }
         .hero-cta:hover { color:white; }
-        .hero-carousel-controls { display:flex; align-items:center; gap:10px; margin:0 0 18px; }
+        .hero-carousel-controls { display:flex; align-items:center; gap:clamp(10px, 1.4vw, 16px); margin:0 0 clamp(16px, 2vw, 24px); }
         @media (max-width: 640px) {
             /* HP: kontrol geser manual disembunyikan, informasi slide terakhir tetap tampil */
             .hero-carousel-controls { display: none !important; }
         }
-        .hero-arrow { width:31px; height:31px; display:grid; place-items:center; border:1px solid rgba(255,255,255,.22); border-radius:50%; color:#1D1D1F; background:rgba(17,18,21,.46); cursor:pointer; transition:.2s; }
-        .hero-arrow:hover { border-color:var(--gold); color:var(--gold); }
-        .hero-dots { display:flex; align-items:center; gap:6px; }
-        .hero-dot { width:17px; height:3px; padding:0; border:0; border-radius:99px; background:rgba(255,255,255,.38); cursor:pointer; transition:width .2s,background .2s; }
+        .hero-arrow {
+            width: clamp(28px, 2.4vw, 36px); height: clamp(28px, 2.4vw, 36px);
+            display: grid; place-items: center; flex: 0 0 auto;
+            border: 1px solid rgba(255,255,255,.3); border-radius: 50%;
+            background: rgba(9,10,12,.55); color: #FFFFFF;
+            font-size: clamp(13px, 1.3vw, 16px); line-height: 1; cursor: pointer;
+            min-height: 0 !important; min-width: 0 !important;
+            transition: background .18s ease, border-color .18s ease, color .18s ease;
+        }
+        .hero-arrow:hover, .hero-arrow:focus-visible {
+            background: #7F2D2D; border-color: #7F2D2D; color: #FFFFFF;
+        }
+        @media (max-width: 1024px) {
+            /* iPad/tablet: kontrol mengecil agar tetap ringkas */
+            .hero-arrow { width: 28px; height: 28px; font-size: 13px; }
+            .hero-carousel-controls { gap: 9px; }
+            .hero-dots { gap: 5px; }
+            .hero-slide-count { font-size: 8.5px; }
+        }
+        .hero-dots { display:flex; align-items:center; gap:clamp(6px, .8vw, 9px); }
+        .hero-dot { width:17px; height:3px; min-height:0 !important; padding:0; border:0; border-radius:99px; background:rgba(255,255,255,.38); cursor:pointer; transition:width .2s,background .2s; }
         .hero-dot.active { width:31px; background:var(--gold-bright); }
-        .hero-slide-count { margin-left:2px; color:#6E6E73; font-size:9px; font-weight:700; letter-spacing:.08em; }
+        .hero-slide-count { margin-left:4px; color:#F2DFA6; font-size:clamp(9px, 1vw, 10px); font-weight:700; letter-spacing:.08em; }
 
         .badge-masterpiece {
             display: inline-flex;
@@ -789,7 +806,7 @@
             background: var(--bg-card);
             border: 1px solid var(--border-dark);
             border-radius: 12px;
-            padding: 26px;
+            padding: clamp(20px, 2.3vw, 30px);
             flex: 1;
             display: flex;
             flex-direction: column;
@@ -800,7 +817,8 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 14px;
+            gap: 10px;
+            margin-bottom: clamp(10px, 1.6vw, 16px);
         }
 
         .side-icon {
@@ -818,37 +836,46 @@
         }
 
         .upcoming-side-card h4 {
-            font-family: var(--font-serif);
-            font-size: 20px;
-            margin-bottom: 8px;
+            font-family: var(--font-sans);
+            font-size: clamp(16px, 1.6vw, 20px);
+            line-height: 1.35;
+            margin-bottom: clamp(6px, 1vw, 10px);
         }
 
         .upcoming-side-card p {
             color: var(--text-gray);
-            font-size: 12px;
-            margin-bottom: 18px;
+            font-size: clamp(11.5px, 1.1vw, 13px);
+            line-height: 1.6;
+            margin-bottom: clamp(14px, 2vw, 22px);
         }
 
         .side-card-bottom {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding-top: 12px;
+            display: flex; justify-content: space-between; align-items: center; gap: 12px;
+            padding-top: clamp(12px, 1.8vw, 18px);
             border-top: 1px solid var(--border-dark);
-            font-size: 11px;
+            font-size: clamp(10.5px, 1vw, 12px);
             color: var(--text-gray);
         }
 
         .btn-circle-arrow {
-            width: 28px;
-            height: 28px;
+            width: clamp(28px, 2.6vw, 34px);
+            height: clamp(28px, 2.6vw, 34px);
+            flex: 0 0 auto;
             border-radius: 50%;
             background: var(--burgundy-dark);
-            color: var(--gold);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 13px;
+            color: #FFFFFF;
+            display: flex; align-items: center; justify-content: center;
+            font-size: clamp(12px, 1.2vw, 15px);
+            line-height: 1;
+        }
+        @media (max-width: 1024px) {
+            /* tablet/iPad: tombol panah mengecil agar tidak mendesak teks */
+            .btn-circle-arrow { width: 26px; height: 26px; font-size: 12px; }
+            .side-card-bottom { gap: 10px; }
+        }
+        @media (max-width: 640px) {
+            /* HP: kembali sedikit lebih besar agar mudah disentuh */
+            .btn-circle-arrow { width: 32px; height: 32px; font-size: 14px; }
         }
 
         /* ================= FOOTER ================= */
