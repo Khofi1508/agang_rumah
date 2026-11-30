@@ -418,4 +418,14 @@ Dimuat setelah CSS halaman supaya menimpa nilai :root lama (gelap) di tiap templ
     }
     /* ikon di dalam tombol sekunder bergaris emas */
     .button-secondary svg, .btn-ghost svg, .btn-c-telp svg { stroke: #7F2D2D; color: #7F2D2D; }
+
+    /* Navigasi: di layar kecil menu membungkus ke baris baru, tidak menggeser */
+    @media (max-width: 900px) {
+        .nav-inner { flex-wrap: wrap; row-gap: 8px; column-gap: 12px; height: auto; }
+        .nav .links, .nav ul.links { flex-wrap: wrap; overflow: visible; gap: 6px 14px; }
+        .nav .links a { white-space: nowrap; }
+        nav:not(.pagination) { flex-wrap: wrap; gap: 6px 14px; height: auto; overflow: visible; }
+        nav:not(.pagination) a { white-space: nowrap; }
+        .hero .wrap, .hero-content { padding-left: 18px; padding-right: 18px; }
+    }
 </style>

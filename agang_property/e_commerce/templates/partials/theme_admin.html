@@ -150,7 +150,6 @@ Dimuat setelah CSS admin_base supaya menimpa nilai gelap.
 
         /* Tabel admin lain: tetap tabel, tapi boleh bergeser di dalam kotaknya sendiri */
         .admin-table-wrap { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-        .admin-table:not(.property-admin-table) { min-width: 560px; }
         .admin-panel, .admin-card, .admin-section-head { min-width: 0; max-width: 100%; }
         .admin-table-wrap { max-width: 100%; overflow-x: auto; }
         .admin-table td, .admin-table th { padding: 9px 8px; }
@@ -177,6 +176,10 @@ Dimuat setelah CSS admin_base supaya menimpa nilai gelap.
         display: grid; gap: 10px; align-items: end;
         grid-template-columns: minmax(180px, 1fr) 150px 170px 170px 150px auto;
     }
+    @media (max-width: 1240px) {
+        .admin-search-form { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .admin-grid, .admin-grid-2, .admin-two-col { grid-template-columns: 1fr !important; }
+    }
     @media (max-width: 1024px) {
         .admin-search-form { grid-template-columns: repeat(3, minmax(0, 1fr)); }
         .admin-search-form .admin-button { grid-column: 1 / -1; width: 100%; }
@@ -184,5 +187,51 @@ Dimuat setelah CSS admin_base supaya menimpa nilai gelap.
     @media (max-width: 640px) {
         .admin-search-form { grid-template-columns: 1fr; }
         .admin-search-form .admin-field, .admin-search-form .admin-input { min-width: 0; width: 100%; }
+    }
+
+    /* ============================================================
+       <= 760px : semua tabel admin jadi kartu bertumpuk,
+       tidak ada geser ke samping sama sekali.
+       ============================================================ */
+    @media (max-width: 1100px) {
+        .admin-table-wrap { overflow: visible !important; }
+        .admin-table, .admin-table:not(.property-admin-table) {
+            min-width: 0 !important; width: 100% !important; display: block; border: 0; font-size: 12px;
+        }
+        .admin-table thead { display: none; }
+        .admin-table tbody { display: block; }
+        .admin-table tr {
+            display: block; padding: 12px 13px; margin: 0 0 11px;
+            border: 1px solid #E5E5EA; border-radius: 12px; background: #FFFFFF;
+        }
+        .admin-table td {
+            display: grid; grid-template-columns: minmax(84px, 33%) 1fr;
+            gap: 8px; align-items: start; padding: 5px 0; border: 0; white-space: normal;
+        }
+        .admin-table td::before {
+            content: attr(data-label); color: #6E6E73; font-size: 9.5px; font-weight: 700;
+            letter-spacing: .05em; text-transform: uppercase; line-height: 1.5;
+        }
+        .admin-table td[data-label=""]::before { display: none; }
+        .admin-table td[data-label=""] { grid-template-columns: 1fr; }
+        .admin-table td:last-child {
+            grid-template-columns: 1fr; margin-top: 7px; padding-top: 10px; border-top: 1px solid #EFEFF2;
+        }
+        .admin-table td:last-child::before { display: none; }
+        .admin-table .admin-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+        .admin-table .admin-actions > * { flex: 1 1 auto; justify-content: center; }
+        .admin-table .table-secondary { display: block; }
+        .admin-table img { max-width: 100%; height: auto; }
+        .property-admin-table tr { display: grid; grid-template-columns: 1fr; }
+    }
+
+    /* isi sel tabel admin tidak boleh memaksa lebar */
+    .admin-table td > div { min-width: 0 !important; flex-wrap: wrap; }
+    .admin-table img { max-width: 100%; height: auto; }
+
+    @media (max-width: 430px) {
+        .admin-table td { grid-template-columns: 1fr; gap: 2px; }
+        .admin-table td::before { margin-bottom: 1px; }
+        .admin-table .admin-actions > * { flex: 1 1 100%; }
     }
 </style>

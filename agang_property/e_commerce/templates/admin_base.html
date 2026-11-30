@@ -121,5 +121,20 @@
         adminSidebar.querySelectorAll('a[href]').forEach((link) => link.addEventListener('click', closeAdminSidebar));
     </script>
     {% block extra_js %}{% endblock %}
+<script>
+    // Beri label tiap sel tabel dari header kolomnya, agar saat menumpuk di HP tetap jelas
+    (function () {
+        document.querySelectorAll('table.admin-table').forEach(function (tabel) {
+            var judul = Array.prototype.map.call(tabel.querySelectorAll('thead th'), function (th) {
+                return th.textContent.replace(/\s+/g, ' ').trim();
+            });
+            tabel.querySelectorAll('tbody tr').forEach(function (baris) {
+                Array.prototype.forEach.call(baris.querySelectorAll('td'), function (sel, i) {
+                    sel.setAttribute('data-label', sel.colSpan > 1 ? '' : (judul[i] || ''));
+                });
+            });
+        });
+    })();
+</script>
 </body>
 </html>
