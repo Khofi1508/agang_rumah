@@ -40,7 +40,7 @@
         <a class="nav-cta" href="{% url 'home' %}#footer">KONSULTASI MARKETING</a>
     </div></header>
     <main>
-        <section class="hero"><div class="wrap hero-content"><div class="eyebrow center">Curated portfolio · Agang Property</div><h1>Experience in <em>Agang Property.</em><br>Explore our gallery and start planning.</h1><p>Menangkap kurasi kebanggaan visual hunian, harmoni lanskap, dan detail interior berkelas melalui koleksi properti Agang.</p><div class="hero-count">{{ property_count }} properti &nbsp;·&nbsp; {{ total_photos }} foto dalam koleksi</div>
+        <section class="hero hero-foto"><div class="wrap hero-content"><div class="eyebrow center">Curated portfolio · Agang Property</div><h1>Experience in <em>Agang Property.</em><br>Explore our gallery and start planning.</h1><p>Menangkap kurasi kebanggaan visual hunian, harmoni lanskap, dan detail interior berkelas melalui koleksi properti Agang.</p><div class="hero-count">{{ property_count }} properti &nbsp;·&nbsp; {{ total_photos }} foto dalam koleksi</div>
             <div class="filters" role="group" aria-label="Filter galeri"><button class="filter active" type="button" data-filter="all">Semua Koleksi</button>{% for group in gallery_categories %}<button class="filter" type="button" data-filter="{{ group.key }}">{{ group.label }}</button>{% endfor %}</div>
         </div></section>
         <div class="collections wrap">

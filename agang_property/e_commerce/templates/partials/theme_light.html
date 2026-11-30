@@ -393,4 +393,29 @@ Dimuat setelah CSS halaman supaya menimpa nilai :root lama (gelap) di tiap templ
     .b-mid, .b-ready, .badge-dark, .badge-bottom-left, .badge-top-left {
         color: #1D1D1F !important;
     }
+
+    /* ---------- Hero berfoto: semua teks putih ---------- */
+    .hero .hero-copy h1, .hero .hero-copy h1 em, .hero .hero-copy h1 span,
+    .hero .hero-copy h2, .hero .hero-copy h2 em, .hero .hero-copy h2 span,
+    .hero .hero-copy p, .hero .hero-copy .hero-desc, .hero .hero-copy strong,
+    .hero-foto h1, .hero-foto h1 em, .hero-foto h2, .hero-foto h2 em,
+    .hero-foto p, .hero-foto .hero-desc, .hero-foto strong { color: #FFFFFF !important; }
+    .hero .hero-copy .eyebrow, .hero .hero-copy .kicker, .hero .hero-copy .badge-masterpiece,
+    .hero-foto .eyebrow, .hero-foto .kicker { color: #F2DFA6 !important; }
+
+    /* ---------- Ikon: menyesuaikan latar ---------- */
+    /* di dalam tombol/badge berwarna (maroon) */
+    .btn-maroon svg, .btn-primary svg, .button svg, .nav-cta svg,
+    .badge-prebooking svg, .btn-give-review svg, .btn-konsultasi svg,
+    .btn-cari svg, .btn-search svg, .closing-card .button svg,
+    .admin-button.danger svg, a[href*="logout"] svg, .sim-result svg {
+        stroke: #FFFFFF; fill: #FFFFFF; color: #FFFFFF;
+    }
+    /* di dalam kartu terang */
+    .section-box svg, .card svg, .furnish-item svg, .facility-item svg,
+    .ulasan-box svg, .concierge-card svg, .kpr-sim-card svg:not(.sim-result svg) {
+        stroke: #8A6B1F; color: #8A6B1F;
+    }
+    /* ikon di dalam tombol sekunder bergaris emas */
+    .button-secondary svg, .btn-ghost svg, .btn-c-telp svg { stroke: #7F2D2D; color: #7F2D2D; }
 </style>
