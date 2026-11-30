@@ -122,16 +122,34 @@
     </script>
     {% block extra_js %}{% endblock %}
 <script>
-    // Beri label tiap sel tabel dari header kolomnya, agar saat menumpuk di HP tetap jelas
+    // Tabel admin: beri label tiap sel dari header kolom, dan
+    // jadikan akordeon HANYA untuk tabel dengan banyak kolom (>=5).
     (function () {
         document.querySelectorAll('table.admin-table').forEach(function (tabel) {
             var judul = Array.prototype.map.call(tabel.querySelectorAll('thead th'), function (th) {
                 return th.textContent.replace(/\s+/g, ' ').trim();
             });
-            tabel.querySelectorAll('tbody tr').forEach(function (baris) {
-                Array.prototype.forEach.call(baris.querySelectorAll('td'), function (sel, i) {
+            var baris = tabel.querySelectorAll('tbody tr');
+            baris.forEach(function (tr) {
+                Array.prototype.forEach.call(tr.querySelectorAll('td'), function (sel, i) {
                     sel.setAttribute('data-label', sel.colSpan > 1 ? '' : (judul[i] || ''));
                 });
+            });
+
+            if (judul.length < 5 || tabel.classList.contains('property-admin-table')) return;
+            tabel.classList.add('tabel-akordeon');
+            baris.forEach(function (tr) {
+                var sel = tr.querySelectorAll('td');
+                if (sel.length < 3) return;
+                var tombol = document.createElement('button');
+                tombol.type = 'button';
+                tombol.className = 'akordeon-toggle';
+                tombol.textContent = 'Lihat detail';
+                tombol.addEventListener('click', function () {
+                    var buka = tr.classList.toggle('terbuka');
+                    tombol.textContent = buka ? 'Tutup detail' : 'Lihat detail';
+                });
+                tr.appendChild(tombol);
             });
         });
     })();

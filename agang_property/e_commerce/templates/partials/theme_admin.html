@@ -234,4 +234,24 @@ Dimuat setelah CSS admin_base supaya menimpa nilai gelap.
         .admin-table td::before { margin-bottom: 1px; }
         .admin-table .admin-actions > * { flex: 1 1 100%; }
     }
+
+    /* Akordeon tabel panjang: ringkas di HP, buka sesuai kebutuhan */
+    .akordeon-toggle { display: none; }
+    @media (max-width: 1100px) {
+        .admin-table.tabel-akordeon tr > td { display: none; }
+        .admin-table.tabel-akordeon tr > td:first-child {
+            display: block; padding: 0; border: 0;
+        }
+        .admin-table.tabel-akordeon tr > td:first-child::before { display: none; }
+        .admin-table.tabel-akordeon tr.terbuka > td { display: grid; }
+        .admin-table.tabel-akordeon tr.terbuka > td:first-child { display: block; }
+        .admin-table.tabel-akordeon .akordeon-toggle {
+            display: block; width: 100%; margin-top: 9px; padding: 9px 10px;
+            border: 1px solid #E5E5EA; border-radius: 9px; background: #F5F5F7;
+            color: #7F2D2D; font: inherit; font-size: 11px; font-weight: 700;
+            letter-spacing: .04em; cursor: pointer;
+        }
+        .admin-table.tabel-akordeon tr.terbuka .akordeon-toggle { background: #FBEBEB; border-color: #E7C9C9; }
+        .admin-table.tabel-akordeon td:last-child { margin-top: 0; border-top: 0; padding-top: 5px; }
+    }
 </style>
