@@ -6,12 +6,15 @@
     <title>Registrasi Pelanggan - Agang Property</title>
     {% include 'partials/site_favicon.html' %}
     <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>body{font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}</style>
 </head>
-<body class="bg-[#121212] text-white min-h-screen flex items-center justify-center p-4">
-    <div class="bg-[#1c1c1c] border border-yellow-600/30 rounded-xl p-8 w-full max-w-lg shadow-2xl">
+{% include 'partials/theme_light.html' %}
+<body class="bg-[#FBFBFD] text-[#1D1D1F] min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white border border-[#E5E5EA] rounded-xl p-8 w-full max-w-lg shadow-lg">
         {% include 'partials/site_logo_image.html' with logo_class='w-60 max-w-full h-auto mx-auto mb-5' %}
-        <h1 class="text-2xl font-bold text-yellow-500 text-center mb-1">REGISTRASI PELANGGAN</h1>
-        <p class="text-gray-400 text-sm text-center mb-6">Buat akun untuk melihat katalog lengkap & jadwal survei</p>
+        <h1 class="text-2xl font-bold text-[#7F2D2D] text-center mb-1">REGISTRASI PELANGGAN</h1>
+        <p class="text-[#6E6E73] text-sm text-center mb-6">Buat akun untuk melihat katalog lengkap & jadwal survei</p>
 
         {% if messages %}
             {% for message in messages %}
@@ -25,45 +28,45 @@
             {% csrf_token %}
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                    <label class="block text-sm text-gray-300 mb-1">Username</label>
-                    <input type="text" name="username" required class="w-full p-2.5 rounded bg-[#2a2a2a] border border-gray-700 text-white">
+                    <label class="block text-sm text-[#4A4A4F] mb-1">Username</label>
+                    <input type="text" name="username" required class="w-full p-2.5 rounded bg-[#F5F5F7] border border-[#DCDCE1] text-[#1D1D1F]">
                 </div>
                 <div>
-                    <label class="block text-sm text-gray-300 mb-1">Nama Lengkap</label>
-                    <input type="text" name="nama_lengkap" required class="w-full p-2.5 rounded bg-[#2a2a2a] border border-gray-700 text-white">
+                    <label class="block text-sm text-[#4A4A4F] mb-1">Nama Lengkap</label>
+                    <input type="text" name="nama_lengkap" required class="w-full p-2.5 rounded bg-[#F5F5F7] border border-[#DCDCE1] text-[#1D1D1F]">
                 </div>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                    <label class="block text-sm text-gray-300 mb-1">Email</label>
-                    <input type="email" name="email" required class="w-full p-2.5 rounded bg-[#2a2a2a] border border-gray-700 text-white">
+                    <label class="block text-sm text-[#4A4A4F] mb-1">Email</label>
+                    <input type="email" name="email" required class="w-full p-2.5 rounded bg-[#F5F5F7] border border-[#DCDCE1] text-[#1D1D1F]">
                 </div>
                 <div>
-                    <label class="block text-sm text-gray-300 mb-1">No. Telepon / WhatsApp</label>
-                    <input type="text" name="no_telepon" required class="w-full p-2.5 rounded bg-[#2a2a2a] border border-gray-700 text-white">
+                    <label class="block text-sm text-[#4A4A4F] mb-1">No. Telepon / WhatsApp</label>
+                    <input type="text" name="no_telepon" required class="w-full p-2.5 rounded bg-[#F5F5F7] border border-[#DCDCE1] text-[#1D1D1F]">
                 </div>
             </div>
             <div>
-                <label class="block text-sm text-gray-300 mb-1">Alamat Domisili</label>
-                <textarea name="alamat" rows="2" class="w-full p-2.5 rounded bg-[#2a2a2a] border border-gray-700 text-white"></textarea>
+                <label class="block text-sm text-[#4A4A4F] mb-1">Alamat Domisili</label>
+                <textarea name="alamat" rows="2" class="w-full p-2.5 rounded bg-[#F5F5F7] border border-[#DCDCE1] text-[#1D1D1F]"></textarea>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                    <label class="block text-sm text-gray-300 mb-1">Password</label>
-                    <input type="password" name="password" required class="w-full p-2.5 rounded bg-[#2a2a2a] border border-gray-700 text-white">
+                    <label class="block text-sm text-[#4A4A4F] mb-1">Password</label>
+                    <input type="password" name="password" required class="w-full p-2.5 rounded bg-[#F5F5F7] border border-[#DCDCE1] text-[#1D1D1F]">
                 </div>
                 <div>
-                    <label class="block text-sm text-gray-300 mb-1">Konfirmasi Password</label>
-                    <input type="password" name="konfirmasi_password" required class="w-full p-2.5 rounded bg-[#2a2a2a] border border-gray-700 text-white">
+                    <label class="block text-sm text-[#4A4A4F] mb-1">Konfirmasi Password</label>
+                    <input type="password" name="konfirmasi_password" required class="w-full p-2.5 rounded bg-[#F5F5F7] border border-[#DCDCE1] text-[#1D1D1F]">
                 </div>
             </div>
-            <button type="submit" class="w-full py-3 bg-yellow-500 hover:bg-yellow-400 text-black font-bold rounded transition">
+            <button type="submit" class="w-full py-3 bg-[#C9A227] hover:bg-[#7F2D2D] text-black font-bold rounded transition">
                 DAFTAR AKUN
             </button>
         </form>
 
-        <p class="text-center text-gray-400 text-sm mt-5">
-            Sudah punya akun? <a href="{% url 'login' %}" class="text-yellow-500 hover:underline">Login di sini</a>
+        <p class="text-center text-[#6E6E73] text-sm mt-5">
+            Sudah punya akun? <a href="{% url 'login' %}" class="text-[#7F2D2D] hover:underline">Login di sini</a>
         </p>
     </div>
 </body>

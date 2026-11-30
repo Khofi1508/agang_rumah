@@ -110,6 +110,8 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    # Menyajikan file statis (/static/) di produksi seperti Vercel
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -224,6 +226,12 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = '/static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+# WhiteNoise menyajikan /static/ langsung dari folder aplikasi,
+# jadi tidak bergantung pada langkah collectstatic saat build Vercel.
+WHITENOISE_USE_FINDERS = True
+WHITENOISE_AUTOREFRESH = True
 
 # Tetap cocok dengan primary key AutoField yang sudah digunakan oleh migrasi.
 DEFAULT_AUTO_FIELD = 'django.db.models.AutoField'
@@ -269,15 +277,18 @@ if SUPABASE_STORAGE_ENABLED:
                 **_supabase_s3,
                 'addressing_style': 'path',
                 'signature_version': 's3v4',
-                'querystring_auth': True,
-                'querystring_expire': 3600,
+                # Bila domain publik bucket diisi, URL gambar tidak kedaluwarsa.
+                # Bila tidak, tanda tangan diperpanjang 7 hari (bukan 1 jam).
+                'querystring_auth': not bool(os.environ.get('SUPABASE_S3_PUBLIC_DOMAIN', '').strip()),
+                'querystring_expire': 604800,
+                'custom_domain': os.environ.get('SUPABASE_S3_PUBLIC_DOMAIN', '').strip() or None,
                 'file_overwrite': False,
                 'default_acl': None,
                 'object_parameters': {'CacheControl': 'private, max-age=300'},
             },
         },
         'staticfiles': {
-            'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage',
+            'BACKEND': 'whitenoise.storage.CompressedStaticFilesStorage',
         },
     }
 

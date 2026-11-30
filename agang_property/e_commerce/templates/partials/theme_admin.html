@@ -1,0 +1,266 @@
+{% comment %}
+Tema terang untuk panel admin — disamakan dengan situs publik:
+maroon sebagai warna aksi, emas sebagai penanda, tanpa serif.
+Dimuat setelah CSS admin_base supaya menimpa nilai gelap.
+{% endcomment %}
+<style>
+    :root {
+        --bg: #FBFBFD;
+        --sidebar: #FFFFFF;
+        --panel: #FFFFFF;
+        --panel2: #F5F5F7;
+        --surface: #FFFFFF;
+        --surface-2: #F5F5F7;
+        --gold: #8A6B1F;
+        --gold-light: #C9A227;
+        --gold-soft: #8A6B1F;
+        --burgundy: #7F2D2D;
+        --burgundy-dark: #F7E9CE;
+        --wine: #7F2D2D;
+        --green: #1E7A52;
+        --red: #7F2D2D;
+        --blue: #2F5D8C;
+        --text: #1D1D1F;
+        --muted: #6E6E73;
+        --subtle: #6E6E73;
+        --line: #E5E5EA;
+        --serif: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        --shadow: 0 1px 2px rgba(17, 17, 19, .04), 0 10px 28px rgba(17, 17, 19, .06);
+    }
+
+    html { background: #FBFBFD; color-scheme: light; }
+    body { background: #FBFBFD; color: #1D1D1F; }
+
+    h1, h2, h3, h4 { font-family: var(--sans); letter-spacing: -0.02em; font-weight: 600; }
+
+    .admin-topbar, .admin-sidebar, .admin-card, .admin-stat, .table-wrap,
+    .admin-panel, .admin-table-wrap, .order-detail-card, .content-panel {
+        background: #FFFFFF; border-color: #E5E5EA; color: #1D1D1F;
+    }
+    .admin-sidebar { background: #FBFBFD; }
+
+    .admin-table th { color: #6E6E73; background: #F5F5F7; }
+    .admin-table td, table td { color: #1D1D1F; }
+    .admin-table tr:hover td { background: #FAFAFC; }
+
+    input, select, textarea {
+        background: #FFFFFF; color: #1D1D1F; border-color: #DCDCE1;
+    }
+    input:focus, select:focus, textarea:focus {
+        border-color: #C9A227; box-shadow: 0 0 0 3px rgba(201, 162, 39, .18);
+    }
+
+    /* Tombol aksi admin */
+    .admin-btn, .btn, .head-action, button[type=submit] {
+        background: #7F2D2D; color: #FFFFFF; border-color: #7F2D2D;
+    }
+    .admin-btn.ghost, .btn.secondary, .button-secondary, .admin-link {
+        background: transparent; color: #7F2D2D; border: 1px solid rgba(201, 162, 39, .65);
+    }
+
+    /* Pil status: terbaca di atas putih */
+    .status-pill.live, .status-pill.ready, .property-status-pill.on {
+        background: rgba(30, 122, 82, .12); color: #1E7A52; border: 1px solid rgba(30, 122, 82, .28);
+    }
+    .status-pill.sold, .status-pill.failed, .property-status-pill.off {
+        background: rgba(127, 45, 45, .10); color: #7F2D2D; border: 1px solid rgba(127, 45, 45, .26);
+    }
+    .status-pill.pending { background: rgba(201, 162, 39, .16); color: #7A5F12; border: 1px solid rgba(201, 162, 39, .35); }
+
+    .table-secondary, .admin-table small, .detail-table small, .property-form-note { color: #3A3A3C; }
+    .payload-block, pre { background: #F5F5F7; color: #1D1D1F; border: 1px solid #E5E5EA; }
+    .admin-empty { color: #6E6E73; }
+
+    /* Teks kecil admin: label, nama user, badge, tombol kartu */
+    label, .admin-label, .field label, .filter label, form label,
+    .form-grid label, .admin-form label, .admin-field label,
+    .detail-table th, .stats span, .admin-meta span { color: #4A4A4F; }
+    .user-name, .admin-user, .user-email { color: #1D1D1F; }
+    .user-initial, .avatar-fallback { background: rgba(201, 162, 39, .16); color: #7F2D2D; }
+    .admin-badge, .badge-role { background: rgba(127, 45, 45, .10); color: #7F2D2D; border: 1px solid rgba(127, 45, 45, .22); }
+    .admin-button, .admin-tile, .quick-action {
+        background: #FFFFFF; color: #1D1D1F; border: 1px solid #E5E5EA;
+    }
+    .admin-button:hover, .admin-tile:hover, .quick-action:hover { border-color: rgba(201, 162, 39, .6); color: #7F2D2D; }
+    .admin-button.danger, .btn-danger, .danger {
+        background: rgba(127, 45, 45, .10); color: #7F2D2D; border: 1px solid rgba(127, 45, 45, .28);
+    }
+    .admin-button.danger:hover, .btn-danger:hover { background: #7F2D2D; color: #FFFFFF; }
+    .admin-button .ap-icon, .admin-tile .ap-icon, .quick-action .ap-icon { color: #8A6B1F; }
+
+    /* Judul kartu admin: gelap, bukan emas */
+    body h1, body h2, body h3, body h4, .admin-card h3, .panel h3, .form-card h3,
+    .admin-panel h3, .card-title, .section-title, .admin-section-title { color: #1D1D1F; }
+    .admin-card .eyebrow, .admin-panel .eyebrow, .card-eyebrow, .admin-eyebrow { color: #8A6B1F; }
+
+    /* Tautan aksi kecil di tabel */
+    .table-action, .row-action, .admin-table a, .detail-table a,
+    a.admin-link, .link-action { color: #7F2D2D; font-weight: 600; }
+    .note-placeholder, .textarea-note, .help-text { color: #6E6E73; }
+
+    /* Pil kategori & chip kecil di admin: terang, teks maroon */
+    .admin-category-pill, .admin-chip, .category-pill, .tag-pill {
+        background: rgba(127, 45, 45, .08); color: #7F2D2D; border: 1px solid rgba(127, 45, 45, .18);
+    }
+    .admin-category-pill a, .admin-chip a, .category-pill a { color: #7F2D2D; }
+
+    /* Tombol keluar di sidebar: latar maroon, teks putih (gelap -> terang) */
+    .logout-link a, .admin-logout a, .admin-sidebar a[href*="logout"],
+    a[href*="logout"] {
+        background: #7F2D2D; color: #FFFFFF; border-radius: 10px; padding: 11px 14px;
+    }
+    .admin-sidebar .logout-link, .sidebar-bottom .logout-link,
+    .logout-link, .admin-sidebar a[href*="logout"], a[href*="logout"] {
+        background: #7F2D2D !important; color: #FFFFFF !important;
+        border-color: #7F2D2D !important;
+    }
+    .admin-sidebar .logout-link svg, .logout-link svg, a[href*="logout"] svg {
+        stroke: #FFFFFF !important; fill: none !important;
+    }
+    .admin-button.danger:hover, .btn-danger:hover { color: #FFFFFF !important; }
+    .admin-sidebar .logout-link:hover, .logout-link:hover,
+    a[href*="logout"]:hover { background: #682323 !important; border-color: #682323 !important; color: #FFFFFF !important; }
+    .logout-link a:hover, .admin-sidebar a[href*="logout"]:hover, a[href*="logout"]:hover {
+        background: #6E2626; color: #FFFFFF;
+    }
+    .logout-link a svg, a[href*="logout"] svg { stroke: #FFFFFF; }
+
+    /* ============================================================
+       ADMIN RESPONSIF: tablet & HP
+       Tabel lebar berubah jadi kartu bertumpuk, tanpa geser samping.
+       ============================================================ */
+    @media (max-width: 1024px) {
+        .admin-table-wrap { overflow: visible; }
+        .property-admin-table { min-width: 0; display: block; border: 0; }
+        .property-admin-table thead { display: none; }
+        .property-admin-table tbody { display: block; }
+        .property-admin-table tr {
+            display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px 14px; padding: 14px; margin: 0 0 12px;
+            border: 1px solid #E5E5EA; border-radius: 12px; background: #FFFFFF;
+        }
+        .property-admin-table td { display: block; width: auto; min-width: 0; padding: 0; border: 0; }
+        .property-admin-table td:nth-child(5) { grid-column: 1 / -1; }
+        .property-admin-table td:nth-child(6) { grid-column: 1 / -1; }
+        .property-admin-table td:nth-child(1)::before { content: "Properti"; }
+        .property-admin-table td:nth-child(2)::before { content: "Kategori / Lokasi"; }
+        .property-admin-table td:nth-child(3)::before { content: "Harga"; }
+        .property-admin-table td:nth-child(4)::before { content: "Status saat ini"; }
+        .property-admin-table td:nth-child(5)::before { content: "Atur status & badge"; }
+        .property-admin-table td:nth-child(6)::before { content: "Aksi"; }
+        .property-admin-table td::before {
+            display: block; margin-bottom: 5px; color: #6E6E73;
+            font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+        }
+        .property-admin-table .property-inline-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .property-admin-table .admin-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+        .property-admin-table .admin-actions .admin-button { flex: 1 1 auto; justify-content: center; }
+
+        /* Tabel admin lain: tetap tabel, tapi boleh bergeser di dalam kotaknya sendiri */
+        .admin-table-wrap { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        .admin-panel, .admin-card, .admin-section-head { min-width: 0; max-width: 100%; }
+        .admin-table-wrap { max-width: 100%; overflow-x: auto; }
+        .admin-table td, .admin-table th { padding: 9px 8px; }
+    }
+
+    @media (max-width: 640px) {
+        .property-admin-table tr { grid-template-columns: 1fr; gap: 12px; padding: 13px; }
+        .property-admin-table td:nth-child(5), .property-admin-table td:nth-child(6) { grid-column: auto; }
+        .property-admin-table .property-inline-form { grid-template-columns: 1fr; }
+        .property-admin-table .admin-button, .property-admin-table .admin-actions .admin-button { width: 100%; }
+        .admin-table:not(.property-admin-table) { min-width: 0; width: 100%; font-size: 11px; }
+        .admin-table:not(.property-admin-table) th,
+        .admin-table:not(.property-admin-table) td { white-space: normal; overflow-wrap: anywhere; padding: 8px 7px; }
+        .admin-panel, .admin-card, .admin-section-head { min-width: 0; max-width: 100%; }
+        .admin-field, .admin-field input, .admin-field select, .admin-input, .admin-form-grid { min-width: 0; width: 100%; }
+        .admin-filter-grid, .admin-form-grid { grid-template-columns: 1fr !important; }
+        .admin-content, .admin-main { padding-left: 14px; padding-right: 14px; }
+        .admin-topbar { height: auto; padding: 10px 0; }
+        .admin-topbar .admin-topbar-inner { flex-wrap: wrap; gap: 10px; }
+    }
+
+    /* Form pencarian admin: desktop berjajar, tablet 3 kolom, HP 1 kolom */
+    .admin-search-form {
+        display: grid; gap: 10px; align-items: end;
+        grid-template-columns: minmax(180px, 1fr) 150px 170px 170px 150px auto;
+    }
+    @media (max-width: 1240px) {
+        .admin-search-form { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .admin-grid, .admin-grid-2, .admin-two-col { grid-template-columns: 1fr !important; }
+    }
+    @media (max-width: 1024px) {
+        .admin-search-form { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .admin-search-form .admin-button { grid-column: 1 / -1; width: 100%; }
+    }
+    @media (max-width: 640px) {
+        .admin-search-form { grid-template-columns: 1fr; }
+        .admin-search-form .admin-field, .admin-search-form .admin-input { min-width: 0; width: 100%; }
+    }
+
+    /* ============================================================
+       <= 760px : semua tabel admin jadi kartu bertumpuk,
+       tidak ada geser ke samping sama sekali.
+       ============================================================ */
+    @media (max-width: 1100px) {
+        .admin-table-wrap { overflow: visible !important; }
+        .admin-table, .admin-table:not(.property-admin-table) {
+            min-width: 0 !important; width: 100% !important; display: block; border: 0; font-size: 12px;
+        }
+        .admin-table thead { display: none; }
+        .admin-table tbody { display: block; }
+        .admin-table tr {
+            display: block; padding: 12px 13px; margin: 0 0 11px;
+            border: 1px solid #E5E5EA; border-radius: 12px; background: #FFFFFF;
+        }
+        .admin-table td {
+            display: grid; grid-template-columns: minmax(84px, 33%) 1fr;
+            gap: 8px; align-items: start; padding: 5px 0; border: 0; white-space: normal;
+        }
+        .admin-table td::before {
+            content: attr(data-label); color: #6E6E73; font-size: 9.5px; font-weight: 700;
+            letter-spacing: .05em; text-transform: uppercase; line-height: 1.5;
+        }
+        .admin-table td[data-label=""]::before { display: none; }
+        .admin-table td[data-label=""] { grid-template-columns: 1fr; }
+        .admin-table td:last-child {
+            grid-template-columns: 1fr; margin-top: 7px; padding-top: 10px; border-top: 1px solid #EFEFF2;
+        }
+        .admin-table td:last-child::before { display: none; }
+        .admin-table .admin-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+        .admin-table .admin-actions > * { flex: 1 1 auto; justify-content: center; }
+        .admin-table .table-secondary { display: block; }
+        .admin-table img { max-width: 100%; height: auto; }
+        .property-admin-table tr { display: grid; grid-template-columns: 1fr; }
+    }
+
+    /* isi sel tabel admin tidak boleh memaksa lebar */
+    .admin-table td > div { min-width: 0 !important; flex-wrap: wrap; }
+    .admin-table img { max-width: 100%; height: auto; }
+
+    @media (max-width: 430px) {
+        .admin-table td { grid-template-columns: 1fr; gap: 2px; }
+        .admin-table td::before { margin-bottom: 1px; }
+        .admin-table .admin-actions > * { flex: 1 1 100%; }
+    }
+
+    /* Akordeon tabel panjang: ringkas di HP, buka sesuai kebutuhan */
+    .akordeon-toggle { display: none; }
+    @media (max-width: 1100px) {
+        .admin-table.tabel-akordeon tr > td { display: none; }
+        .admin-table.tabel-akordeon tr > td:first-child {
+            display: block; padding: 0; border: 0;
+        }
+        .admin-table.tabel-akordeon tr > td:first-child::before { display: none; }
+        .admin-table.tabel-akordeon tr.terbuka > td { display: grid; }
+        .admin-table.tabel-akordeon tr.terbuka > td:first-child { display: block; }
+        .admin-table.tabel-akordeon .akordeon-toggle {
+            display: block; width: 100%; margin-top: 9px; padding: 9px 10px;
+            border: 1px solid #E5E5EA; border-radius: 9px; background: #F5F5F7;
+            color: #7F2D2D; font: inherit; font-size: 11px; font-weight: 700;
+            letter-spacing: .04em; cursor: pointer;
+        }
+        .admin-table.tabel-akordeon tr.terbuka .akordeon-toggle { background: #FBEBEB; border-color: #E7C9C9; }
+        .admin-table.tabel-akordeon td:last-child { margin-top: 0; border-top: 0; padding-top: 5px; }
+    }
+</style>

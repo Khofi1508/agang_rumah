@@ -10,7 +10,7 @@
                 <div class="admin-field wide">
                     <label for="profile-photo">Foto Profil</label>
                     <div style="display:flex;align-items:center;gap:15px;margin:8px 0 12px">
-                        {% if profile.foto_profil %}<img src="{{ profile.foto_profil.url }}" alt="Foto profil saat ini" style="width:74px;height:74px;object-fit:cover;border-radius:50%;border:1px solid #7f2d2d">{% else %}<div class="profile-photo" style="width:74px;height:74px;font-size:22px">{{ request.user.username|first|upper }}</div>{% endif %}
+                        {% if profile.foto_profil %}<img src="{{ profile.foto_profil.url }}" alt="Foto profil saat ini" style="width:74px;height:74px;object-fit:cover;border-radius:50%;border:1px solid #7F2D2D">{% else %}<div class="profile-photo" style="width:74px;height:74px;font-size:22px">{{ request.user.username|first|upper }}</div>{% endif %}
                         <input id="profile-photo" class="admin-input" type="file" name="foto_profil" accept="image/*">
                     </div>
                 </div>

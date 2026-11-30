@@ -19,25 +19,25 @@
     {% include 'partials/site_favicon.html' %}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     {% include 'partials/site_icon_styles.html' %}
 
     <style>
         :root {
-            --bg-main: #111215;
-            --bg-card: #18191c;
-            --bg-card-inner: #212327;
-            --bg-input: #25272c;
-            --gold: #eab308;
-            --gold-bright: #facc15;
-            --burgundy: #7f2d2d;
-            --burgundy-hover: #963636;
-            --burgundy-dark: #3a191b;
-            --text-white: #f8fafc;
-            --text-gray: #9ca3af;
-            --text-muted: #6b7280;
-            --border-dark: rgba(255, 255, 255, 0.07);
-            --font-serif: 'Playfair Display', Georgia, serif;
+            --bg-main: #FBFBFD;
+            --bg-card: #FFFFFF;
+            --bg-card-inner: #F5F5F7;
+            --bg-input: #F5F5F7;
+            --gold: #C9A227;
+            --gold-bright: #8A6B1F;
+            --burgundy: #7F2D2D;
+            --burgundy-hover: #93343A;
+            --burgundy-dark: #F7E9CE;
+            --text-white: #1D1D1F;
+            --text-gray: #6E6E73;
+            --text-muted: #6E6E73;
+            --border-dark: rgba(0,0,0,.06);
+            --font-serif: 'Plus Jakarta Sans', Georgia, serif;
             --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
         }
 
@@ -72,7 +72,7 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            background: rgba(17, 18, 21, 0.94);
+            background: rgba(251, 251, 253, 0.92);
             backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border-dark);
             padding: 18px 0;
@@ -119,7 +119,7 @@
             letter-spacing: 1px;
             text-transform: uppercase;
             padding: 11px 20px;
-            border-radius: 6px;
+            border-radius: 10px;
         }
 
         .btn-konsultasi:hover {
@@ -201,7 +201,7 @@
             color: var(--text-white);
             border: 1px solid var(--border-dark);
             padding: 10px 16px;
-            border-radius: 6px;
+            border-radius: 10px;
             font-size: 12.5px;
             font-family: var(--font-sans);
             outline: none;
@@ -223,7 +223,7 @@
             align-items: center;
             background: var(--bg-input);
             border: 1px solid var(--border-dark);
-            border-radius: 8px;
+            border-radius: 10px;
             padding: 6px 8px 6px 16px;
             margin-bottom: 18px;
         }
@@ -249,7 +249,7 @@
             color: #111;
             border: none;
             padding: 10px 24px;
-            border-radius: 6px;
+            border-radius: 10px;
             font-size: 11px;
             font-weight: 700;
             letter-spacing: 0.8px;
@@ -289,7 +289,7 @@
             color: var(--text-white);
             border: 1px solid var(--border-dark);
             padding: 11px 14px;
-            border-radius: 6px;
+            border-radius: 10px;
             font-size: 12.5px;
             font-family: var(--font-sans);
             outline: none;
@@ -360,7 +360,7 @@
             font-size: 11px;
             font-weight: 600;
             padding: 3px 12px;
-            border-radius: 6px;
+            border-radius: 10px;
         }
 
         .grid-subheader-right {
@@ -433,34 +433,42 @@
             border-radius: 4px;
         }
 
-        .b-dark {
-            background: rgba(20, 22, 26, 0.88);
-            color: #e2e8f0;
+        .top-badges-right { left: auto; right: 14px; }
+
+        /* Hijau = unit masih tersedia, gelap bergaris merah = sudah terjual */
+        .b-ready {
+            background: rgba(15, 118, 78, 0.94);
+            color: #eafff5;
             font-size: 9.5px;
             font-weight: 700;
             letter-spacing: 0.6px;
             text-transform: uppercase;
             padding: 4px 10px;
             border-radius: 4px;
-            border: 1px solid rgba(255,255,255,0.1);
         }
 
-        .btn-bookmark {
-            position: absolute;
-            top: 14px;
-            right: 14px;
-            z-index: 2;
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            background: rgba(20, 22, 26, 0.75);
-            border: 1px solid rgba(255,255,255,0.12);
-            color: var(--text-white);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 12px;
-            cursor: pointer;
+        .b-sold {
+            background: rgba(20, 21, 25, 0.95);
+            color: #7F2D2D;
+            border: 1px solid rgba(248, 113, 113, 0.55);
+            font-size: 9.5px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 4px;
+        }
+
+        .b-dark {
+            background: rgba(20, 22, 26, 0.88);
+            color: #3A3A3C;
+            font-size: 9.5px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 4px;
+            border: 1px solid rgba(0,0,0,.05);
         }
 
         .img-bottom-info {
@@ -479,7 +487,7 @@
             font-size: 9px;
             font-weight: 700;
             letter-spacing: 0.8px;
-            color: #cbd5e1;
+            color: #6E6E73;
             text-transform: uppercase;
         }
 
@@ -493,8 +501,8 @@
 
         .cicilan-pill {
             background: rgba(24, 25, 28, 0.88);
-            border: 1px solid rgba(255,255,255,0.1);
-            color: #cbd5e1;
+            border: 1px solid rgba(0,0,0,.05);
+            color: #6E6E73;
             font-size: 10px;
             padding: 4px 10px;
             border-radius: 4px;
@@ -573,7 +581,7 @@
             color: var(--text-white);
             text-align: center;
             padding: 11px;
-            border-radius: 6px;
+            border-radius: 10px;
             font-size: 11px;
             font-weight: 700;
             letter-spacing: 0.8px;
@@ -589,7 +597,7 @@
             background: var(--bg-card-inner);
             border: 1px solid rgba(234, 179, 8, 0.25);
             color: var(--gold);
-            border-radius: 6px;
+            border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -618,7 +626,7 @@
         .page-btn {
             width: 34px;
             height: 34px;
-            border-radius: 6px;
+            border-radius: 10px;
             background: var(--bg-card-inner);
             border: 1px solid var(--border-dark);
             color: var(--text-gray);
@@ -639,7 +647,7 @@
         /* ================= PRE-BOOKING TAHAP 2 BANNER ================= */
         .prebooking-banner {
             position: relative;
-            border-radius: 16px;
+            border-radius: 14px;
             overflow: hidden;
             border: 1px solid var(--border-dark);
             padding: 64px 56px;
@@ -664,7 +672,7 @@
 
         .prebooking-desc {
             max-width: 580px;
-            color: #cbd5e1;
+            color: #6E6E73;
             font-size: 14px;
             margin-bottom: 28px;
         }
@@ -676,7 +684,7 @@
             max-width: 620px;
             margin-bottom: 34px;
             font-size: 12.5px;
-            color: #e2e8f0;
+            color: #3A3A3C;
         }
 
         .perk-item {
@@ -708,7 +716,7 @@
             background: var(--gold-bright);
             color: #111;
             padding: 14px 26px;
-            border-radius: 6px;
+            border-radius: 10px;
             font-size: 11px;
             font-weight: 700;
             letter-spacing: 0.8px;
@@ -720,7 +728,7 @@
             border: 1px solid var(--border-dark);
             color: var(--text-white);
             padding: 14px 26px;
-            border-radius: 6px;
+            border-radius: 10px;
             font-size: 11px;
             font-weight: 700;
             letter-spacing: 0.8px;
@@ -730,7 +738,7 @@
         /* ================= KPR FINANCING BANNER ================= */
         .kpr-banner {
             background: linear-gradient(90deg, rgba(68, 26, 29, 0.55) 0%, rgba(24, 25, 28, 0.96) 65%);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(0, 0, 0, 0.06);
             border-radius: 14px;
             padding: 44px 48px;
             display: flex;
@@ -776,7 +784,7 @@
             border: 1px solid var(--border-dark);
             color: var(--text-white);
             padding: 14px 22px;
-            border-radius: 6px;
+            border-radius: 10px;
             font-size: 10.5px;
             font-weight: 700;
             letter-spacing: 0.8px;
@@ -789,7 +797,7 @@
             background: var(--burgundy);
             color: var(--gold-bright);
             padding: 14px 24px;
-            border-radius: 6px;
+            border-radius: 10px;
             font-size: 10.5px;
             font-weight: 700;
             letter-spacing: 0.8px;
@@ -827,7 +835,7 @@
         .social-icons a {
             width: 32px;
             height: 32px;
-            border-radius: 6px;
+            border-radius: 10px;
             background: var(--bg-card-inner);
             display: flex;
             align-items: center;
@@ -861,7 +869,7 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            color: #d1d5db;
+            color: #6E6E73;
         }
 
         .footer-bottom {
@@ -882,6 +890,9 @@
     </style>
 </head>
 <body>
+    {% include 'partials/nav_metrics.html' %}
+    {% include 'partials/responsive_touch.html' %}
+    {% include 'partials/theme_light.html' %}
     {% include 'partials/site_icon_sprite.html' %}
 
     <!-- ================= NAVBAR ================= -->
@@ -1023,11 +1034,14 @@
                             <img loading="lazy" decoding="async" src="{{ prop.gambar_utama.url }}" alt="{{ prop.nama_properti }}">
                         {% endif %}
                         <div class="cat-img-overlay"></div>
+                        {% if prop.status_penjualan == 'sold' %}
+                        <div class="top-badges top-badges-right"><span class="b-sold">SOLD · TERJUAL</span></div>
+                        {% else %}
                         <div class="top-badges">
-                            {% if prop.status_penjualan == 'sold' %}<span class="b-red">SOLD · TERJUAL</span>{% elif prop.badge_status %}<span class="b-red">{{ prop.badge_status }}</span>{% endif %}
+                            {% if prop.badge_status %}<span class="b-ready">{{ prop.badge_status }}</span>{% endif %}
                             {% if prop.badge_kedua %}<span class="b-dark">{{ prop.badge_kedua }}</span>{% endif %}
                         </div>
-                        <div class="btn-bookmark"><svg class="ap-icon" aria-hidden="true"><use href="#ap-bookmark"/></svg></div>
+                        {% endif %}
                         <div class="img-bottom-info">
                             <div>
                                 <span class="price-label-sm">MULAI DARI</span>
@@ -1065,7 +1079,6 @@
                             <span class="b-red">SIAP HUNI</span>
                             <span class="b-dark">SHM READY</span>
                         </div>
-                        <div class="btn-bookmark"><svg class="ap-icon" aria-hidden="true"><use href="#ap-bookmark"/></svg></div>
                         <div class="img-bottom-info">
                             <div>
                                 <span class="price-label-sm">MULAI DARI</span>
@@ -1099,7 +1112,6 @@
                             <span class="b-red">ECO-LIVING</span>
                             <span class="b-dark">SOLAR READY</span>
                         </div>
-                        <div class="btn-bookmark"><svg class="ap-icon" aria-hidden="true"><use href="#ap-bookmark"/></svg></div>
                         <div class="img-bottom-info">
                             <div>
                                 <span class="price-label-sm">MULAI DARI</span>
@@ -1133,7 +1145,6 @@
                             <span class="b-red">PRESTIGE SIGNATURE</span>
                             <span class="b-dark">SMART VILLA</span>
                         </div>
-                        <div class="btn-bookmark"><svg class="ap-icon" aria-hidden="true"><use href="#ap-bookmark"/></svg></div>
                         <div class="img-bottom-info">
                             <div>
                                 <span class="price-label-sm">MULAI DARI</span>
@@ -1167,7 +1178,6 @@
                             <span class="b-red">BEST SELLER</span>
                             <span class="b-dark">BOULEVARD DEPAN</span>
                         </div>
-                        <div class="btn-bookmark"><svg class="ap-icon" aria-hidden="true"><use href="#ap-bookmark"/></svg></div>
                         <div class="img-bottom-info">
                             <div>
                                 <span class="price-label-sm">MULAI DARI</span>
@@ -1201,7 +1211,6 @@
                             <span class="b-red">WATERFRONT LUXURY</span>
                             <span class="b-dark">PRIVATE POOL</span>
                         </div>
-                        <div class="btn-bookmark"><svg class="ap-icon" aria-hidden="true"><use href="#ap-bookmark"/></svg></div>
                         <div class="img-bottom-info">
                             <div>
                                 <span class="price-label-sm">MULAI DARI</span>
@@ -1235,7 +1244,6 @@
                             <span class="b-red">INDENT TAHAP 1</span>
                             <span class="b-dark">DP 0% PROMO</span>
                         </div>
-                        <div class="btn-bookmark"><svg class="ap-icon" aria-hidden="true"><use href="#ap-bookmark"/></svg></div>
                         <div class="img-bottom-info">
                             <div>
                                 <span class="price-label-sm">MULAI DARI</span>
@@ -1334,7 +1342,7 @@
             <div class="footer-grid">
                 <div>
                     <div class="brand">
-                        {% include 'partials/site_logo_image.html' with logo_class='brand-logo' %}
+                        {% include 'partials/footer_logo.html' %}
                     </div>
                     <p class="footer-desc">
                         Menghadirkan mahakarya arsitektur hunian eksklusif dan investasi properti prestisius dengan privasi optimal serta standar kenyamanan tertinggi.

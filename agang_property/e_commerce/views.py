@@ -13,6 +13,7 @@ from django.conf import settings
 from django.db import transaction
 from django.db.models.deletion import ProtectedError
 from django.forms import inlineformset_factory
+from django import forms
 from django.db.models import Q
 from django.contrib.auth import authenticate, login, logout, update_session_auth_hash
 from django.contrib.auth.forms import PasswordChangeForm
@@ -25,6 +26,7 @@ from django.utils.safestring import mark_safe
 from django.utils import timezone
 from django.utils.http import url_has_allowed_host_and_scheme
 from .forms import (
+    AdvisorForm,
     AdminUserForm,
     ArticleCategoryForm,
     ArticleForm,
@@ -36,6 +38,7 @@ from .forms import (
     WebsitePageForm,
 )
 from .models import (
+    Advisor,
     Article,
     ArticleCategory,
     CustomerProfile,
@@ -617,6 +620,7 @@ PROPERTY_FIELDSETS = (
     ('Identitas dan lokasi', ('kategori', 'nama_cluster', 'nama_properti', 'kode_properti', 'kota', 'lokasi_detail')),
     ('Harga, badge, dan status', ('harga', 'harga_coret', 'estimasi_cicilan', 'badge_status', 'badge_kedua', 'badge_ketiga', 'status_legalitas', 'status_penjualan', 'tampil_di_home')),
     ('Simulasi KPR', ('suku_bunga', 'dp_min', 'dp_max', 'tenor_min', 'tenor_max')),
+    ('Advisor Unit', ('advisor',)),
     ('Foto dan deskripsi', ('gambar_utama', 'deskripsi_singkat', 'deskripsi_panjang', 'youtube_video_url')),
     ('Spesifikasi unit', ('jumlah_lantai', 'kamar_tidur', 'kamar_mandi', 'luas_bangunan', 'luas_tanah', 'arah_hadap', 'daftar_furnitur', 'fasilitas_lingkungan')),
     ('Legalitas dan konstruksi', ('status_kepemilikan', 'daya_listrik', 'sumber_air', 'pondasi', 'struktur_dinding', 'kusen_jendela', 'lantai_utama', 'sanitari_km', 'rangka_atap', 'lebar_jalan_row')),
@@ -632,7 +636,11 @@ def _property_gallery_formset():
     return inlineformset_factory(
         Property,
         PropertyGalleryImage,
-        fields=('gambar', 'keterangan', 'urutan'),
+        fields=('gambar', 'judul', 'keterangan', 'urutan'),
+        widgets={
+            'judul': forms.TextInput(attrs={'class': 'admin-input', 'placeholder': 'mis. Fasad Depan'}),
+            'keterangan': forms.TextInput(attrs={'class': 'admin-input'}),
+        },
         extra=2,
         can_delete=True,
     )
@@ -705,6 +713,47 @@ def admin_property_delete_view(request, pk):
     else:
         messages.success(request, f'{nama_properti} berhasil dihapus.')
     return redirect('admin_properties')
+
+
+
+@user_passes_test(is_admin, login_url='login')
+def admin_advisors_view(request):
+    advisor_obj = None
+    edit_id = request.GET.get('edit')
+    if edit_id:
+        advisor_obj = get_object_or_404(Advisor, pk=edit_id)
+
+    if request.method == 'POST' and 'save_advisor' in request.POST:
+        pk = request.POST.get('advisor_id')
+        target = get_object_or_404(Advisor, pk=pk) if pk else None
+        form = AdvisorForm(request.POST, request.FILES, instance=target)
+        if form.is_valid():
+            saved = form.save()
+            messages.success(request, f'Advisor {saved.nama} berhasil disimpan.')
+            return redirect('admin_advisors')
+        messages.error(request, 'Data advisor belum lengkap. Periksa kembali isian form.')
+    elif request.method == 'POST' and 'delete_advisor' in request.POST:
+        target = get_object_or_404(Advisor, pk=request.POST.get('advisor_id'))
+        jumlah = target.properties.count()
+        if jumlah:
+            messages.error(
+                request,
+                f'Advisor {target.nama} masih dipakai {jumlah} unit. Pindahkan dulu propertinya sebelum menghapus.',
+            )
+        else:
+            target.delete()
+            messages.success(request, 'Advisor berhasil dihapus.')
+        return redirect('admin_advisors')
+    else:
+        form = AdvisorForm(instance=advisor_obj)
+
+    return render(request, 'admin_advisors.html', {
+        'page_title': 'Kelola Advisor',
+        'active_nav': 'advisors',
+        'form': form,
+        'advisors': Advisor.objects.all(),
+        'editing': advisor_obj,
+    })
 
 
 @user_passes_test(is_admin, login_url='login')
@@ -1204,6 +1253,28 @@ def property_detail_view(request, pk):
     if not properti_serupa:
         properti_serupa = Property.objects.exclude(pk=properti.pk)[:3]
 
+    # Kolase halaman detail: 2 foto kecil diisi berulang dari daftar foto
+    # supaya susunan tetap rapi walau unit hanya punya 1-2 gambar.
+    fotos = list(properti.foto_galeri.all())
+    pool = []
+    if properti.gambar_utama:
+        pool.append({
+            'url': properti.gambar_utama.url,
+            'alt': properti.nama_properti,
+        })
+    for foto in fotos:
+        pool.append({
+            'url': foto.gambar.url,
+            'alt': foto.judul or foto.keterangan or properti.nama_properti,
+        })
+    collage_tiles = []
+    if pool:
+        for slot in range(2):
+            index = (slot + 1) % len(pool)
+            tile = dict(pool[index])
+            tile['duplicate'] = (slot + 1) >= len(pool)
+            collage_tiles.append(tile)
+
     context = {
         'prop': properti,
         'is_sold': _property_is_sold(properti),
@@ -1211,6 +1282,7 @@ def property_detail_view(request, pk):
         'list_fasilitas': list_fasilitas,
         'properti_serupa': properti_serupa,
         'gallery_images': properti.foto_galeri.all()[:4],
+        'collage_tiles': collage_tiles,
     }
     return render(request, 'detail_unit.html', context)
 
@@ -1218,10 +1290,39 @@ def property_detail_view(request, pk):
 def property_gallery_view(request, pk):
     properti = get_object_or_404(Property.objects.prefetch_related('foto_galeri'), pk=pk)
     youtube_id = _youtube_video_id(properti.youtube_video_url)
+
+    # Pola kolase: baris 2 foto, lalu baris 3 foto, berulang.
+    # Semua foto tampil sekali, tanpa duplikat. Baris terakhir tetap selebar wadah.
+    fotos = list(properti.foto_galeri.all())
+    daftar = []
+    if properti.gambar_utama:
+        daftar.append({
+            'url': properti.gambar_utama.url,
+            'judul': '',
+            'alt': f'Tampak utama {properti.nama_properti}',
+        })
+    for foto in fotos:
+        daftar.append({
+            'url': foto.gambar.url,
+            'judul': foto.judul or foto.keterangan or '',
+            'alt': foto.judul or foto.keterangan or properti.nama_properti,
+        })
+
+    gallery_rows = []
+    index = 0
+    size_pattern = [2, 3]
+    pattern_index = 0
+    while index < len(daftar):
+        size = size_pattern[pattern_index % len(size_pattern)]
+        gallery_rows.append(daftar[index:index + size])
+        index += size
+        pattern_index += 1
+
     return render(request, 'property_gallery.html', {
         'prop': properti,
         'is_sold': _property_is_sold(properti),
-        'gallery_images': properti.foto_galeri.all(),
+        'gallery_rows': gallery_rows,
+        'gallery_images': fotos,
         'youtube_embed_url': f'https://www.youtube-nocookie.com/embed/{youtube_id}' if youtube_id else '',
     })
 
@@ -1381,10 +1482,17 @@ def payment_status_view(request, reference):
                         order.payment_transaction_id = str(status_payload.get('transaction_id') or '')
                         order.payment_type = str(status_payload.get('payment_type') or '')
                         order.payment_channel = order.payment_type
+                        _va_numbers = status_payload.get('va_numbers') or []
+                        _va_info = _va_numbers[0] if isinstance(_va_numbers, list) and _va_numbers and isinstance(_va_numbers[0], dict) else {}
+                        order.nomor_virtual_account = str(
+                            _va_info.get('va_number') or status_payload.get('permata_va_number') or order.nomor_virtual_account
+                        )
+                        order.nama_bank = str(_va_info.get('bank') or status_payload.get('bank') or order.nama_bank)
                         order.payment_payload = status_payload
                         order.save(update_fields=(
                             'status', 'dibayar_pada', 'payment_transaction_id',
-                            'payment_type', 'payment_channel', 'payment_payload', 'diperbarui',
+                            'payment_type', 'payment_channel', 'nomor_virtual_account',
+                            'nama_bank', 'payment_payload', 'diperbarui',
                         ))
                         _mark_property_sold(order.properti_id)
     if order.status == PaymentOrder.Status.PENDING and order.jatuh_tempo <= timezone.now():
@@ -1466,7 +1574,31 @@ def doku_notification_view(request):
         ))
         if payment_order.status == PaymentOrder.Status.PAID:
             _mark_property_sold(payment_order.properti_id)
+        _log_notification_event(
+            payment_order, payload,
+            f'hasil:{payment_order.status}:{transaction_status}:{status_code}:{fraud_status}',
+            ok=payment_order.status == PaymentOrder.Status.PAID,
+        )
     return HttpResponse('OK')
+
+
+def _log_notification_event(payment_order, payload, alasan, ok):
+    """Simpan tiap notifikasi Midtrans (termasuk yang ditolak) untuk diagnosis."""
+    try:
+        event_key = hashlib.sha256(
+            (json.dumps(payload, sort_keys=True) + '|' + alasan).encode('utf-8')
+        ).hexdigest()
+        PaymentNotificationEvent.objects.update_or_create(
+            event_key=event_key,
+            defaults={
+                'payment': payment_order,
+                'alasan': alasan[:60],
+                'diterima_ok': ok,
+                'payload': payload if isinstance(payload, dict) else {},
+            },
+        )
+    except Exception:
+        logger.exception('Gagal menyimpan event notifikasi for %s', payment_order.invoice_number)
 
 
 @csrf_exempt
@@ -1528,15 +1660,24 @@ def midtrans_notification_view(request):
             payment_gateway='midtrans',
         ).first()
         if payment_order is None:
+            logger.warning(
+                'Midtrans notif untuk invoice tak dikenal: %s | payload=%s',
+                invoice, json.dumps(payload, ensure_ascii=False)[:900],
+            )
             return HttpResponse('Unknown invoice', status=404)
         if amount != payment_order.jumlah_dp:
+            _log_notification_event(
+                payment_order, payload,
+                f'amount_mismatch:{payload.get("gross_amount")} vs {payment_order.jumlah_dp}',
+                ok=False,
+            )
+            logger.warning(
+                'Midtrans amount mismatch %s: gross=%s lokal=%s',
+                invoice, payload.get('gross_amount'), payment_order.jumlah_dp,
+            )
             return HttpResponseBadRequest('Amount mismatch')
 
-        event_key = hashlib.sha256(json.dumps(payload, sort_keys=True).encode('utf-8')).hexdigest()
-        PaymentNotificationEvent.objects.get_or_create(
-            event_key=event_key,
-            defaults={'payment': payment_order},
-        )
+        _log_notification_event(payment_order, payload, 'signature_valid', ok=False)
 
         transaction_status = str(payload.get('transaction_status', '')).lower()
         fraud_status = str(payload.get('fraud_status', '')).lower()

@@ -35,6 +35,32 @@ class Category(models.Model):
     def __str__(self):
         return self.nama_kategori
 
+# 2b. MODEL ADVISOR (satu data advisor dipakai banyak unit properti)
+class Advisor(models.Model):
+    nama = models.CharField(max_length=100)
+    jabatan = models.CharField(max_length=120, default='Senior Property Advisor Agang')
+    pengalaman = models.CharField(max_length=100, blank=True, default='Pengalaman 4 Tahun · Area Makassar')
+    whatsapp = models.CharField(
+        max_length=30, blank=True,
+        help_text='Nomor WhatsApp advisor (format 628xxxxxxxxxx). Kosong = pakai nomor website.',
+    )
+    foto = models.ImageField(
+        upload_to='advisor/', blank=True, null=True,
+        help_text='Foto advisor, disarankan persegi minimal 400x400 px.',
+    )
+    aktif = models.BooleanField(default=True, help_text='Nonaktifkan bila advisor tidak lagi menangani unit baru.')
+    dibuat = models.DateTimeField(auto_now_add=True)
+    diperbarui = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['nama']
+        verbose_name = 'Advisor'
+        verbose_name_plural = 'Advisor'
+
+    def __str__(self):
+        return self.nama
+
+
 # 3. MODEL KATALOG PROPERTI (Mendukung Halaman Home & Halaman Katalog)
 class Property(models.Model):
     class StatusPenjualan(models.TextChoices):
@@ -139,6 +165,13 @@ class Property(models.Model):
     tampil_di_home = models.BooleanField(default=True)
     tanggal_dibuat = models.DateTimeField(auto_now_add=True)
 
+    # Advisor unit (kartu "Dedicated Concierge" di halaman detail unit)
+    advisor = models.ForeignKey(
+        'Advisor', on_delete=models.PROTECT, related_name='properties',
+        blank=True, null=True,
+        help_text='Pilih advisor yang menangani unit ini. Kosong = pakai advisor default.',
+    )
+
     def __str__(self):
         return f"{self.nama_properti} ({self.lokasi_detail})"
 
@@ -193,6 +226,10 @@ class PropertyGalleryImage(models.Model):
     properti = models.ForeignKey(Property, on_delete=models.CASCADE, related_name='foto_galeri')
     gambar = models.ImageField(upload_to='properti/galeri/')
     keterangan = models.CharField(max_length=150, blank=True)
+    judul = models.CharField(
+        max_length=80, blank=True,
+        help_text='Judul bagian rumah, contoh: Fasad Depan / Ruang Tamu. Kosongkan bila tidak ingin ditampilkan.',
+    )
     urutan = models.PositiveSmallIntegerField(default=1)
     diunggah = models.DateTimeField(auto_now_add=True)
 
@@ -268,6 +305,10 @@ class PaymentNotificationEvent(models.Model):
     event_key = models.CharField(max_length=128, unique=True)
     payment = models.ForeignKey(PaymentOrder, on_delete=models.CASCADE, related_name='notifications')
     diterima = models.DateTimeField(auto_now_add=True)
+    # Jejak diagnosis: notifikasi yang DITOLAK tetap tersimpan beserta alasannya.
+    alasan = models.CharField(max_length=60, blank=True, default='')
+    diterima_ok = models.BooleanField(default=False)
+    payload = models.JSONField(default=dict, blank=True)
 
     class Meta:
         verbose_name = 'Notifikasi Pembayaran Gateway'

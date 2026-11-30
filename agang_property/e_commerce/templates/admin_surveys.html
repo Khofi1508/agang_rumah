@@ -19,7 +19,7 @@
             <div class="admin-field"><label for="survey-status">Status</label><select class="admin-input" id="survey-status" name="status"><option value="all" {% if survey_status == 'all' %}selected{% endif %}>Semua status</option>{% for value,label in survey_statuses %}<option value="{{ value }}" {% if survey_status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
             <button class="admin-button gold" type="submit">Cari Jadwal</button>
         </form>
-        <div class="admin-table-wrap"><table class="admin-table" style="min-width:1100px">
+        <div class="admin-table-wrap"><table class="admin-table" >
             <thead><tr><th>Pemohon</th><th>Properti</th><th>Waktu</th><th>Status</th><th>Ubah Status</th><th>Aksi</th></tr></thead><tbody>
                 {% for survey in page_obj %}<tr>
                     <td><span class="table-primary">{{ survey.nama_pemohon }}</span><span class="table-secondary">{{ survey.no_whatsapp }}{% if survey.user %} · @{{ survey.user.username }}{% endif %}</span></td>
