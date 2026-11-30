@@ -35,13 +35,13 @@
         .lightbox-stage{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none;padding:0 44px}
         .lightbox-image{max-width:100%;max-height:100%;object-fit:contain;transform-origin:center;user-select:none;-webkit-user-drag:none;cursor:grab}
         .lightbox-image.dragging{cursor:grabbing}
-        .lightbox-close,.lightbox-control,.lightbox-arrow{position:absolute;border:1px solid #45464d;border-radius: 10px;background:#F5F5F7;color:#fff;font:600 14px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+        .lightbox-close,.lightbox-control,.lightbox-arrow{position:absolute;border:1px solid rgba(255,255,255,.32);border-radius: 10px;background:rgba(9,10,12,.72);color:#FFFFFF;font:600 14px 'Plus Jakarta Sans',sans-serif;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .18s ease,border-color .18s ease}.lightbox-close:hover,.lightbox-control:hover,.lightbox-arrow:hover{background:#7F2D2D;border-color:#7F2D2D;color:#FFFFFF}
         .lightbox-close{top:12px;right:14px;padding:8px 12px}
         .lightbox-tools{position:absolute;top:12px;left:14px;display:flex;gap:7px}
         .lightbox-control{position:static;padding:8px 11px}
         .lightbox-arrow{top:50%;transform:translateY(-50%);width:36px;height:44px;font-size:20px}
         .lightbox-arrow.prev{left:8px}.lightbox-arrow.next{right:8px}
-        .lightbox-counter{position:absolute;top:21px;left:50%;transform:translateX(-50%);color:#6E6E73;font-size:12px}
+        .lightbox-counter{position:absolute;top:21px;left:50%;transform:translateX(-50%);color:#F2DFA6;font-size:12px;text-shadow:0 1px 3px rgba(0,0,0,.7)}
         /* Caption: di luar area gambar, ada padding + garis pemisah supaya tidak menumpuk */
         .lightbox-caption{flex:0 0 auto;margin:0;padding:12px 6px 2px;border-top:1px solid #2c2d33;color:#e5e5ea;font-size:13px;line-height:1.5;text-align:center;min-height:0}
         .lightbox-caption[hidden]{display:none}
