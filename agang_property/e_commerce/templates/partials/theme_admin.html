@@ -263,4 +263,17 @@ Dimuat setelah CSS admin_base supaya menimpa nilai gelap.
         .admin-table.tabel-akordeon tr.terbuka .akordeon-toggle { background: #FBEBEB; border-color: #E7C9C9; }
         .admin-table.tabel-akordeon td:last-child { margin-top: 0; border-top: 0; padding-top: 5px; }
     }
+
+    /* Admin: tombol emas berteks putih, tombol maroon berteks putih */
+    .admin-button.gold, .admin-button.primary, .admin-button[type="submit"] {
+        background: #8A6B1F !important; color: #FFFFFF !important; border-color: #8A6B1F !important;
+    }
+    .admin-button.gold:hover, .admin-button.primary:hover { background: #6F5518 !important; color: #FFFFFF !important; }
+    .admin-button.danger, .admin-button.maroon {
+        background: #7F2D2D !important; color: #FFFFFF !important; border-color: #7F2D2D !important;
+    }
+    .admin-button.gold svg, .admin-button.primary svg, .admin-button.danger svg {
+        stroke: #FFFFFF !important; color: #FFFFFF !important;
+    }
+    .status-dot, .admin-icon-badge, .admin-metric-icon { background: #8A6B1F !important; color: #FFFFFF !important; }
 </style>

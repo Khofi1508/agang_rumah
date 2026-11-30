@@ -468,4 +468,45 @@ Dimuat setelah CSS halaman supaya menimpa nilai :root lama (gelap) di tiap templ
     .logout-link svg, .logout-link a svg, a[href*="logout"] svg {
         stroke: #FFFFFF !important; fill: none !important; color: #FFFFFF !important;
     }
+
+    /* ============================================================
+       TOMBOL & IKON: satu aturan untuk semua halaman
+       emas  -> latar emas, teks/ikon putih
+       maroon-> latar maroon, teks/ikon putih
+       ============================================================ */
+    .button:not(.button-secondary), .button-gold, .btn-gold,
+    .btn-vip-gold, .btn-kpr, .btn-cta,
+    .page-btn.active, .page-btn:hover,
+    .filter.active, .chip.active, .tab.active,
+    .admin-button.gold, .admin-button.primary,
+    button[type="submit"]:not(.button-secondary) {
+        background: #8A6B1F !important;
+        color: #FFFFFF !important;
+        border-color: #8A6B1F !important;
+    }
+    .button:not(.button-secondary):hover, .button-gold:hover, .btn-gold:hover,
+    .btn-vip-gold:hover, .page-btn.active:hover, .admin-button.gold:hover {
+        background: #6F5518 !important; border-color: #6F5518 !important; color: #FFFFFF !important;
+    }
+    /* tombol maroon */
+    .btn-kpr-consult, .btn-maroon, .btn-primary, .button-primary,
+    .badge-collection, .badge-prebooking, .badge-red,
+    .admin-button.danger, .admin-button.primary {
+        background: #7F2D2D !important; color: #FFFFFF !important; border-color: #7F2D2D !important;
+    }
+    .btn-kpr-consult:hover, .btn-maroon:hover, .btn-primary:hover { background: #682323 !important; }
+    /* ikon di dalam lingkaran emas/abu gelap -> putih */
+    .perk-check, .step-num, .icon-badge, .icon-gold, .benefit-icon,
+    .metric-icon, .stat-icon {
+        background: #8A6B1F !important; color: #FFFFFF !important;
+    }
+    .perk-check svg, .icon-badge svg, .icon-gold svg, .benefit-icon svg,
+    .step-num svg, .metric-icon svg, .stat-icon svg,
+    .perk-check use, .icon-badge use {
+        stroke: #FFFFFF !important; fill: #FFFFFF !important; color: #FFFFFF !important;
+    }
+    /* semua tombol berlatar maroon/emas otomatis berteks putih */
+    .btn-kpr-consult *, .btn-vip-gold *, .badge-collection *, .page-btn.active * {
+        color: #FFFFFF !important;
+    }
 </style>
