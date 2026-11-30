@@ -28,6 +28,22 @@
         @media(max-width:900px){.links{gap:14px;font-size:9px}.nav-cta{display:none}.gallery-grid{grid-template-rows:220px 145px;grid-auto-rows:145px}.interior-main{grid-template-columns:1.2fr .8fr}.interior-image{min-height:320px}.closing-card{gap:20px}.closing-actions{min-width:180px}}
         @media(max-width:640px){.wrap{width:min(100% - 32px,1200px)}.nav-inner{height:auto;min-height:72px;flex-wrap:wrap;padding:10px 0}.brand-logo{width:134px}.links{order:3;width:100%;overflow:auto;gap:19px;padding:2px 0 6px;white-space:nowrap}.hero{min-height:390px}.hero-content{padding:52px 0}.hero p{font-size:10px}.filters{gap:6px}.filter{font-size:6px;padding:7px 8px}.collections{padding:40px 0 0}.collection-section{margin-bottom:52px}.section-head{align-items:flex-start;flex-direction:column;gap:10px}.section-head p{max-width:100%}.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:190px 140px;grid-auto-rows:140px;gap:8px}.gallery-card:nth-child(1),.gallery-card:nth-child(2){grid-column:span 1;grid-row:auto}.gallery-card:nth-child(1){grid-column:span 2}.gallery-card:nth-child(2){grid-column:span 2}.gallery-card-copy{left:10px;right:9px;bottom:9px}.gallery-card:nth-child(-n+2) .gallery-card-copy{left:13px;right:13px;bottom:12px}.gallery-card h3{font-size:13px}.gallery-card:nth-child(-n+2) h3{font-size:19px}.gallery-card p{font-size:7px}.interior-main{grid-template-columns:1fr}.interior-image{min-height:230px}.interior-copy{padding:20px}.interior-thumbs{grid-template-columns:1fr 1fr}.interior-thumb{font-size:7px}.interior-empty{min-height:250px;padding:26px}.interior-empty-inner h3{font-size:25px}.community-grid{grid-template-columns:1fr;gap:10px}.community-card{min-height:210px}.metrics{grid-template-columns:1fr 1fr}.metric:nth-child(2){border-right:0}.metric:nth-child(-n+2){border-bottom:1px solid var(--line)}.signature-card{grid-template-columns:1fr;padding:23px}.signature-logo{min-height:100px}.closing-card{grid-template-columns:1fr;padding:24px}.closing-actions{grid-template-columns:1fr;min-width:0}.footer-grid{grid-template-columns:1fr;gap:25px}.footer-bottom{flex-direction:column}.footer-legal{flex-wrap:wrap}}
         @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+        /* --- revisi: teks di atas foto putih, selubung menempel penuh --- */
+        .community-copy h3, .community-copy p, .community-copy span,
+        .gallery-card-copy h3, .gallery-card-copy p, .gallery-card-copy span { color: #FFFFFF; }
+        .community-copy {
+            background: linear-gradient(180deg, rgba(9,10,12,.45) 0%, rgba(9,10,12,.78) 42%, rgba(9,10,12,.93) 100%);
+        }
+        .gallery-card-copy, .community-copy,
+        .gallery-card:nth-child(-n+2) .gallery-card-copy, .gallery-card:hover .gallery-card-copy {
+            left: 0 !important; right: 0 !important; bottom: 0 !important;
+            padding: 20px 20px 18px !important;
+            border-radius: 0 0 9px 9px;
+        }
+        /* tombol sekunder: teks gelap saat diam, terang saat disentuh */
+        .closing-actions .button-secondary { background: #FFFFFF; color: #1D1D1F; border-color: rgba(201,162,39,.65); }
+        .closing-actions .button-secondary:hover { background: #7F2D2D; color: #FFFFFF; border-color: #7F2D2D; }
     </style>
 </head>
 <body>

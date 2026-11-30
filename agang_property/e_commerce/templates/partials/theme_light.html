@@ -378,7 +378,8 @@ Dimuat setelah CSS halaman supaya menimpa nilai :root lama (gelap) di tiap templ
        ============================================================ */
     .badge-prebooking, .badge-red, .b-sold, .badge-sold, .badge-top-right,
     .btn-give-review, .btn-konsultasi, .btn-cari, .btn-search, .nav-cta,
-    .sim-result, .sim-result *, .closing-card .button, .closing-card a.button,
+    .sim-result, .sim-result *,
+    .closing-card .button:not(.button-secondary), .closing-card a.button:not(.button-secondary),
     a[href*="logout"], .logout-link a, .admin-button.danger:hover {
         color: #FFFFFF !important;
     }
@@ -428,4 +429,25 @@ Dimuat setelah CSS halaman supaya menimpa nilai :root lama (gelap) di tiap templ
         nav:not(.pagination) a { white-space: nowrap; }
         .hero .wrap, .hero-content { padding-left: 18px; padding-right: 18px; }
     }
+
+    /* Kartu terang: deskripsi harus gelap agar terbaca */
+    .signature-card p, .closing-card:not(.card-gelap) p,
+    .signature-card h2, .closing-card:not(.card-gelap) h2 { color: #1D1D1F !important; }
+    .signature-card p, .closing-card:not(.card-gelap) p { color: #4A4A4F !important; }
+
+    /* Kartu berfoto/gelap: teks terang */
+    .card-gelap h2, .card-gelap h3, .card-gelap p, .card-gelap .section-kicker,
+    .card-gelap .closing-copy h2, .card-gelap .closing-copy p { color: #FFFFFF !important; }
+    .card-gelap .closing-actions .button-secondary {
+        background: #FFFFFF !important; color: #1D1D1F !important; border-color: #E5E5EA !important;
+    }
+    .card-gelap .closing-actions .button-secondary:hover {
+        background: #7F2D2D !important; color: #FFFFFF !important; border-color: #7F2D2D !important;
+    }
+    .card-gelap .closing-actions .button:not(.button-secondary) { background: #7F2D2D !important; color: #FFFFFF !important; }
+    .card-gelap .closing-kicker, .card-gelap .section-kicker { color: #F2DFA6 !important; }
+
+    /* Tombol sekunder umum: gelap saat diam, terang saat hover */
+    .button-secondary { background: #FFFFFF; color: #1D1D1F; border-color: rgba(201,162,39,.6); }
+    .button-secondary:hover, .button-secondary:focus-visible { background: #7F2D2D; color: #FFFFFF; border-color: #7F2D2D; }
 </style>
