@@ -19,14 +19,10 @@
             <div class="admin-field"><label for="user-status">Status akun</label><select class="admin-input" id="user-status" name="status"><option value="all" {% if account_status == 'all' %}selected{% endif %}>Semua akun</option><option value="active" {% if account_status == 'active' %}selected{% endif %}>Aktif</option><option value="inactive" {% if account_status == 'inactive' %}selected{% endif %}>Nonaktif</option></select></div>
             <button class="admin-button gold" type="submit">Cari User</button>
         </form>
-<<<<<<< HEAD
         <div class="admin-table-wrap"><table class="admin-table" style="min-width:1000px"><thead><tr><th>Nama / Username</th>{% if can_manage_admins %}<th>Jenis Akun</th>{% endif %}<th>Email</th><th>Telepon</th><th>Alamat</th><th>Bergabung</th><th>Status</th><th>Aksi</th></tr></thead><tbody>
-=======
-        <div class="admin-table-wrap"><table class="admin-table" ><thead><tr><th>Nama / Username</th><th>Email</th><th>Telepon</th><th>Alamat</th><th>Bergabung</th><th>Status</th><th>Aksi</th></tr></thead><tbody>
->>>>>>> 8b11ae67520feaeed09779814acf8cc6a5bd5d70
             {% for account in page_obj %}<tr>
                 <td><span class="table-primary">{{ account.get_full_name|default:account.username }}</span><span class="table-secondary">@{{ account.username }}</span></td>
-                {% if can_manage_admins %}<td>{% if account.pk in app_admin_ids %}<span class="status-pill">Admin Aplikasi</span>{% else %}<span class="status-pill">Pelanggan</span>{% endif %}</td>{% endif %}
+                {% if can_manage_admins %}<td>{% if account.pk in app_admin_ids %}<span class="status-pill">Admin Website</span>{% else %}<span class="status-pill">Pelanggan</span>{% endif %}</td>{% endif %}
                 <td>{{ account.email|default:'-' }}</td><td>{{ account.profile.no_telepon|default:'-' }}</td><td>{{ account.profile.alamat|default:'-'|truncatechars:48 }}</td>
                 <td>{{ account.date_joined|date:'d M Y' }}</td>
                 <td><span class="status-pill {% if account.is_active %}live{% endif %}">{% if account.is_active %}Aktif{% else %}Nonaktif{% endif %}</span></td>

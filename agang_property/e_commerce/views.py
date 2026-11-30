@@ -421,11 +421,7 @@ def admin_users_view(request):
 
 @user_passes_test(is_admin, login_url='login')
 def admin_user_create_view(request):
-    form = AdminUserForm(
-        request.POST or None,
-        request.FILES or None,
-        can_manage_admins=is_admin(request.user),
-    )
+    form = AdminUserForm(request.POST or None, request.FILES or None)
     if request.method == 'POST' and form.is_valid():
         account = form.save()
         messages.success(request, f'Akun @{account.username} berhasil dibuat.')
@@ -448,7 +444,6 @@ def admin_user_edit_view(request, pk):
         request.POST or None,
         request.FILES or None,
         instance=account,
-        can_manage_admins=is_admin(request.user),
     )
     if request.method == 'POST' and form.is_valid():
         form.save()

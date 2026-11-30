@@ -168,7 +168,10 @@ class AdminUserForm(forms.ModelForm):
 
     account_role = forms.ChoiceField(
         label='Jenis akun',
-        choices=((ROLE_CUSTOMER, 'Pelanggan'),),
+        choices=(
+            (ROLE_CUSTOMER, 'Pelanggan'),
+            (ROLE_APP_ADMIN, 'Admin Website'),
+        ),
     )
     no_telepon = forms.CharField(label='Nomor telepon / WhatsApp', required=False, max_length=20)
     alamat = forms.CharField(label='Alamat', required=False, widget=forms.Textarea(attrs={'rows': 3}))
@@ -189,11 +192,7 @@ class AdminUserForm(forms.ModelForm):
         }
 
     def __init__(self, *args, **kwargs):
-        self.can_manage_admins = kwargs.pop('can_manage_admins', False)
         super().__init__(*args, **kwargs)
-        self.fields['account_role'].choices = [(self.ROLE_CUSTOMER, 'Pelanggan')]
-        if self.can_manage_admins:
-            self.fields['account_role'].choices.append((self.ROLE_APP_ADMIN, 'Admin Aplikasi'))
         if self.instance and self.instance.pk:
             if self.instance.groups.filter(name=APP_ADMIN_GROUP).exists():
                 self.fields['account_role'].initial = self.ROLE_APP_ADMIN
@@ -233,12 +232,11 @@ class AdminUserForm(forms.ModelForm):
             user.set_password(password)
         if commit:
             user.save()
-            if self.can_manage_admins:
-                app_admin_group, _ = Group.objects.get_or_create(name=APP_ADMIN_GROUP)
-                if self.cleaned_data.get('account_role') == self.ROLE_APP_ADMIN:
-                    user.groups.add(app_admin_group)
-                else:
-                    user.groups.remove(app_admin_group)
+            app_admin_group, _ = Group.objects.get_or_create(name=APP_ADMIN_GROUP)
+            if self.cleaned_data.get('account_role') == self.ROLE_APP_ADMIN:
+                user.groups.add(app_admin_group)
+            else:
+                user.groups.remove(app_admin_group)
             profile, _ = CustomerProfile.objects.get_or_create(user=user)
             profile.no_telepon = self.cleaned_data.get('no_telepon', '')
             profile.alamat = self.cleaned_data.get('alamat', '')
